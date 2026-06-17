@@ -475,11 +475,11 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
   <h1>Dog & Cat <span>Calorie Calculator</span> by Breed + Homemade Food Calc + 8 Free Pet Tools</h1>
   <p>Calculate daily calories by breed, calculate homemade & raw food recipe calories, find ideal portions, check toxic foods, track vaccines & estimate annual costs — all free, vet-backed, no sign-up.</p>
   <div class="tool-icons" id="tool-icons">
-    <button class="tool-icon active" id="ti-calorie" onclick="switchTool('calorie')">
-      <span class="ti-emoji">🔥</span><span class="ti-label">Calorie Calculator</span>
-    </button>
-    <button class="tool-icon" id="ti-age" onclick="switchTool('age')">
+    <button class="tool-icon active" id="ti-age" onclick="switchTool('age')">
       <span class="ti-emoji">🎂</span><span class="ti-label">Age Calculator</span>
+    </button>
+    <button class="tool-icon" id="ti-calorie" onclick="switchTool('calorie')">
+      <span class="ti-emoji">🔥</span><span class="ti-label">Calorie Calculator</span>
     </button>
     <button class="tool-icon" id="ti-food" onclick="switchTool('food')">
       <span class="ti-emoji">🍽️</span><span class="ti-label">Food & Portions</span>
@@ -507,8 +507,8 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 
 <nav class="tool-nav">
   <div class="tool-nav-inner">
-    <button class="tool-tab active" onclick="switchTool('calorie')">🔥 Calorie Calculator</button>
-    <button class="tool-tab" onclick="switchTool('age')">🎂 Age in Human Years</button>
+    <button class="tool-tab active" onclick="switchTool('age')">🎂 Age in Human Years</button>
+    <button class="tool-tab" onclick="switchTool('calorie')">🔥 Calorie Calculator</button>
     <button class="tool-tab" onclick="switchTool('food')">🍽️ Food & Portions</button>
     <button class="tool-tab" onclick="switchTool('weight')">⚖️ Weight Assessment</button>
     <button class="tool-tab" onclick="switchTool('toxic')">☠️ Toxic Food Checker</button>
@@ -523,7 +523,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 
 
 <!-- ===================== AGE CALCULATOR ===================== -->
-<section id="age" class="tool-section">
+<section id="age" class="tool-section active">
   <div class="card">
     <div class="card-title">🎂 Pet Age Calculator</div>
     <div class="pet-toggle">
@@ -1022,7 +1022,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 </section>
 
 <!-- ===================== CALORIE CALCULATOR ===================== -->
-<section id="calorie" class="tool-section active">
+<section id="calorie" class="tool-section">
   <div class="card">
     <div class="card-title">🔥 Dog & Cat Calorie Calculator</div>
     <div class="pet-toggle">

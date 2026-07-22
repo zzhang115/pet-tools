@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.pawsmartmate.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PawSmartMate — Free Dog & Cat Calculator Tools">
+<meta property="og:image:alt" content="PawSmartMate — Free Dog & Cat Calorie & Treat Budget Calculator">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="PawSmartMate">
 <meta name="twitter:card" content="summary_large_image">
@@ -286,7 +286,8 @@
   --bg:#fafaf8;--card:#fff;--border:#e5e7eb;--text:#111827;--muted:#6b7280;
   --radius:12px;
   --shadow:0 1px 3px 0 rgb(0 0 0/.08),0 1px 2px -1px rgb(0 0 0/.08);
-  --shadow-md:0 4px 6px -1px rgb(0 0 0/.08),0 2px 4px -2px rgb(0 0 0/.08);
+  --shadow-md:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.06);
+  --shadow-card:0 4px 6px -1px rgba(0,0,0,.05),0 2px 4px -2px rgba(0,0,0,.04);
 }
 body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
 
@@ -298,7 +299,9 @@ header{background:#fff;border-bottom:1px solid var(--border);padding:0 1.5rem;po
 .nav-links{display:none}
 
 /* HERO */
-.hero{background:linear-gradient(135deg,#fff7ed 0%,#fef3c7 50%,#fdf2f8 100%);padding:3rem 1.5rem 2rem;text-align:center;border-bottom:1px solid var(--border)}
+.hero{position:relative;background:url('images/hero-banner.png') center 30%/cover no-repeat;padding:3.5rem 1.5rem 2rem;text-align:center;border-bottom:1px solid var(--border);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.82) 0%,rgba(255,247,237,.88) 60%,rgba(255,243,199,.92) 100%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
 .hero h1{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:800;line-height:1.15;margin-bottom:.75rem}
 .hero h1 span{color:var(--orange)}
 .hero p{font-size:1rem;color:var(--muted);max-width:640px;margin:0 auto 1.5rem}
@@ -332,8 +335,18 @@ header{background:#fff;border-bottom:1px solid var(--border);padding:0 1.5rem;po
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 /* CARD */
-.card{background:#fff;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:1.5rem;margin-bottom:1.5rem}
+.card{background:#fff;border-radius:var(--radius);border:1px solid #E5E7EB;box-shadow:var(--shadow-card);padding:1.5rem;margin-bottom:1.5rem;transition:box-shadow .2s}
+.card:hover{box-shadow:0 8px 16px -4px rgba(0,0,0,.08)}
 .card-title{font-size:.95rem;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
+/* SECTION IMAGE BANNERS */
+.section-img{width:100%;max-height:220px;object-fit:cover;border-radius:var(--radius);margin-bottom:1.25rem;display:block}
+.bcs-img-row{display:flex;gap:1rem;margin:1rem 0;overflow:hidden;border-radius:10px}
+.bcs-img-row img{flex:1;min-width:0;object-fit:cover;border-radius:8px;max-height:160px}
+.result-img-wrap{float:right;margin:0 0 .75rem 1rem;width:120px;flex-shrink:0}
+.result-img-wrap img{width:100%;border-radius:8px;opacity:.85}
+@media(max-width:500px){.result-img-wrap{float:none;width:100%;margin:0 0 .75rem 0}}
+/* HERO INNER */
+.hero-inner{max-width:760px;margin:0 auto;text-align:center}
 .section-intro{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem;line-height:1.7}
 
 /* FORM */
@@ -472,8 +485,10 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 
 <!-- HERO -->
 <section class="hero">
-  <h1>Dog & Cat <span>Calorie Calculator</span> by Breed + Homemade Food Calc + 8 Free Pet Tools</h1>
-  <p>Calculate daily calories by breed, calculate homemade & raw food recipe calories, find ideal portions, check toxic foods, track vaccines & estimate annual costs — all free, vet-backed, no sign-up.</p>
+  <div class="hero-inner">
+    <h1>Dog & Cat <span>Calorie Calculator</span> by Breed + Homemade Food Calc + 8 Free Pet Tools</h1>
+    <p>Calculate daily calories by breed, calculate homemade & raw food recipe calories, find ideal portions, check toxic foods, track vaccines & estimate annual costs — all free, vet-backed, no sign-up.</p>
+  </div>
   <div class="tool-icons" id="tool-icons">
     <button class="tool-icon active" id="ti-age" onclick="switchTool('age')">
       <span class="ti-emoji">🎂</span><span class="ti-label">Age Calculator</span>
@@ -507,8 +522,8 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 
 <nav class="tool-nav">
   <div class="tool-nav-inner">
-    <button class="tool-tab active" onclick="switchTool('age')">🎂 Age in Human Years</button>
-    <button class="tool-tab" onclick="switchTool('calorie')">🔥 Calorie Calculator</button>
+    <button class="tool-tab active" onclick="switchTool('calorie')">🔥 Calorie Calculator</button>
+    <button class="tool-tab" onclick="switchTool('age')">🎂 Age in Human Years</button>
     <button class="tool-tab" onclick="switchTool('food')">🍽️ Food & Portions</button>
     <button class="tool-tab" onclick="switchTool('weight')">⚖️ Weight Assessment</button>
     <button class="tool-tab" onclick="switchTool('toxic')">☠️ Toxic Food Checker</button>
@@ -579,10 +594,21 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 <!-- ===================== FOOD CALCULATOR ===================== -->
 <section id="food" class="tool-section">
   <div class="card">
-    <div class="card-title">🍽️ Daily Food & Calorie Calculator</div>
+    <div class="card-title">🔥 Dog & Cat Daily Calorie Calculator</div>
+    <div class="tool-intro">
+      <strong>How many calories does my dog or cat need?</strong> Enter your pet's details below for an exact daily calorie target using the vet-endorsed RER formula. Supports dry food, wet food, mixed feeding, and weight loss or gain goals.
+    </div>
     <div class="pet-toggle">
       <button class="pet-btn active" id="food-dog-btn" onclick="setPetType('food','dog')">🐶 Dog</button>
       <button class="pet-btn" id="food-cat-btn" onclick="setPetType('food','cat')">🐱 Cat</button>
+    </div>
+    <div style="margin-bottom:1rem">
+      <label style="display:block;margin-bottom:.45rem;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Weight Goal</label>
+      <div class="pet-toggle" style="width:auto">
+        <button class="pet-btn active" id="food-goal-maintain" onclick="setFoodGoal('maintain')">⚖️ Maintain</button>
+        <button class="pet-btn" id="food-goal-lose" onclick="setFoodGoal('lose')">📉 Lose Weight</button>
+        <button class="pet-btn" id="food-goal-gain" onclick="setFoodGoal('gain')">📈 Gain Weight</button>
+      </div>
     </div>
     <div class="form-grid">
       <div class="fg">
@@ -597,7 +623,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
         <label>Life Stage</label>
         <select id="food-stage">
           <option value="puppy">Puppy / Kitten (&lt; 1 yr)</option>
-          <option value="adult" selected>Adult (neutered)</option>
+          <option value="adult" selected>Adult (neutered / spayed)</option>
           <option value="adult-intact">Adult (intact)</option>
           <option value="senior">Senior</option>
           <option value="pregnant">Pregnant</option>
@@ -608,26 +634,58 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
       <div class="fg">
         <label>Activity Level</label>
         <select id="food-activity">
-          <option value="low">Low (mostly indoors)</option>
+          <option value="low">Low (mostly indoors / sedentary)</option>
           <option value="moderate" selected>Moderate (daily walks)</option>
-          <option value="high">High (active/working dog)</option>
-          <option value="very-high">Very High (athlete/sled)</option>
+          <option value="high">High (active / working)</option>
+          <option value="very-high">Very High (athlete / sled dog)</option>
         </select>
       </div>
       <div class="fg">
-        <label>Food Calorie Density (kcal/cup)</label>
+        <label>Food Type</label>
+        <select id="food-type" onchange="updateFoodTypeInputs()">
+          <option value="dry">Dry Food (kibble)</option>
+          <option value="wet">Wet Food (canned)</option>
+          <option value="mixed">Mixed (dry + wet)</option>
+        </select>
+      </div>
+      <div class="fg" id="food-kcal-dry-wrap">
+        <label>Dry Food Density (kcal/cup)</label>
         <input type="number" id="food-kcal-cup" min="100" max="700" placeholder="e.g. 350" value="350">
       </div>
+      <div class="fg" id="food-kcal-wet-wrap" style="display:none">
+        <label>Wet Food (kcal / 3 oz can)</label>
+        <input type="number" id="food-kcal-can" min="30" max="500" placeholder="e.g. 90" value="90">
+      </div>
+      <div class="fg" id="food-wet-pct-wrap" style="display:none">
+        <label>Wet Food % of Diet</label>
+        <select id="food-wet-pct">
+          <option value="25">25% wet / 75% dry</option>
+          <option value="50" selected>50% wet / 50% dry</option>
+          <option value="75">75% wet / 25% dry</option>
+        </select>
+      </div>
     </div>
-    <button class="btn-calc" onclick="calcFood()">Calculate Daily Needs →</button>
+    <button class="btn-calc" onclick="calcFood()">Calculate Daily Calories →</button>
   </div>
 
   <div id="food-results" class="results-section">
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label">Daily Calories (DER)</div><div class="kpi-val" id="food-der">—</div><div class="kpi-sub">kcal/day</div></div>
-      <div class="kpi sky"><div class="kpi-label">Resting Calories (RER)</div><div class="kpi-val" id="food-rer">—</div><div class="kpi-sub">kcal/day</div></div>
-      <div class="kpi amber"><div class="kpi-label">Cups of Food/Day</div><div class="kpi-val" id="food-cups">—</div><div class="kpi-sub" id="food-cups-sub">based on density</div></div>
-      <div class="kpi green"><div class="kpi-label">DER Factor</div><div class="kpi-val" id="food-factor">—</div><div class="kpi-sub">activity multiplier</div></div>
+      <div class="kpi"><div class="kpi-label">Daily Calories (Target)</div><div class="kpi-val" id="food-der">—</div><div class="kpi-sub" id="food-der-sub">kcal/day</div></div>
+      <div class="kpi sky"><div class="kpi-label">Resting Calories (RER)</div><div class="kpi-val" id="food-rer">—</div><div class="kpi-sub">kcal/day baseline</div></div>
+      <div class="kpi amber"><div class="kpi-label">Daily Food Amount</div><div class="kpi-val" id="food-cups" style="font-size:1.2rem;word-break:break-word">—</div><div class="kpi-sub" id="food-cups-sub">cups/day</div></div>
+      <div class="kpi green"><div class="kpi-label">Per Meal (2×/day)</div><div class="kpi-val" id="food-per-meal" style="font-size:1.2rem;word-break:break-word">—</div><div class="kpi-sub" id="food-per-meal-sub">per meal</div></div>
+    </div>
+    <div id="food-goal-panel" style="display:none" class="result-box">
+      <h3 id="food-goal-title">📉 Weight Loss Mode</h3>
+      <p id="food-goal-text">—</p>
+    </div>
+    <div class="card">
+      <div class="card-title">⚖️ Calorie Targets by Goal</div>
+      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi sky"><div class="kpi-label">Weight Loss (−20%)</div><div class="kpi-val" id="food-cals-lose">—</div><div class="kpi-sub">kcal/day</div></div>
+        <div class="kpi green"><div class="kpi-label">Maintain Weight</div><div class="kpi-val" id="food-cals-maintain">—</div><div class="kpi-sub">kcal/day</div></div>
+        <div class="kpi amber"><div class="kpi-label">Weight Gain (+15%)</div><div class="kpi-val" id="food-cals-gain">—</div><div class="kpi-sub">kcal/day</div></div>
+      </div>
     </div>
     <div class="result-box">
       <h3>📋 Feeding Schedule Recommendation</h3>
@@ -645,11 +703,11 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
           <tbody>
             <tr><td>Puppy/Kitten (&lt;4 mo)</td><td>3.0</td><td>Rapid growth phase</td></tr>
             <tr><td>Puppy/Kitten (4–12 mo)</td><td>2.0</td><td>Slowing growth</td></tr>
-            <tr><td>Adult (neutered)</td><td>1.6</td><td>Most common</td></tr>
+            <tr><td>Adult (neutered/spayed)</td><td>1.6</td><td>Most common</td></tr>
             <tr><td>Adult (intact)</td><td>1.8</td><td>Higher metabolism</td></tr>
             <tr><td>Senior</td><td>1.4</td><td>Reduced activity</td></tr>
             <tr><td>Obese prone</td><td>1.2–1.4</td><td>Weight management</td></tr>
-            <tr><td>Pregnant</td><td>3.0</td><td>Supports growth</td></tr>
+            <tr><td>Pregnant</td><td>3.0</td><td>Supports fetal growth</td></tr>
             <tr><td>Lactating</td><td>4.0–8.0</td><td>Depends on litter size</td></tr>
           </tbody>
         </table>
@@ -657,9 +715,9 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
     </div>
   </div>
   <div class="card" style="margin-top:1.5rem">
-    <div class="card-title">📖 How Food Calculation Works</div>
+    <div class="card-title">📖 How the Calorie Calculator Works</div>
     <div class="tool-intro" style="margin-bottom:0">
-      <strong>🍽️ Daily Food &amp; Calorie Needs</strong> — Correct portion sizes prevent obesity — the #1 preventable health condition in pets. This tool uses the RER (Resting Energy Requirement) formula recommended by veterinary nutritionists: <strong>RER = 70 × (body weight in kg)^0.75</strong>, then multiplied by a life-stage factor for the Daily Energy Requirement (DER).
+      <strong>🔥 RER &amp; DER Formulas</strong> — Bag feeding guidelines are often 20–30% too high (manufacturers profit from over-feeding). This tool uses the WSAVA-endorsed RER formula: <strong>RER = 70 × (body weight in kg)^0.75</strong>, then multiplied by a life-stage factor to get the Daily Energy Requirement (DER). Weight loss applies an 80% modifier; weight gain applies 115%. Always confirm targets with your vet, especially for senior pets or pets with health conditions.
     </div>
   </div>
 </section>
@@ -708,6 +766,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
     </div>
     <div class="card">
       <div class="card-title">📖 How to Assess BCS at Home</div>
+      <img id="bcs-pet-photo" src="images/bcs-dog.png" alt="Dog body condition score — underweight to obese" class="section-img" loading="lazy">
       <div class="section-intro">The Body Condition Score (BCS) is a 9-point scale used by vets worldwide to assess body fat.</div>
       <table class="info-table">
         <thead><tr><th>BCS</th><th>Description</th><th>Action</th></tr></thead>
@@ -758,6 +817,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 <section id="toxic" class="tool-section">
   <div class="card">
     <div class="card-title">☠️ Toxic Food Checker</div>
+    <img src="images/toxic-warning.png" alt="Pet safety warning — foods toxic to dogs and cats" class="section-img" loading="lazy">
     <div class="pet-toggle">
       <button class="pet-btn active" id="tx-dog-btn" onclick="setToxicFilter('dog')">🐶 Dogs</button>
       <button class="pet-btn" id="tx-cat-btn" onclick="setToxicFilter('cat')">🐱 Cats</button>
@@ -1093,6 +1153,9 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
   </div>
 
   <div id="calorie-results" class="results-section">
+    <div class="result-img-wrap" id="cal-result-img" style="display:none">
+      <img src="images/result-card.png" alt="Happy pet — personalized feeding plan" loading="lazy">
+    </div>
     <div class="kpi-grid">
       <div class="kpi"><div class="kpi-label">Resting Calories (RER)</div><div class="kpi-val" id="cal-rer">—</div><div class="kpi-sub">kcal/day</div></div>
       <div class="kpi sky"><div class="kpi-label">Daily Target (DER)</div><div class="kpi-val" id="cal-der">—</div><div class="kpi-sub">kcal/day</div></div>
@@ -1157,6 +1220,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 <section id="homemade" class="tool-section">
   <div class="card">
     <div class="card-title">🥩 Homemade & Raw Pet Food Calorie Calculator</div>
+    <img src="images/homemade-food.png" alt="Fresh ingredients for homemade pet food — chicken, salmon, vegetables" class="section-img" loading="lazy">
     <p class="section-intro" style="margin-bottom:1rem">Calculate calories in your homemade or raw dog/cat food recipe. Enter your pet's details and add recipe ingredients to find out how much to feed per day.</p>
     <div class="pet-toggle">
       <button class="pet-btn active" id="homemade-dog-btn" onclick="setPetType('homemade','dog')">🐶 Dog</button>
@@ -1311,6 +1375,22 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much does it really cost to own a dog per year? <span class="faq-arrow">▼</span></div>
     <div class="faq-a">Annual dog ownership typically costs $1,500–$4,500 depending on size and location. Key categories: food ($300–$900), routine vet care ($200–$600, not counting emergencies), grooming ($0–$600), supplies ($100–$300), and boarding/daycare ($0–$2,000). Giant breeds cost noticeably more to feed and medicate. Use our Annual Cost Estimator above for a personalized breakdown.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How many calories does a dog need per day? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a">It depends on weight, life stage, and activity. A typical 25 lb adult neutered dog with moderate activity needs roughly 750–900 kcal/day. A 60 lb active adult needs 1,400–1,800 kcal/day. Use our Calorie Calculator above for your pet's exact number — bag feeding guidelines are often 20–30% too high because manufacturers benefit from selling more food.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How many calories does a cat need per day? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a">Most adult indoor cats need 180–300 kcal/day depending on size and activity. A typical 10 lb spayed female cat needs about 200 kcal/day — that's roughly ½ cup of a 400 kcal/cup kibble. More than 50% of US cats are overweight, largely from free-feeding dry food. Our calculator uses the vet-endorsed RER formula (70 × kg^0.75) for a precise, personalized answer.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">How many calories should I feed my dog to lose weight? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a">For safe weight loss, feed 80% of your dog's maintenance calorie needs (the DER). This produces 1–2% body weight loss per month, which is the safest rate. Never drop below 60% of the Resting Energy Requirement (RER). Switch to a high-fiber lower-calorie food, eliminate or count treats in the daily total, and add 20–30 min of daily activity. Use the "Lose Weight" goal toggle in our Calorie Calculator for the exact target.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)">Is wet food or dry food better for managing my cat's calories? <span class="faq-arrow">▼</span></div>
+    <div class="faq-a">Wet food is 70–80% moisture, meaning fewer calories per gram and more satiety — ideal for weight management. Dry kibble is calorie-dense (300–500 kcal/cup) and extremely easy to over-serve. For calorie control, scheduled wet food meals twice a day beat free-feeding dry kibble. Our calculator supports dry, wet, and mixed feeding plans so you can see the exact portions needed for any combination.</div>
   </div>
 </div>
 
@@ -1479,6 +1559,16 @@ function setPetType(tool, type) {
   }
   if (tool === 'wt') {
     populateBreeds(type, 'wt-breed');
+    const bcsPhoto = document.getElementById('bcs-pet-photo');
+    if (bcsPhoto) {
+      if (type === 'dog') {
+        bcsPhoto.src = 'images/bcs-dog.png';
+        bcsPhoto.alt = 'Dog body condition score — underweight to obese';
+      } else {
+        bcsPhoto.src = 'images/bcs-comparison.png';
+        bcsPhoto.alt = 'Cat body condition score — underweight to obese';
+      }
+    }
   }
   if (tool === 'gr') {
     populateBreeds(type, 'gr-breed');
@@ -1616,44 +1706,112 @@ const derFactors = {
 };
 const activityMod = { low: -0.2, moderate: 0, high: 0.3, 'very-high': 0.6 };
 
+let foodGoal = 'maintain';
+
+function setFoodGoal(goal) {
+  foodGoal = goal;
+  ['maintain', 'lose', 'gain'].forEach(g => {
+    document.getElementById('food-goal-' + g).classList.toggle('active', g === goal);
+  });
+}
+
+function updateFoodTypeInputs() {
+  const type = document.getElementById('food-type').value;
+  document.getElementById('food-kcal-dry-wrap').style.display = (type === 'wet') ? 'none' : '';
+  document.getElementById('food-kcal-wet-wrap').style.display = (type === 'dry') ? 'none' : '';
+  document.getElementById('food-wet-pct-wrap').style.display = (type === 'mixed') ? '' : 'none';
+}
+
 function calcFood() {
   const wtLbs = parseFloat(document.getElementById('food-weight').value);
   const stage = document.getElementById('food-stage').value;
   const activity = document.getElementById('food-activity').value;
+  const foodType = document.getElementById('food-type').value;
   const kcalCup = parseFloat(document.getElementById('food-kcal-cup').value) || 350;
+  const kcalCan = parseFloat(document.getElementById('food-kcal-can').value) || 90;
+  const wetPct = parseInt((document.getElementById('food-wet-pct') || {}).value || 50) / 100;
   if (!wtLbs) { alert('Please enter your pet\'s weight.'); return; }
   const wtKg = wtLbs / 2.205;
   const rer = Math.round(70 * Math.pow(wtKg, 0.75));
   const baseFactor = derFactors[stage] || 1.6;
   const actMod = activityMod[activity] || 0;
   const factor = Math.max(1.0, baseFactor + actMod);
-  const der = Math.round(rer * factor);
-  const cups = (der / kcalCup).toFixed(2);
+  const derMaintain = Math.round(rer * factor);
+  const goalMult = foodGoal === 'lose' ? 0.80 : foodGoal === 'gain' ? 1.15 : 1.0;
+  const der = Math.round(derMaintain * goalMult);
+
+  let foodAmountText, perMealText;
+  if (foodType === 'wet') {
+    const cans = (der / kcalCan).toFixed(1);
+    foodAmountText = cans + ' cans';
+    perMealText = (der / kcalCan / 2).toFixed(1) + ' cans';
+    document.getElementById('food-cups-sub').textContent = '3 oz cans/day (' + kcalCan + ' kcal each)';
+    document.getElementById('food-per-meal-sub').textContent = 'cans per meal';
+  } else if (foodType === 'mixed') {
+    const wetCals = der * wetPct;
+    const dryCals = der * (1 - wetPct);
+    const cups = (dryCals / kcalCup).toFixed(2);
+    const cans = (wetCals / kcalCan).toFixed(1);
+    foodAmountText = cups + ' cups + ' + cans + ' cans';
+    perMealText = (dryCals / kcalCup / 2).toFixed(2) + ' cups + ' + (wetCals / kcalCan / 2).toFixed(1) + ' cans';
+    document.getElementById('food-cups-sub').textContent = 'dry cups + wet cans per day';
+    document.getElementById('food-per-meal-sub').textContent = 'dry + wet per meal';
+  } else {
+    const cups = (der / kcalCup).toFixed(2);
+    foodAmountText = cups + ' cups';
+    perMealText = (der / kcalCup / 2).toFixed(2) + ' cups';
+    document.getElementById('food-cups-sub').textContent = 'at ' + kcalCup + ' kcal/cup';
+    document.getElementById('food-per-meal-sub').textContent = 'cups per meal';
+  }
 
   document.getElementById('food-der').textContent = der.toLocaleString();
+  document.getElementById('food-der-sub').textContent = foodGoal === 'lose' ? 'kcal/day (weight loss)' : foodGoal === 'gain' ? 'kcal/day (weight gain)' : 'kcal/day';
   document.getElementById('food-rer').textContent = rer.toLocaleString();
-  document.getElementById('food-cups').textContent = cups;
-  document.getElementById('food-cups-sub').textContent = `at ${kcalCup} kcal/cup`;
-  document.getElementById('food-factor').textContent = factor.toFixed(1) + '×';
+  document.getElementById('food-cups').textContent = foodAmountText;
+  document.getElementById('food-per-meal').textContent = perMealText;
+
+  const goalPanel = document.getElementById('food-goal-panel');
+  if (foodGoal !== 'maintain') {
+    goalPanel.style.display = 'block';
+    if (foodGoal === 'lose') {
+      document.getElementById('food-goal-title').textContent = '📉 Weight Loss Mode';
+      document.getElementById('food-goal-text').textContent = 'Feeding ' + der + ' kcal/day (20% below maintenance of ' + derMaintain + ' kcal/day). Expect safe weight loss of 1–2% body weight per month. Recheck BCS every 4 weeks and adjust. Caution: in cats, rapid calorie restriction causes hepatic lipidosis — never drop below 60% of RER without vet supervision.';
+    } else {
+      document.getElementById('food-goal-title').textContent = '📈 Weight Gain Mode';
+      document.getElementById('food-goal-text').textContent = 'Feeding ' + der + ' kcal/day (15% above maintenance of ' + derMaintain + ' kcal/day). Aim for gradual weight gain of 1–2% body weight per month. Rule out underlying illness first — unexplained weight loss warrants a vet visit before starting a gain plan.';
+    }
+  } else {
+    goalPanel.style.display = 'none';
+  }
+
+  document.getElementById('food-cals-lose').textContent = Math.round(derMaintain * 0.80).toLocaleString();
+  document.getElementById('food-cals-maintain').textContent = derMaintain.toLocaleString();
+  document.getElementById('food-cals-gain').textContent = Math.round(derMaintain * 1.15).toLocaleString();
 
   const schedules = {
     puppy: '3–4 meals per day. Small, frequent portions support rapid growth and stable blood sugar. Transition to adult food at 12 months (small/medium breeds) or 18 months (large/giant).',
     adult: '2 meals per day (morning and evening) works best for most adult pets. Consistent timing helps digestion and prevents begging behavior.',
-    senior: '2–3 smaller meals per day. Senior pets often have reduced appetite or dental issues; softer food or wet food mix may help. Monitor weight closely.',
+    'adult-intact': '2 meals per day. Intact adults have slightly higher metabolic rates. Monitor weight changes around age 1–2 years.',
+    senior: '2–3 smaller meals per day. Senior pets often have reduced appetite or dental issues; softer food or a wet food mix may help. Monitor weight closely.',
     pregnant: '2–3 meals, gradually increasing to 1.5× normal intake in the last 3 weeks of pregnancy. Puppy/kitten formula is acceptable during this period.',
     lactating: '3–4 meals or free-choice feeding during peak lactation. A nursing mother may need 2–3× normal calories to support milk production.',
-    'obese-prone': '2 measured meals per day with no free-feeding. Use a measuring cup every time. No treats outside of measured daily allowance.'
+    'obese-prone': '2 measured meals per day — no free-feeding. Use a measuring cup every single time. No treats outside the measured daily allowance.'
   };
   document.getElementById('food-schedule-text').textContent = schedules[stage] || schedules.adult;
 
-  // Chart
   if (foodChartInst) foodChartInst.destroy();
+  const actBonus = Math.max(0, derMaintain - rer);
+  const goalDiff = Math.abs(der - derMaintain);
+  const chartData = goalDiff > 0 ? [rer, actBonus, goalDiff] : [rer, actBonus];
+  const chartLabels = goalDiff > 0
+    ? ['Maintenance (RER)', 'Activity & Life Stage Bonus', foodGoal === 'lose' ? 'Calorie Reduction' : 'Extra Calories for Gain']
+    : ['Maintenance (RER)', 'Activity & Life Stage Bonus'];
+  const chartColors = goalDiff > 0
+    ? ['#f97316', '#fed7aa', foodGoal === 'lose' ? '#93c5fd' : '#86efac']
+    : ['#f97316', '#fed7aa'];
   foodChartInst = new Chart(document.getElementById('foodChart'), {
     type: 'doughnut',
-    data: {
-      labels: ['Maintenance (RER)', 'Activity & Life Stage Bonus'],
-      datasets: [{ data: [rer, der - rer], backgroundColor: ['#f97316', '#fed7aa'], borderWidth: 2 }]
-    },
+    data: { labels: chartLabels, datasets: [{ data: chartData, backgroundColor: chartColors, borderWidth: 2 }] },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
   });
   document.getElementById('food-results').classList.add('visible');
@@ -2298,6 +2456,7 @@ function calcCalorie() {
   });
 
   document.getElementById('calorie-results').classList.add('visible');
+  document.getElementById('cal-result-img').style.display = 'block';
 }
 
 /* ========================================================

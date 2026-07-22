@@ -313,9 +313,13 @@ header{background:#fff;border-bottom:1px solid var(--border);padding:0 1.5rem;po
 .pill{background:#fff;border:1px solid var(--border);border-radius:100px;padding:.28rem .75rem;font-size:.78rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:.3rem}
 .pill em{color:var(--orange);font-style:normal}
 
-/* TOOL NAV — hidden, kept for JS compatibility */
-.tool-nav{display:none}
-.tool-tab{}
+/* TOOL NAV — sticky horizontal tab bar */
+.tool-nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tool-nav-inner{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:0 1rem}
+.tool-nav-inner::-webkit-scrollbar{display:none}
+.tool-tab{flex-shrink:0;padding:.7rem 1rem;border:none;background:transparent;font-family:inherit;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all .18s;white-space:nowrap;margin-bottom:-2px}
+.tool-tab:hover{color:var(--orange);background:var(--orange-50)}
+.tool-tab.active{color:var(--orange);border-bottom-color:var(--orange)}
 
 /* TOOL ICON BUTTONS in hero */
 .tool-icons{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.5rem}
@@ -526,15 +530,15 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 
 <nav class="tool-nav">
   <div class="tool-nav-inner">
-    <button class="tool-tab active" onclick="switchTool('calorie')">🔥 Calorie Calculator</button>
-    <button class="tool-tab" onclick="switchTool('age')">🎂 Age in Human Years</button>
-    <button class="tool-tab" onclick="switchTool('food')">🍽️ Food & Portions</button>
-    <button class="tool-tab" onclick="switchTool('weight')">⚖️ Weight Assessment</button>
-    <button class="tool-tab" onclick="switchTool('toxic')">☠️ Toxic Food Checker</button>
-    <button class="tool-tab" onclick="switchTool('vaccine')">💉 Vaccine Schedule</button>
-    <button class="tool-tab" onclick="switchTool('cost')">💰 Annual Cost</button>
-    <button class="tool-tab" onclick="switchTool('growth')">📏 Growth Predictor</button>
-    <button class="tool-tab" onclick="switchTool('homemade')">🥩 Homemade Food Calc</button>
+    <button class="tool-tab active" data-tool="age" onclick="switchTool('age')">🎂 Age Calculator</button>
+    <button class="tool-tab" data-tool="calorie" onclick="switchTool('calorie')">🔥 Calorie Calculator</button>
+    <button class="tool-tab" data-tool="food" onclick="switchTool('food')">🍽️ Food & Portions</button>
+    <button class="tool-tab" data-tool="weight" onclick="switchTool('weight')">⚖️ Weight Assessment</button>
+    <button class="tool-tab" data-tool="toxic" onclick="switchTool('toxic')">☠️ Toxic Foods</button>
+    <button class="tool-tab" data-tool="vaccine" onclick="switchTool('vaccine')">💉 Vaccines</button>
+    <button class="tool-tab" data-tool="cost" onclick="switchTool('cost')">💰 Annual Cost</button>
+    <button class="tool-tab" data-tool="growth" onclick="switchTool('growth')">📏 Growth Predictor</button>
+    <button class="tool-tab" data-tool="homemade" onclick="switchTool('homemade')">🥩 Homemade Food</button>
   </div>
 </nav>
 
@@ -1550,6 +1554,12 @@ function switchTool(id) {
   document.querySelectorAll('.tool-icon').forEach(t => t.classList.remove('active'));
   const ti = document.getElementById('ti-' + id);
   if (ti) ti.classList.add('active');
+  document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+  const tab = document.querySelector(`.tool-tab[data-tool="${id}"]`);
+  if (tab) {
+    tab.classList.add('active');
+    tab.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 

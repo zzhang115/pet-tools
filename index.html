@@ -1560,7 +1560,11 @@ function switchTool(id) {
     tab.classList.add('active');
     tab.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const main = document.querySelector('.main');
+  const nav = document.querySelector('.tool-nav');
+  const offset = nav ? nav.offsetHeight : 0;
+  const top = main.getBoundingClientRect().top + window.pageYOffset - offset;
+  window.scrollTo({ top, behavior: 'smooth' });
 }
 
 function setPetType(tool, type) {

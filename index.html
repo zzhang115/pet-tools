@@ -486,17 +486,21 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 
 /* ===== PET CHASE GAME ===== */
 .petgame-wrap{position:relative;user-select:none;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 6px -1px rgba(0,0,0,.05)}
-.petgame-hud{display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem;background:#f0fdf4;border-bottom:1px solid #bbf7d0;flex-wrap:wrap}
-.pg-score-box{font-weight:800;font-size:1rem;color:var(--green);display:flex;align-items:center;gap:.35rem;min-width:70px}
-.pg-pet-btns{display:flex;gap:.45rem;margin:0 auto}
-.pg-pet-btn{background:#fff;border:2px solid #d1fae5;border-radius:50px;padding:.28rem .85rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .15s}
+.petgame-hud{display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;background:linear-gradient(135deg,#f0fdf4,#eff6ff);border-bottom:2px solid #bbf7d0;flex-wrap:wrap}
+.pg-timer-box{font-weight:900;font-size:1.25rem;color:#16a34a;display:flex;align-items:center;gap:.2rem;padding:.12rem .5rem;border-radius:8px;background:#dcfce7;border:2px solid #86efac;transition:background .3s,border-color .3s,color .3s;min-width:70px}
+.pg-timer-box.warning{background:#fefce8;border-color:#fde047;color:#ca8a04}
+.pg-timer-box.urgent{background:#fef2f2;border-color:#fca5a5;color:#dc2626;animation:pg-shake .35s infinite}
+@keyframes pg-shake{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
+.pg-score-box{font-weight:800;font-size:.95rem;color:var(--green);display:flex;align-items:center;gap:.35rem}
+.pg-combo-badge{background:#f97316;color:#fff;font-size:.7rem;font-weight:900;padding:.08rem .38rem;border-radius:20px;animation:pg-pop .18s ease}
+@keyframes pg-pop{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+.pg-pet-btns{display:flex;gap:.4rem;margin:0 auto}
+.pg-pet-btn{background:#fff;border:2px solid #d1fae5;border-radius:50px;padding:.25rem .8rem;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .15s}
 .pg-pet-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
-.pg-hunger-box{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted);font-weight:600;min-width:120px;justify-content:flex-end}
-.pg-hunger-bar-wrap{width:70px;height:7px;background:#e5e7eb;border-radius:4px;overflow:hidden}
-.pg-hunger-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#f97316,#16a34a);transition:width .3s}
+.pg-best-box{font-size:.78rem;font-weight:700;color:#6b7280;display:flex;align-items:center;gap:.25rem;white-space:nowrap}
 #petgame-canvas{display:block;width:100%;cursor:none;touch-action:none}
-.petgame-tip{text-align:center;font-size:.76rem;color:var(--muted);padding:.45rem;margin:0;background:#fafafa;border-top:1px solid #f0f0f0;letter-spacing:.01em}
-@media(max-width:500px){.pg-hunger-box{display:none}.petgame-tip{font-size:.7rem}}
+.petgame-tip{text-align:center;font-size:.74rem;color:var(--muted);padding:.4rem;margin:0;background:#fafafa;border-top:1px solid #f0f0f0}
+@media(max-width:500px){.pg-best-box{display:none}.petgame-tip{font-size:.67rem}}
 </style>
 </head>
 <body>
@@ -1353,19 +1357,16 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 <section id="quiz" class="tool-section">
 <div class="petgame-wrap" id="petgame-wrap">
   <div class="petgame-hud">
-    <div class="pg-score-box">🎯 <span id="pg-score">0</span></div>
+    <div class="pg-timer-box" id="pg-timer-box">⏱️ <span id="pg-timer">60</span>s</div>
+    <div class="pg-score-box">🎯 <span id="pg-score">0</span> <span class="pg-combo-badge" id="pg-combo" style="display:none">x<span id="pg-combo-val">2</span></span></div>
     <div class="pg-pet-btns">
       <button class="pg-pet-btn active" id="pg-btn-cat" onclick="pgSetPet('cat')">🐱 Cat</button>
       <button class="pg-pet-btn" id="pg-btn-dog" onclick="pgSetPet('dog')">🐶 Dog</button>
     </div>
-    <div class="pg-hunger-box">
-      <span id="pg-hunger-emoji">😊</span>
-      <div class="pg-hunger-bar-wrap"><div class="pg-hunger-bar-fill" id="pg-hunger-fill" style="width:0%"></div></div>
-      <span id="pg-hunger-pct">0%</span>
-    </div>
+    <div class="pg-best-box">🏆 Best: <span id="pg-best">0</span></div>
   </div>
   <canvas id="petgame-canvas"></canvas>
-  <p class="petgame-tip">🖱️ Move mouse to guide your pet &nbsp;·&nbsp; 📱 Swipe on mobile &nbsp;·&nbsp; Get close to food to eat it!</p>
+  <p class="petgame-tip">🖱️ 移动鼠标引导宠物 · 📱 手机滑动 · 60秒内多吃食物 · 连续吃到有倍数加成！食物消失会重置连击！</p>
 </div>
 </section>
 
@@ -3154,6 +3155,8 @@ function renderHomemadeRef() {
 
   let petType = 'cat';
   let score = 0;
+  let combo = 0;
+  let highScore = parseInt(localStorage.getItem('pg-highscore') || '0');
   let fullness = 0;
   let foods = [];
   let particles = [];
@@ -3163,9 +3166,20 @@ function renderHomemadeRef() {
   let lastFoodTime = 0;
   let animId = null;
   let lastTime = 0;
+  let gameState = 'idle'; // 'idle' | 'playing' | 'gameover'
+  let timeLeft = 60;
 
   const canvas = document.getElementById('petgame-canvas');
   const ctx = canvas.getContext('2d');
+
+  function rrect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y);
+    ctx.arcTo(x+w,y,x+w,y+r,r); ctx.lineTo(x+w,y+h-r);
+    ctx.arcTo(x+w,y+h,x+w-r,y+h,r); ctx.lineTo(x+r,y+h);
+    ctx.arcTo(x,y+h,x,y+h-r,r); ctx.lineTo(x,y+r);
+    ctx.arcTo(x,y,x+r,y,r); ctx.closePath();
+  }
 
   function resize() {
     const wrap = document.getElementById('petgame-wrap');
@@ -3179,67 +3193,108 @@ function renderHomemadeRef() {
     }
   }
 
+  function foodMaxAge() {
+    return Math.max(2400, 5200 - score * 90);
+  }
+
   function spawnFood() {
     const cfg = PET_CFG[petType];
     const m = 55;
     const x = m + Math.random() * (canvas.width - m * 2);
     const y = m + Math.random() * (canvas.height - m * 2);
-    // avoid spawning on top of pet
     if (Math.hypot(x - pet.x, y - pet.y) < 90) return;
     foods.push({
       x, y,
       emoji: cfg.foods[Math.floor(Math.random() * cfg.foods.length)],
-      age: 0, maxAge: 9000,
+      age: 0, maxAge: foodMaxAge(),
       scale: 0,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
       eaten: false,
       wobble: Math.random() * Math.PI * 2
     });
   }
 
-  function burst(x, y) {
+  function getMultiplier() {
+    if (combo >= 10) return 5;
+    if (combo >= 5) return 3;
+    if (combo >= 2) return 2;
+    return 1;
+  }
+
+  function burst(x, y, pts) {
     const sparks = ['✨','💫','⭐','🌟','💥'];
     for (let i = 0; i < 10; i++) {
       const angle = (i / 10) * Math.PI * 2 + Math.random() * 0.4;
       const spd = 2 + Math.random() * 3.5;
-      particles.push({
-        x, y,
-        vx: Math.cos(angle) * spd,
-        vy: Math.sin(angle) * spd - 1,
-        emoji: sparks[Math.floor(Math.random() * sparks.length)],
-        life: 1, size: 13 + Math.random() * 9, isEmoji: true
-      });
+      particles.push({ x, y, vx: Math.cos(angle)*spd, vy: Math.sin(angle)*spd-1,
+        emoji: sparks[Math.floor(Math.random()*sparks.length)], life:1, size:13+Math.random()*9, isEmoji:true });
     }
-    // floating +1
-    particles.push({ x, y: y - 10, vx: 0, vy: -2, life: 1, size: 17, isEmoji: false, text: '+1', color: '#16a34a' });
+    const label = pts > 1 ? `+${pts} ×${combo}连击!` : `+${pts}`;
+    particles.push({ x, y:y-10, vx:0, vy:-2.5, life:1, size: pts>1?19:17, isEmoji:false,
+      text:label, color: pts>1?'#f97316':'#16a34a' });
+  }
+
+  function missEffect(x, y) {
+    particles.push({ x, y, vx:(Math.random()-.5)*1.5, vy:-2, life:1, size:15, isEmoji:false, text:'MISS!', color:'#ef4444' });
   }
 
   function updateHUD() {
     document.getElementById('pg-score').textContent = score;
-    const pct = Math.round(fullness);
-    document.getElementById('pg-hunger-fill').style.width = pct + '%';
-    document.getElementById('pg-hunger-pct').textContent = pct + '%';
-    const emoji = fullness > 75 ? '😻' : fullness > 40 ? '😊' : fullness > 10 ? '😐' : (petType === 'cat' ? '🙀' : '🥺');
-    document.getElementById('pg-hunger-emoji').textContent = emoji;
+    document.getElementById('pg-best').textContent = highScore;
+    const t = Math.ceil(timeLeft);
+    document.getElementById('pg-timer').textContent = t;
+    const box = document.getElementById('pg-timer-box');
+    box.classList.remove('urgent','warning');
+    if (gameState === 'playing') {
+      if (t <= 10) box.classList.add('urgent');
+      else if (t <= 20) box.classList.add('warning');
+    }
+    const badge = document.getElementById('pg-combo');
+    if (combo >= 2 && gameState === 'playing') {
+      badge.style.display = 'inline-block';
+      document.getElementById('pg-combo-val').textContent = getMultiplier();
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  function startGame() {
+    score = 0; combo = 0; fullness = 0; timeLeft = 60;
+    foods = []; particles = []; trails = [];
+    lastFoodTime = Date.now() - 1500;
+    pet.x = canvas.width / 2; pet.y = canvas.height / 2;
+    pet.vx = 0; pet.vy = 0; pet.eatTimer = 0;
+    gameState = 'playing';
+    updateHUD();
+  }
+
+  function endGame() {
+    gameState = 'gameover';
+    if (score > highScore) {
+      highScore = score;
+      localStorage.setItem('pg-highscore', highScore);
+    }
+    updateHUD();
   }
 
   function update(dt) {
+    if (gameState !== 'playing') return;
     const W = canvas.width, H = canvas.height;
-    // Move pet toward cursor
+
+    timeLeft -= dt / 1000;
+    if (timeLeft <= 0) { timeLeft = 0; endGame(); return; }
+    updateHUD();
+
     if (cursor.active) {
       const dx = cursor.x - pet.x, dy = cursor.y - pet.y;
       const dist = Math.hypot(dx, dy);
       const spd = Math.min(dist * 0.13, 9);
       if (dist > 6) {
-        pet.vx = dx / dist * spd;
-        pet.vy = dy / dist * spd;
+        pet.vx = dx/dist*spd; pet.vy = dy/dist*spd;
         if (Math.abs(dx) > 2) pet.facingLeft = dx < 0;
-      } else {
-        pet.vx *= 0.75; pet.vy *= 0.75;
-      }
+      } else { pet.vx *= 0.75; pet.vy *= 0.75; }
     } else {
-      // idle wander
       pet.wobble += dt * 0.001;
       pet.vx += Math.sin(pet.wobble) * 0.08;
       pet.vy += Math.cos(pet.wobble * 0.7) * 0.06;
@@ -3248,166 +3303,193 @@ function renderHomemadeRef() {
 
     const spd = Math.hypot(pet.vx, pet.vy);
     pet.x += pet.vx; pet.y += pet.vy;
-    pet.x = Math.max(28, Math.min(W - 28, pet.x));
-    pet.y = Math.max(28, Math.min(H - 28, pet.y));
+    pet.x = Math.max(28, Math.min(W-28, pet.x));
+    pet.y = Math.max(28, Math.min(H-28, pet.y));
     if (pet.eatTimer > 0) pet.eatTimer -= dt;
 
-    // Trails when moving fast
-    if (spd > 2.5 && Math.random() < 0.4) {
-      trails.push({ x: pet.x, y: pet.y, life: 0.6, size: 6 + Math.random() * 4 });
-    }
+    if (spd > 2.5 && Math.random() < 0.4)
+      trails.push({ x:pet.x, y:pet.y, life:0.6, size:6+Math.random()*4 });
 
-    // Spawn food
     const now = Date.now();
-    const interval = Math.max(1800, 3000 - score * 40);
-    if (now - lastFoodTime > interval && foods.length < 6) {
-      spawnFood(); lastFoodTime = now;
-    }
+    const urgency = Math.max(0, 1 - timeLeft/60);
+    const interval = Math.max(1100, 2800 - score*55 - urgency*400);
+    if (now - lastFoodTime > interval && foods.length < 7) { spawnFood(); lastFoodTime = now; }
 
-    // Update food
     const EAT_R = 58;
+    let hudDirty = false;
     foods.forEach(f => {
       if (f.eaten) return;
       f.age += dt;
-      f.scale = Math.min(1, f.scale + dt * 0.004);
+      f.scale = Math.min(1, f.scale + dt * 0.005);
       f.x += f.vx; f.y += f.vy;
-      if (f.x < 30 || f.x > W - 30) f.vx *= -1;
-      if (f.y < 30 || f.y > H - 30) f.vy *= -1;
-      if (f.scale > 0.6 && Math.hypot(pet.x - f.x, pet.y - f.y) < EAT_R) {
-        f.eaten = true;
-        score++; fullness = Math.min(100, fullness + 14);
-        pet.eatTimer = 700; burst(f.x, f.y); updateHUD();
+      if (f.x < 30 || f.x > W-30) f.vx *= -1;
+      if (f.y < 30 || f.y > H-30) f.vy *= -1;
+      if (f.scale > 0.6 && Math.hypot(pet.x-f.x, pet.y-f.y) < EAT_R) {
+        f.eaten = true; combo++;
+        const pts = getMultiplier();
+        score += pts; fullness = Math.min(100, fullness+14);
+        pet.eatTimer = 700; burst(f.x, f.y, pts); hudDirty = true;
       }
-      if (f.age > f.maxAge) f.eaten = true;
+      if (f.age > f.maxAge) {
+        f.eaten = true;
+        if (combo > 0) missEffect(f.x, f.y-12);
+        combo = 0; hudDirty = true;
+      }
     });
     foods = foods.filter(f => !f.eaten);
+    if (hudDirty) updateHUD();
 
-    // Update particles
-    particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life -= dt * 0.0022; });
+    particles.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=0.04; p.life-=dt*0.0022; });
     particles = particles.filter(p => p.life > 0);
-
-    // Update trails
-    trails.forEach(t => { t.life -= dt * 0.004; });
+    trails.forEach(t => { t.life-=dt*0.004; });
     trails = trails.filter(t => t.life > 0);
+    fullness = Math.max(0, fullness - dt*0.003);
+  }
 
-    // Decay fullness
-    fullness = Math.max(0, fullness - dt * 0.0028);
+  function drawOverlay(state) {
+    const W = canvas.width, H = canvas.height;
+    ctx.fillStyle = 'rgba(10,20,10,0.68)';
+    ctx.fillRect(0,0,W,H);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const fs = s => Math.min(s, W * (s/400));
+    if (state === 'idle') {
+      ctx.fillStyle = '#fff';
+      ctx.font = `bold ${fs(26)}px system-ui,sans-serif`;
+      ctx.fillText('🐾 宠物抢食大作战！', W/2, H/2-52);
+      ctx.font = `${fs(13)}px system-ui,sans-serif`;
+      ctx.fillStyle = '#86efac';
+      ctx.fillText('移动鼠标/手指引导宠物抢食', W/2, H/2-24);
+      ctx.fillStyle = '#fde68a';
+      ctx.fillText('食物限时出现 · 消失重置连击 · 连吃有倍数加分！', W/2, H/2+0);
+      ctx.fillStyle = '#16a34a';
+      const bw=Math.min(158,W*0.4), bh=42, bx=W/2-bw/2, by=H/2+18;
+      rrect(bx,by,bw,bh,21); ctx.fill();
+      ctx.fillStyle='#fff';
+      ctx.font=`bold ${fs(17)}px system-ui,sans-serif`;
+      ctx.fillText('▶ 开始游戏', W/2, by+bh/2);
+    } else {
+      const isRecord = score > 0 && score >= highScore;
+      ctx.fillStyle = '#fff';
+      ctx.font = `bold ${fs(30)}px system-ui,sans-serif`;
+      ctx.fillText('时间到！', W/2, H/2-58);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = `bold ${fs(24)}px system-ui,sans-serif`;
+      ctx.fillText(`🎯 得分：${score}`, W/2, H/2-22);
+      if (isRecord) {
+        ctx.fillStyle = '#fde68a';
+        ctx.font = `bold ${fs(15)}px system-ui,sans-serif`;
+        ctx.fillText('🏆 新纪录！', W/2, H/2+10);
+      } else {
+        ctx.fillStyle = '#86efac';
+        ctx.font = `${fs(13)}px system-ui,sans-serif`;
+        ctx.fillText(`历史最高：${highScore} 分`, W/2, H/2+10);
+      }
+      ctx.fillStyle = '#f97316';
+      const bw=Math.min(172,W*0.42), bh=44, bx=W/2-bw/2, by=H/2+32;
+      rrect(bx,by,bw,bh,22); ctx.fill();
+      ctx.fillStyle='#fff';
+      ctx.font=`bold ${fs(17)}px system-ui,sans-serif`;
+      ctx.fillText('🔄 再玩一次', W/2, by+bh/2);
+    }
   }
 
   function draw() {
     const W = canvas.width, H = canvas.height;
     const t = Date.now();
+    const grad = ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,'#e0f2fe'); grad.addColorStop(1,'#dcfce7');
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = 'rgba(134,239,172,0.25)'; ctx.fillRect(0,H-22,W,22);
 
-    // Background gradient
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, '#e0f2fe');
-    grad.addColorStop(1, '#dcfce7');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
+    if (gameState === 'idle') { drawOverlay('idle'); return; }
 
-    // Ground
-    ctx.fillStyle = 'rgba(134,239,172,0.25)';
-    ctx.fillRect(0, H - 22, W, 22);
-
-    // Trails
     trails.forEach(tr => {
-      ctx.save();
-      ctx.globalAlpha = tr.life * 0.5;
-      ctx.fillStyle = PET_CFG[petType].trail;
-      ctx.beginPath();
-      ctx.arc(tr.x, tr.y, tr.size * tr.life, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      ctx.save(); ctx.globalAlpha=tr.life*0.5; ctx.fillStyle=PET_CFG[petType].trail;
+      ctx.beginPath(); ctx.arc(tr.x,tr.y,tr.size*tr.life,0,Math.PI*2); ctx.fill(); ctx.restore();
     });
 
-    // Food items
     foods.forEach(f => {
       if (f.scale <= 0) return;
-      const bob = Math.sin(t * 0.0025 + f.wobble) * 4;
+      const bob = Math.sin(t*0.0025+f.wobble)*4;
+      const timeFrac = 1 - f.age/f.maxAge;
+      const isUrgent = timeFrac < 0.3;
+      const isCrit = timeFrac < 0.14;
+      if (isCrit && Math.sin(t*0.032) < 0) return;
+
       ctx.save();
-      ctx.globalAlpha = Math.min(1, f.scale * 1.2);
-      ctx.font = `${Math.round(30 * f.scale)}px serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      // glow ring when pet is near
-      const nearDist = Math.hypot(pet.x - f.x, pet.y - f.y);
-      if (nearDist < 100 && f.scale > 0.5) {
-        const pulse = 0.5 + 0.5 * Math.sin(t * 0.01);
-        ctx.shadowColor = '#f97316';
-        ctx.shadowBlur = 10 + pulse * 8;
+      if (f.scale > 0.5) {
+        const r = 22*f.scale;
+        ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+        ctx.beginPath(); ctx.arc(f.x,f.y+bob,r,0,Math.PI*2); ctx.stroke();
+        ctx.strokeStyle = isCrit?'#dc2626':isUrgent?'#f97316':'#16a34a';
+        ctx.beginPath(); ctx.arc(f.x,f.y+bob,r,-Math.PI/2,-Math.PI/2+Math.PI*2*timeFrac); ctx.stroke();
       }
-      ctx.fillText(f.emoji, f.x, f.y + bob);
+      ctx.globalAlpha = Math.min(1, f.scale*1.2);
+      ctx.font = `${Math.round(30*f.scale)}px serif`;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      const nd = Math.hypot(pet.x-f.x, pet.y-f.y);
+      if (nd < 100 && f.scale > 0.5) {
+        ctx.shadowColor='#f97316'; ctx.shadowBlur=10+0.5*Math.sin(t*0.01)*8;
+      }
+      ctx.fillText(f.emoji, f.x, f.y+bob);
       ctx.restore();
     });
 
-    // Pet shadow
-    ctx.save();
-    ctx.globalAlpha = 0.15;
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.ellipse(pet.x, H - 14, 16, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    ctx.save(); ctx.globalAlpha=0.15; ctx.fillStyle='#000';
+    ctx.beginPath(); ctx.ellipse(pet.x,H-14,16,5,0,0,Math.PI*2); ctx.fill(); ctx.restore();
 
-    // Pet
-    const isMoving = Math.hypot(pet.vx, pet.vy) > 0.8;
-    const bounce = isMoving ? Math.sin(t * 0.018) * 5 : Math.sin(t * 0.006) * 2;
-    const eatPulse = pet.eatTimer > 0 ? 1 + Math.sin(pet.eatTimer * 0.025) * 0.18 : 1;
+    const isMoving = Math.hypot(pet.vx,pet.vy) > 0.8;
+    const bounce = isMoving ? Math.sin(t*0.018)*5 : Math.sin(t*0.006)*2;
+    const eatPulse = pet.eatTimer>0 ? 1+Math.sin(pet.eatTimer*0.025)*0.18 : 1;
     const emojis = PET_CFG[petType].emojis;
-    let petEmoji = pet.eatTimer > 300 ? emojis.eat : fullness > 70 ? emojis.happy : fullness < 10 && score > 4 ? emojis.hungry : isMoving ? emojis.move : emojis.idle;
-
+    let petEmoji = pet.eatTimer>300?emojis.eat:fullness>70?emojis.happy:fullness<10&&score>4?emojis.hungry:isMoving?emojis.move:emojis.idle;
     ctx.save();
-    ctx.translate(pet.x, pet.y + bounce);
-    ctx.scale(pet.facingLeft ? -1 : 1, 1);
-    ctx.scale(eatPulse, eatPulse);
-    ctx.font = '44px serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(petEmoji, 0, 0);
-    ctx.restore();
+    ctx.translate(pet.x, pet.y+bounce);
+    ctx.scale(pet.facingLeft?-1:1,1); ctx.scale(eatPulse,eatPulse);
+    ctx.font='44px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(petEmoji,0,0); ctx.restore();
 
-    // Cursor dot
     if (cursor.active && cursor.x > 0) {
+      ctx.save(); ctx.globalAlpha=0.5; ctx.fillStyle='#f97316';
+      ctx.beginPath(); ctx.arc(cursor.x,cursor.y,4.5,0,Math.PI*2); ctx.fill(); ctx.restore();
+    }
+
+    particles.forEach(p => {
+      ctx.save(); ctx.globalAlpha=Math.max(0,p.life);
+      if (p.isEmoji) {
+        ctx.font=`${p.size}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(p.emoji,p.x,p.y);
+      } else {
+        ctx.font=`bold ${p.size}px sans-serif`; ctx.fillStyle=p.color; ctx.textAlign='center';
+        ctx.fillText(p.text,p.x,p.y);
+      }
+      ctx.restore();
+    });
+
+    if (gameState === 'playing') {
+      const frac = timeLeft/60;
       ctx.save();
-      ctx.globalAlpha = 0.5;
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath();
-      ctx.arc(cursor.x, cursor.y, 4.5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle='rgba(0,0,0,0.1)';
+      rrect(10,6,W-20,5,3); ctx.fill();
+      ctx.fillStyle = frac<0.17?'#dc2626':frac<0.33?'#f97316':'#16a34a';
+      rrect(10,6,(W-20)*frac,5,3); ctx.fill();
       ctx.restore();
     }
 
-    // Particles
-    particles.forEach(p => {
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, p.life);
-      if (p.isEmoji) {
-        ctx.font = `${p.size}px serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(p.emoji, p.x, p.y);
-      } else {
-        ctx.font = `bold ${p.size}px sans-serif`;
-        ctx.fillStyle = p.color;
-        ctx.textAlign = 'center';
-        ctx.fillText(p.text, p.x, p.y);
-      }
-      ctx.restore();
-    });
+    if (gameState === 'gameover') drawOverlay('gameover');
   }
 
   function loop(ts) {
     const dt = Math.min(ts - lastTime, 60);
     lastTime = ts;
-    resize();
-    update(dt);
-    draw();
+    resize(); update(dt); draw();
     animId = requestAnimationFrame(loop);
   }
 
   function start() {
     if (animId) return;
-    resize();
-    pet.x = canvas.width / 2; pet.y = canvas.height / 2;
-    lastFoodTime = Date.now() - 1500;
-    lastTime = performance.now();
+    resize(); lastTime = performance.now();
     animId = requestAnimationFrame(loop);
   }
 
@@ -3417,40 +3499,38 @@ function renderHomemadeRef() {
 
   function getPos(e) {
     const r = canvas.getBoundingClientRect();
-    return {
-      x: (e.clientX - r.left) * (canvas.width / r.width),
-      y: (e.clientY - r.top) * (canvas.height / r.height)
-    };
+    return { x:(e.clientX-r.left)*(canvas.width/r.width), y:(e.clientY-r.top)*(canvas.height/r.height) };
   }
 
-  canvas.addEventListener('mousemove', e => { const p = getPos(e); cursor.x = p.x; cursor.y = p.y; cursor.active = true; });
-  canvas.addEventListener('mouseleave', () => { cursor.active = false; });
-  canvas.addEventListener('touchmove', e => { e.preventDefault(); const p = getPos(e.touches[0]); cursor.x = p.x; cursor.y = p.y; cursor.active = true; }, { passive: false });
+  canvas.addEventListener('mousemove', e => { const p=getPos(e); cursor.x=p.x; cursor.y=p.y; cursor.active=true; });
+  canvas.addEventListener('mouseleave', () => { cursor.active=false; });
+  canvas.addEventListener('click', () => { if (gameState==='idle'||gameState==='gameover') startGame(); });
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); const p=getPos(e.touches[0]); cursor.x=p.x; cursor.y=p.y; cursor.active=true; }, {passive:false});
   canvas.addEventListener('touchstart', e => {
     e.preventDefault();
-    const p = getPos(e.touches[0]); cursor.x = p.x; cursor.y = p.y; cursor.active = true;
-    // Tap drops food near touch point
-    if (foods.length < 6) {
-      const cfg = PET_CFG[petType];
-      foods.push({ x: p.x + (Math.random()-0.5)*60, y: p.y + (Math.random()-0.5)*60,
-        emoji: cfg.foods[Math.floor(Math.random()*cfg.foods.length)],
-        age:0, maxAge:8000, scale:0, vx:0, vy:0, eaten:false, wobble:0 });
+    const p=getPos(e.touches[0]); cursor.x=p.x; cursor.y=p.y; cursor.active=true;
+    if (gameState==='idle'||gameState==='gameover') { startGame(); return; }
+    if (foods.length < 7) {
+      foods.push({ x:p.x+(Math.random()-.5)*60, y:p.y+(Math.random()-.5)*60,
+        emoji:PET_CFG[petType].foods[Math.floor(Math.random()*PET_CFG[petType].foods.length)],
+        age:0, maxAge:foodMaxAge(), scale:0, vx:0, vy:0, eaten:false, wobble:0 });
     }
-  }, { passive: false });
-  canvas.addEventListener('touchend', () => { cursor.active = false; });
+  }, {passive:false});
+  canvas.addEventListener('touchend', () => { cursor.active=false; });
 
   window.pgSetPet = function(type) {
     petType = type;
     document.getElementById('pg-btn-cat').classList.toggle('active', type==='cat');
     document.getElementById('pg-btn-dog').classList.toggle('active', type==='dog');
-    foods = []; score = 0; fullness = 0; lastFoodTime = 0; updateHUD();
+    foods = [];
+    if (gameState==='playing') { score=0; combo=0; fullness=0; lastFoodTime=0; }
+    updateHUD();
   };
 
-  // Hook into switchTool
   const _orig = window.switchTool;
   window.switchTool = function(id) {
     _orig && _orig(id);
-    id === 'quiz' ? setTimeout(start, 60) : stop();
+    id==='quiz' ? setTimeout(start,60) : stop();
   };
 
   window.addEventListener('resize', () => { if (animId) resize(); });

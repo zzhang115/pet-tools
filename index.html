@@ -498,7 +498,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 .pg-pet-btn{background:#fff;border:2px solid #d1fae5;border-radius:50px;padding:.25rem .8rem;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .15s}
 .pg-pet-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
 .pg-best-box{font-size:.78rem;font-weight:700;color:#6b7280;display:flex;align-items:center;gap:.25rem;white-space:nowrap}
-#petgame-canvas{display:block;width:100%;cursor:none;touch-action:none}
+#petgame-canvas{display:block;width:100%;cursor:pointer;touch-action:none}
 .petgame-tip{text-align:center;font-size:.74rem;color:var(--muted);padding:.4rem;margin:0;background:#fafafa;border-top:1px solid #f0f0f0}
 @media(max-width:500px){.pg-best-box{display:none}.petgame-tip{font-size:.67rem}}
 </style>
@@ -1366,7 +1366,7 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
     <div class="pg-best-box">🏆 Best: <span id="pg-best">0</span></div>
   </div>
   <canvas id="petgame-canvas"></canvas>
-  <p class="petgame-tip">🖱️ 移动鼠标引导宠物 · 📱 手机滑动 · 60秒内多吃食物 · 连续吃到有倍数加成！食物消失会重置连击！</p>
+  <p class="petgame-tip">🖱️ Move mouse to guide your pet · 📱 Swipe on mobile · Eat food within 60s · Combos give bonus points! Missing food resets your combo!</p>
 </div>
 </section>
 
@@ -3230,7 +3230,7 @@ function renderHomemadeRef() {
       particles.push({ x, y, vx: Math.cos(angle)*spd, vy: Math.sin(angle)*spd-1,
         emoji: sparks[Math.floor(Math.random()*sparks.length)], life:1, size:13+Math.random()*9, isEmoji:true });
     }
-    const label = pts > 1 ? `+${pts} ×${combo}连击!` : `+${pts}`;
+    const label = pts > 1 ? `+${pts} ×${combo} Combo!` : `+${pts}`;
     particles.push({ x, y:y-10, vx:0, vy:-2.5, life:1, size: pts>1?19:17, isEmoji:false,
       text:label, color: pts>1?'#f97316':'#16a34a' });
   }
@@ -3266,11 +3266,13 @@ function renderHomemadeRef() {
     pet.x = canvas.width / 2; pet.y = canvas.height / 2;
     pet.vx = 0; pet.vy = 0; pet.eatTimer = 0;
     gameState = 'playing';
+    canvas.style.cursor = 'none';
     updateHUD();
   }
 
   function endGame() {
     gameState = 'gameover';
+    canvas.style.cursor = 'pointer';
     if (score > highScore) {
       highScore = score;
       localStorage.setItem('pg-highscore', highScore);
@@ -3355,41 +3357,41 @@ function renderHomemadeRef() {
     if (state === 'idle') {
       ctx.fillStyle = '#fff';
       ctx.font = `bold ${fs(26)}px system-ui,sans-serif`;
-      ctx.fillText('🐾 宠物抢食大作战！', W/2, H/2-52);
+      ctx.fillText('🐾 Pet Food Frenzy!', W/2, H/2-52);
       ctx.font = `${fs(13)}px system-ui,sans-serif`;
       ctx.fillStyle = '#86efac';
-      ctx.fillText('移动鼠标/手指引导宠物抢食', W/2, H/2-24);
+      ctx.fillText('Move mouse / finger to guide your pet', W/2, H/2-24);
       ctx.fillStyle = '#fde68a';
-      ctx.fillText('食物限时出现 · 消失重置连击 · 连吃有倍数加分！', W/2, H/2+0);
+      ctx.fillText('Food expires · Miss = combo reset · Combos multiply points!', W/2, H/2+0);
       ctx.fillStyle = '#16a34a';
       const bw=Math.min(158,W*0.4), bh=42, bx=W/2-bw/2, by=H/2+18;
       rrect(bx,by,bw,bh,21); ctx.fill();
       ctx.fillStyle='#fff';
       ctx.font=`bold ${fs(17)}px system-ui,sans-serif`;
-      ctx.fillText('▶ 开始游戏', W/2, by+bh/2);
+      ctx.fillText('▶ Start Game', W/2, by+bh/2);
     } else {
       const isRecord = score > 0 && score >= highScore;
       ctx.fillStyle = '#fff';
       ctx.font = `bold ${fs(30)}px system-ui,sans-serif`;
-      ctx.fillText('时间到！', W/2, H/2-58);
+      ctx.fillText("Time's Up!", W/2, H/2-58);
       ctx.fillStyle = '#fbbf24';
       ctx.font = `bold ${fs(24)}px system-ui,sans-serif`;
-      ctx.fillText(`🎯 得分：${score}`, W/2, H/2-22);
+      ctx.fillText(`🎯 Score: ${score}`, W/2, H/2-22);
       if (isRecord) {
         ctx.fillStyle = '#fde68a';
         ctx.font = `bold ${fs(15)}px system-ui,sans-serif`;
-        ctx.fillText('🏆 新纪录！', W/2, H/2+10);
+        ctx.fillText('🏆 New Record!', W/2, H/2+10);
       } else {
         ctx.fillStyle = '#86efac';
         ctx.font = `${fs(13)}px system-ui,sans-serif`;
-        ctx.fillText(`历史最高：${highScore} 分`, W/2, H/2+10);
+        ctx.fillText(`Best: ${highScore} pts`, W/2, H/2+10);
       }
       ctx.fillStyle = '#f97316';
       const bw=Math.min(172,W*0.42), bh=44, bx=W/2-bw/2, by=H/2+32;
       rrect(bx,by,bw,bh,22); ctx.fill();
       ctx.fillStyle='#fff';
       ctx.font=`bold ${fs(17)}px system-ui,sans-serif`;
-      ctx.fillText('🔄 再玩一次', W/2, by+bh/2);
+      ctx.fillText('🔄 Play Again', W/2, by+bh/2);
     }
   }
 

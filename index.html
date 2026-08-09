@@ -464,6 +464,8 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 /* SECTION DESC */
 .tool-intro{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fed7aa;border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.5rem;font-size:.88rem;color:#7c2d12;line-height:1.6}
 .tool-intro strong{color:var(--orange-dark)}
+.explainer{background:#f9fafb;border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-top:1.25rem;font-size:.85rem;color:var(--muted);line-height:1.7}
+.explainer strong{color:var(--text)}
 
 /* BCS VISUAL */
 .bcs-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:.3rem;margin:1rem 0}
@@ -481,6 +483,20 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
   .bcs-grid{grid-template-columns:repeat(5,1fr)}
   .tool-tab{font-size:.76rem;padding:.8rem .7rem}
 }
+
+/* ===== PET CHASE GAME ===== */
+.petgame-wrap{position:relative;user-select:none;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 6px -1px rgba(0,0,0,.05)}
+.petgame-hud{display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem;background:#f0fdf4;border-bottom:1px solid #bbf7d0;flex-wrap:wrap}
+.pg-score-box{font-weight:800;font-size:1rem;color:var(--green);display:flex;align-items:center;gap:.35rem;min-width:70px}
+.pg-pet-btns{display:flex;gap:.45rem;margin:0 auto}
+.pg-pet-btn{background:#fff;border:2px solid #d1fae5;border-radius:50px;padding:.28rem .85rem;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .15s}
+.pg-pet-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.pg-hunger-box{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted);font-weight:600;min-width:120px;justify-content:flex-end}
+.pg-hunger-bar-wrap{width:70px;height:7px;background:#e5e7eb;border-radius:4px;overflow:hidden}
+.pg-hunger-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#f97316,#16a34a);transition:width .3s}
+#petgame-canvas{display:block;width:100%;cursor:none;touch-action:none}
+.petgame-tip{text-align:center;font-size:.76rem;color:var(--muted);padding:.45rem;margin:0;background:#fafafa;border-top:1px solid #f0f0f0;letter-spacing:.01em}
+@media(max-width:500px){.pg-hunger-box{display:none}.petgame-tip{font-size:.7rem}}
 </style>
 </head>
 <body>
@@ -525,6 +541,18 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
     <button class="tool-icon" id="ti-homemade" onclick="switchTool('homemade')">
       <span class="ti-emoji">🥩</span><span class="ti-label">Homemade Food</span>
     </button>
+    <button class="tool-icon" id="ti-quiz" onclick="switchTool('quiz')">
+      <span class="ti-emoji">🎮</span><span class="ti-label">Pet Game</span>
+    </button>
+    <button class="tool-icon" id="ti-water" onclick="switchTool('water')">
+      <span class="ti-emoji">💧</span><span class="ti-label">Water Needs</span>
+    </button>
+    <button class="tool-icon" id="ti-treat" onclick="switchTool('treat')">
+      <span class="ti-emoji">🍖</span><span class="ti-label">Treat Budget</span>
+    </button>
+    <button class="tool-icon" id="ti-exercise" onclick="switchTool('exercise')">
+      <span class="ti-emoji">🏃</span><span class="ti-label">Exercise Plan</span>
+    </button>
   </div>
 </section>
 
@@ -539,6 +567,10 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
     <button class="tool-tab" data-tool="cost" onclick="switchTool('cost')">💰 Annual Cost</button>
     <button class="tool-tab" data-tool="growth" onclick="switchTool('growth')">📏 Growth Predictor</button>
     <button class="tool-tab" data-tool="homemade" onclick="switchTool('homemade')">🥩 Homemade Food</button>
+    <button class="tool-tab" data-tool="quiz" onclick="switchTool('quiz')">🎮 Pet Game</button>
+    <button class="tool-tab" data-tool="water" onclick="switchTool('water')">💧 Water Needs</button>
+    <button class="tool-tab" data-tool="treat" onclick="switchTool('treat')">🍖 Treat Budget</button>
+    <button class="tool-tab" data-tool="exercise" onclick="switchTool('exercise')">🏃 Exercise Plan</button>
   </div>
 </nav>
 
@@ -1317,6 +1349,203 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
   </div>
 </section>
 
+<!-- ===================== PET IQ QUIZ ===================== -->
+<section id="quiz" class="tool-section">
+<div class="petgame-wrap" id="petgame-wrap">
+  <div class="petgame-hud">
+    <div class="pg-score-box">🎯 <span id="pg-score">0</span></div>
+    <div class="pg-pet-btns">
+      <button class="pg-pet-btn active" id="pg-btn-cat" onclick="pgSetPet('cat')">🐱 Cat</button>
+      <button class="pg-pet-btn" id="pg-btn-dog" onclick="pgSetPet('dog')">🐶 Dog</button>
+    </div>
+    <div class="pg-hunger-box">
+      <span id="pg-hunger-emoji">😊</span>
+      <div class="pg-hunger-bar-wrap"><div class="pg-hunger-bar-fill" id="pg-hunger-fill" style="width:0%"></div></div>
+      <span id="pg-hunger-pct">0%</span>
+    </div>
+  </div>
+  <canvas id="petgame-canvas"></canvas>
+  <p class="petgame-tip">🖱️ Move mouse to guide your pet &nbsp;·&nbsp; 📱 Swipe on mobile &nbsp;·&nbsp; Get close to food to eat it!</p>
+</div>
+</section>
+
+<!-- Water Needs Section -->
+<section id="water" class="tool-section">
+  <div class="card">
+    <div class="card-title">💧 Daily Water Needs Calculator</div>
+    <p class="section-intro">Proper hydration is as important as nutrition. Calculate how much water your pet needs each day based on weight and diet type.</p>
+    <div class="pet-toggle">
+      <button class="pet-btn active" id="water-dog-btn" onclick="setPetType('water','dog')">🐶 Dog</button>
+      <button class="pet-btn" id="water-cat-btn" onclick="setPetType('water','cat')">🐱 Cat</button>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Weight</label>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <input type="number" id="water-weight" style="flex:1" placeholder="e.g. 25" min="0.5" max="120" step="0.1">
+          <select id="water-unit" style="width:90px">
+            <option value="lbs">lbs</option>
+            <option value="kg">kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Primary Diet Type</label>
+        <select id="water-diet">
+          <option value="dry">Dry kibble only (needs full water intake)</option>
+          <option value="mixed">Mixed (dry + wet food)</option>
+          <option value="wet">Wet/canned food only (food provides ~70% water)</option>
+          <option value="raw">Raw food diet</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Activity Level</label>
+        <select id="water-activity">
+          <option value="low">Low (mostly indoors, minimal activity)</option>
+          <option value="moderate" selected>Moderate (daily walks)</option>
+          <option value="high">High (active outdoor/working dog)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-calc" onclick="calcWater()">Calculate Water Needs →</button>
+    <div id="water-results" style="display:none;margin-top:1.5rem;animation:fadeUp .35s ease">
+      <div class="kpi-grid">
+        <div class="kpi sky"><div class="kpi-label">Total Daily Water</div><div class="kpi-val" id="water-total">—</div><div class="kpi-sub">oz / day</div></div>
+        <div class="kpi green"><div class="kpi-label">From Drinking</div><div class="kpi-val" id="water-drink">—</div><div class="kpi-sub">oz / day needed</div></div>
+        <div class="kpi amber"><div class="kpi-label">In ml</div><div class="kpi-val" id="water-ml">—</div><div class="kpi-sub">ml / day (drinking)</div></div>
+      </div>
+      <div id="water-tips" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--radius);padding:1rem;font-size:.9rem;line-height:1.7"></div>
+    </div>
+    <div class="explainer">
+      <strong>💧 Hydration Formula</strong> — Dogs need approximately <strong>1 oz of water per pound of body weight</strong> per day. Cats need about <strong>3.5–4 oz per kg</strong>. Wet food (70–80% moisture) significantly reduces drinking needs. Active pets, nursing mothers, and pets in hot weather need 20–50% more. Signs of dehydration: dry gums, loss of skin elasticity, lethargy.
+    </div>
+  </div>
+</section>
+
+<!-- Treat Budget Section -->
+<section id="treat" class="tool-section">
+  <div class="card">
+    <div class="card-title">🍖 Treat Calorie Budget</div>
+    <p class="section-intro">The "10% rule" prevents obesity: treats should never exceed 10% of your pet's daily calories. Find out exactly how many treats are safe.</p>
+    <div class="pet-toggle">
+      <button class="pet-btn active" id="treat-dog-btn" onclick="setPetType('treat','dog')">🐶 Dog</button>
+      <button class="pet-btn" id="treat-cat-btn" onclick="setPetType('treat','cat')">🐱 Cat</button>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Pet's Daily Calorie Needs (kcal)</label>
+        <input type="number" id="treat-daily-cal" placeholder="e.g. 800 (use Calorie Calculator tab)" min="100" max="5000">
+        <div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">Don't know? <a href="#" onclick="switchTool('calorie');return false;" style="color:var(--orange)">Use the Calorie Calculator tab first</a></div>
+      </div>
+      <div class="fg">
+        <label>Select Treat Type</label>
+        <select id="treat-type" onchange="updateTreatInfo()">
+          <optgroup label="Common Treats">
+            <option value="milkbone_small" data-kcal="20">Milk-Bone Small — 20 kcal each</option>
+            <option value="milkbone_medium" data-kcal="40">Milk-Bone Medium — 40 kcal each</option>
+            <option value="zukes_mini" data-kcal="3">Zuke's Mini Naturals — 3 kcal each</option>
+            <option value="greenies_teenie" data-kcal="25">Greenies Teenie — 25 kcal each</option>
+            <option value="dentastix_small" data-kcal="69">DentaStix Small — 69 kcal each</option>
+            <option value="dentastix_medium" data-kcal="112">DentaStix Medium — 112 kcal each</option>
+            <option value="bully_stick_6in" data-kcal="88">Bully Stick 6" — ~88 kcal each</option>
+            <option value="pig_ear" data-kcal="180">Pig Ear — ~180 kcal each</option>
+          </optgroup>
+          <optgroup label="Natural Snacks">
+            <option value="baby_carrot" data-kcal="4">Baby Carrot — 4 kcal each</option>
+            <option value="blueberry" data-kcal="1">Blueberry — 1 kcal each</option>
+            <option value="apple_slice" data-kcal="8">Apple Slice (1 slice) — 8 kcal</option>
+            <option value="chicken_piece" data-kcal="15">Cooked Chicken (1 small piece) — 15 kcal</option>
+          </optgroup>
+          <optgroup label="Cat Treats">
+            <option value="temptations" data-kcal="2">Temptations (1 piece) — 2 kcal</option>
+            <option value="churu" data-kcal="14">Inaba Churu (1 tube) — 14 kcal</option>
+            <option value="dreamies" data-kcal="2">Dreamies (1 piece) — 2 kcal</option>
+          </optgroup>
+          <option value="custom" data-kcal="0">Custom treat (enter kcal below)</option>
+        </select>
+      </div>
+      <div id="treat-custom-row" style="display:none" class="fg">
+        <label>Custom Treat Calories (kcal per treat)</label>
+        <input type="number" id="treat-custom-kcal" placeholder="e.g. 35" min="1" max="500">
+      </div>
+    </div>
+    <button class="btn-calc" onclick="calcTreat()">Calculate Treat Budget →</button>
+    <div id="treat-results" style="display:none;margin-top:1.5rem;animation:fadeUp .35s ease">
+      <div class="kpi-grid">
+        <div class="kpi amber"><div class="kpi-label">10% Treat Budget</div><div class="kpi-val" id="treat-budget-kcal">—</div><div class="kpi-sub">kcal/day max</div></div>
+        <div class="kpi green"><div class="kpi-label">Safe Treat Count</div><div class="kpi-val" id="treat-count">—</div><div class="kpi-sub">per day</div></div>
+        <div class="kpi sky"><div class="kpi-label">Remaining Calories</div><div class="kpi-val" id="treat-remaining">—</div><div class="kpi-sub">kcal for meals</div></div>
+      </div>
+      <div id="treat-comparison" style="margin-top:1rem"></div>
+      <div id="treat-warning" style="display:none;background:#fef2f2;border:1px solid #fca5a5;border-radius:var(--radius);padding:.85rem;margin-top:.75rem;font-size:.9rem;color:#b91c1c"></div>
+    </div>
+    <div class="explainer">
+      <strong>🍖 The 10% Treat Rule</strong> — Veterinary nutritionists recommend treats stay under 10% of daily calorie intake to prevent nutrient imbalances. Many commercial treats are calorie-dense — a single pig ear can use up half a small dog's daily budget! Choose low-calorie options like baby carrots and blueberries to give more treats with less risk.
+    </div>
+  </div>
+</section>
+
+<!-- Exercise Planner Section -->
+<section id="exercise" class="tool-section">
+  <div class="card">
+    <div class="card-title">🏃 Exercise Planner</div>
+    <p class="section-intro">Calculate your pet's daily exercise needs and see how many calories each activity burns. Tailored by breed size, age, and energy level.</p>
+    <div class="pet-toggle">
+      <button class="pet-btn active" id="exercise-dog-btn" onclick="setPetType('exercise','dog')">🐶 Dog</button>
+      <button class="pet-btn" id="exercise-cat-btn" onclick="setPetType('exercise','cat')">🐱 Cat</button>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Weight</label>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <input type="number" id="ex-weight" style="flex:1" placeholder="e.g. 25" min="0.5" max="120" step="0.1">
+          <select id="ex-unit" style="width:90px">
+            <option value="lbs">lbs</option>
+            <option value="kg">kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Life Stage</label>
+        <select id="ex-stage">
+          <option value="puppy">Puppy / Kitten (under 1 year)</option>
+          <option value="young" selected>Young Adult (1–5 years)</option>
+          <option value="adult">Adult (5–8 years)</option>
+          <option value="senior">Senior (8+ years)</option>
+        </select>
+      </div>
+      <div id="ex-dog-size-row" class="fg">
+        <label>Breed Size / Energy Level</label>
+        <select id="ex-size">
+          <option value="toy">Toy / Small breed (under 20 lbs) — moderate energy</option>
+          <option value="medium" selected>Medium breed (20–55 lbs) — moderate energy</option>
+          <option value="large">Large breed (55–90 lbs) — moderate energy</option>
+          <option value="giant">Giant breed (90+ lbs) — low-moderate energy</option>
+          <option value="high-energy">High-energy breed (Border Collie, Husky, Vizsla, etc.)</option>
+          <option value="working">Working/Sport dog (herding, hunting, agility)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Walk Duration (minutes each walk)</label>
+        <input type="number" id="ex-walk-min" placeholder="e.g. 30" min="5" max="180" value="30">
+      </div>
+    </div>
+    <button class="btn-calc" onclick="calcExercise()">Calculate Exercise Plan →</button>
+    <div id="ex-results" style="display:none;margin-top:1.5rem;animation:fadeUp .35s ease">
+      <div class="kpi-grid">
+        <div class="kpi green"><div class="kpi-label">Recommended</div><div class="kpi-val" id="ex-recommended">—</div><div class="kpi-sub">min/day exercise</div></div>
+        <div class="kpi amber"><div class="kpi-label">Walk Burns</div><div class="kpi-val" id="ex-walk-burn">—</div><div class="kpi-sub">kcal per walk</div></div>
+        <div class="kpi sky"><div class="kpi-label">Daily Burn</div><div class="kpi-val" id="ex-daily-burn">—</div><div class="kpi-sub">kcal from activity</div></div>
+      </div>
+      <div id="ex-plan-text" style="background:#f9fafb;border:1px solid var(--border);border-radius:var(--radius);padding:1rem;font-size:.9rem;line-height:1.7;margin-bottom:.75rem"></div>
+      <div id="ex-activities" style="margin-top:.75rem"></div>
+    </div>
+    <div class="explainer">
+      <strong>🏃 Exercise & Calorie Burn</strong> — Calorie burn estimates use the MET (Metabolic Equivalent of Task) formula: <strong>kcal = MET × weight(kg) × time(hours)</strong>. Walking MET ≈ 2.5, trotting ≈ 4.5, running/fetch ≈ 6–8. Puppies follow the "5-minute rule": 5 minutes per month of age twice daily to protect developing joints. Senior pets benefit from shorter, more frequent walks rather than one long session.
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <div class="card" style="margin-top:2rem">
   <div class="card-title">❓ Frequently Asked Questions</div>
@@ -1600,6 +1829,225 @@ function setPetType(tool, type) {
   if (tool === 'vax') {
     showVaccines();
   }
+  if (tool === 'exercise') {
+    const sizeRow = document.getElementById('ex-dog-size-row');
+    if (sizeRow) sizeRow.style.display = type === 'dog' ? '' : 'none';
+  }
+}
+
+/* ========================================================
+   WATER NEEDS CALCULATOR
+======================================================== */
+function calcWater() {
+  const weightRaw = parseFloat(document.getElementById('water-weight').value);
+  const unit = document.getElementById('water-unit').value;
+  const diet = document.getElementById('water-diet').value;
+  const activity = document.getElementById('water-activity').value;
+  const petType = petTypes['water'] || 'dog';
+
+  if (!weightRaw || weightRaw <= 0) { alert('Please enter your pet\'s weight.'); return; }
+
+  const weightLbs = unit === 'kg' ? weightRaw * 2.205 : weightRaw;
+  const weightKg = unit === 'kg' ? weightRaw : weightRaw / 2.205;
+
+  let totalOz;
+  if (petType === 'dog') {
+    totalOz = weightLbs * 1.0;
+  } else {
+    totalOz = weightKg * 3.7;
+  }
+
+  const activityMult = activity === 'high' ? 1.35 : activity === 'low' ? 0.85 : 1.0;
+  totalOz = totalOz * activityMult;
+
+  let foodWaterPct = 0;
+  if (diet === 'wet') foodWaterPct = 0.70;
+  else if (diet === 'mixed') foodWaterPct = 0.30;
+  else if (diet === 'raw') foodWaterPct = 0.60;
+
+  const drinkOz = Math.round(totalOz * (1 - foodWaterPct));
+  const drinkMl = Math.round(drinkOz * 29.57);
+  const totalOzRound = Math.round(totalOz);
+
+  document.getElementById('water-total').textContent = totalOzRound;
+  document.getElementById('water-drink').textContent = drinkOz;
+  document.getElementById('water-ml').textContent = drinkMl;
+
+  let dietNote = '';
+  if (diet === 'wet') dietNote = 'Wet food provides ~70% of water needs — your pet needs much less from the bowl, but fresh water must still always be available.';
+  else if (diet === 'mixed') dietNote = 'Mixed diet provides ~30% of water from food. Ensure clean water is always accessible.';
+  else if (diet === 'raw') dietNote = 'Raw food is ~60–70% moisture, significantly reducing bowl water needs.';
+  else dietNote = 'Dry kibble has very low moisture (~10%). A full water supply from the bowl is essential.';
+
+  let catTips = petType === 'cat' ? `<br><br><strong>Cat hydration tips:</strong> Cats evolved as desert animals with a low thirst drive — many don't drink enough water voluntarily.<br>• Use a <strong>water fountain</strong> — cats prefer moving water<br>• Place multiple bowls in different rooms<br>• Try wide, shallow bowls (cats dislike whisker fatigue)<br>• Add a splash of tuna water to encourage drinking` : '';
+
+  const dogTips = petType === 'dog' ? `<br><br><strong>Hydration signs:</strong> Press gently on your dog's gums — they should return to pink within 2 seconds. Pale/white gums or slow return = dehydration. Skin tent test: pinch skin on the back of the neck; it should snap back immediately.` : '';
+
+  document.getElementById('water-tips').innerHTML = `<strong>${petType === 'dog' ? '🐶' : '🐱'} Daily Water Plan:</strong> Your pet needs about <strong>${totalOzRound} oz (${Math.round(totalOzRound * 29.57)} ml)</strong> total water per day. With a ${diet} diet, they should drink at least <strong>${drinkOz} oz (${drinkMl} ml)</strong> from their bowl.<br><br>${dietNote}${catTips}${dogTips}`;
+
+  document.getElementById('water-results').style.display = '';
+}
+
+/* ========================================================
+   TREAT BUDGET CALCULATOR
+======================================================== */
+function updateTreatInfo() {
+  const sel = document.getElementById('treat-type');
+  const customRow = document.getElementById('treat-custom-row');
+  customRow.style.display = sel.value === 'custom' ? '' : 'none';
+}
+
+function calcTreat() {
+  const dailyCal = parseFloat(document.getElementById('treat-daily-cal').value);
+  if (!dailyCal || dailyCal <= 0) { alert('Please enter your pet\'s daily calorie needs.'); return; }
+
+  const sel = document.getElementById('treat-type');
+  const selectedOpt = sel.options[sel.selectedIndex];
+  let treatKcal;
+  if (sel.value === 'custom') {
+    treatKcal = parseFloat(document.getElementById('treat-custom-kcal').value);
+    if (!treatKcal || treatKcal <= 0) { alert('Please enter the treat calories.'); return; }
+  } else {
+    treatKcal = parseInt(selectedOpt.getAttribute('data-kcal'));
+  }
+
+  const budget = Math.round(dailyCal * 0.10);
+  const count = Math.floor(budget / treatKcal);
+  const remaining = Math.round(dailyCal - budget);
+
+  document.getElementById('treat-budget-kcal').textContent = budget;
+  document.getElementById('treat-count').textContent = count > 0 ? count : '<1';
+  document.getElementById('treat-remaining').textContent = remaining;
+
+  const allTreats = [
+    { name: 'Baby Carrot', kcal: 4 },
+    { name: 'Blueberry', kcal: 1 },
+    { name: 'Zuke\'s Mini', kcal: 3 },
+    { name: 'Temptations', kcal: 2 },
+    { name: 'Milk-Bone Small', kcal: 20 },
+    { name: 'Greenies Teenie', kcal: 25 },
+    { name: 'Milk-Bone Medium', kcal: 40 },
+    { name: 'DentaStix Small', kcal: 69 },
+    { name: 'Bully Stick 6"', kcal: 88 },
+    { name: 'DentaStix Med', kcal: 112 },
+    { name: 'Pig Ear', kcal: 180 },
+  ];
+
+  let tableHtml = `<div style="font-weight:700;margin-bottom:.5rem;font-size:.9rem">Treat comparison (with your ${budget} kcal budget):</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.85rem">`;
+  tableHtml += '<tr style="background:var(--surface);font-weight:700"><th style="text-align:left;padding:.4rem .6rem;border-bottom:2px solid var(--border)">Treat</th><th style="text-align:center;padding:.4rem .6rem;border-bottom:2px solid var(--border)">kcal each</th><th style="text-align:center;padding:.4rem .6rem;border-bottom:2px solid var(--border)">Max per day</th><th style="text-align:center;padding:.4rem .6rem;border-bottom:2px solid var(--border)">Status</th></tr>';
+  allTreats.forEach(t => {
+    const n = Math.floor(budget / t.kcal);
+    const pct = (t.kcal / budget) * 100;
+    const color = pct <= 20 ? '#15803d' : pct <= 60 ? '#b45309' : '#dc2626';
+    const badge = pct <= 20 ? '✅ Great' : pct <= 60 ? '⚠️ Moderate' : '🚫 High-cal';
+    tableHtml += `<tr style="border-bottom:1px solid var(--border)"><td style="padding:.35rem .6rem">${t.name}</td><td style="text-align:center;padding:.35rem .6rem">${t.kcal}</td><td style="text-align:center;padding:.35rem .6rem;font-weight:700;color:${color}">${n > 0 ? n : '<1'}</td><td style="text-align:center;padding:.35rem .6rem">${badge}</td></tr>`;
+  });
+  tableHtml += '</table></div>';
+  document.getElementById('treat-comparison').innerHTML = tableHtml;
+
+  const warning = document.getElementById('treat-warning');
+  if (count === 0) {
+    warning.style.display = '';
+    warning.innerHTML = `⚠️ This treat (${treatKcal} kcal) exceeds your pet's entire 10% treat budget of ${budget} kcal. Consider splitting it across multiple days or choosing a lower-calorie alternative.`;
+  } else {
+    warning.style.display = 'none';
+  }
+
+  document.getElementById('treat-results').style.display = '';
+}
+
+/* ========================================================
+   EXERCISE PLANNER
+======================================================== */
+function calcExercise() {
+  const weightRaw = parseFloat(document.getElementById('ex-weight').value);
+  const unit = document.getElementById('ex-unit').value;
+  const stage = document.getElementById('ex-stage').value;
+  const petType = petTypes['exercise'] || 'dog';
+  const walkMin = parseFloat(document.getElementById('ex-walk-min').value) || 30;
+
+  if (!weightRaw || weightRaw <= 0) { alert('Please enter your pet\'s weight.'); return; }
+
+  const weightKg = unit === 'kg' ? weightRaw : weightRaw / 2.205;
+
+  let recommendedMin, planText, activities;
+
+  if (petType === 'dog') {
+    const size = document.getElementById('ex-size').value;
+    const baseMin = { toy: 30, medium: 60, large: 60, giant: 45, 'high-energy': 120, working: 180 }[size] || 60;
+    const stageMult = { puppy: 0.5, young: 1.0, adult: 0.9, senior: 0.65 }[stage] || 1.0;
+    recommendedMin = Math.round(baseMin * stageMult);
+
+    const met = 2.5;
+    const walkBurn = Math.round(met * weightKg * (walkMin / 60));
+    const dailyWalkSessions = recommendedMin / walkMin;
+    const dailyBurn = Math.round(walkBurn * dailyWalkSessions);
+
+    document.getElementById('ex-recommended').textContent = recommendedMin;
+    document.getElementById('ex-walk-burn').textContent = walkBurn;
+    document.getElementById('ex-daily-burn').textContent = dailyBurn;
+
+    if (stage === 'puppy') {
+      const puppyMonths = 4;
+      planText = `<strong>🐾 Puppy Exercise (5-minute rule):</strong> Puppies should get 5 minutes of exercise per month of age, twice daily. At ~4 months old, that's 20 minutes per session. Focus on free play and short leash walks — avoid repetitive high-impact activity (jumping, long runs) until bone plates close (typically 12–18 months for medium breeds, up to 24 months for giants).<br><br>Mental stimulation (training, puzzle toys, sniffing) is equally important and less joint-stressful.`;
+    } else if (stage === 'senior') {
+      planText = `<strong>🐾 Senior Dog Exercise:</strong> Aim for <strong>${recommendedMin} minutes/day</strong> split into 2–3 shorter sessions (${Math.round(recommendedMin/2)}–${Math.round(recommendedMin/3)} min each). Shorter, more frequent walks are gentler on aging joints than one long walk.<br><br>Watch for signs of fatigue: lagging behind, excessive panting, limping. Switch to softer surfaces (grass, dirt paths). Swimming is excellent low-impact exercise for senior dogs with arthritis.`;
+    } else {
+      const sessions = size === 'high-energy' || size === 'working' ? 2 : 1;
+      planText = `<strong>🐾 Daily Exercise Plan:</strong> Your ${size === 'high-energy' ? 'high-energy' : size} dog needs <strong>${recommendedMin} minutes/day</strong>.<br><br>• ${sessions === 2 ? `Split into 2 sessions: morning (${Math.round(recommendedMin*0.6)} min) + evening (${Math.round(recommendedMin*0.4)} min)` : `One main walk/session of ${recommendedMin} minutes`}<br>• Include 5–10 min of off-leash play or fetch when possible<br>• Mental exercise (training, sniff walks, puzzle feeders) counts too`;
+    }
+
+    activities = [
+      { name: 'Casual Walk', met: 2.5, icon: '🚶' },
+      { name: 'Brisk Walk', met: 3.5, icon: '🚶‍♂️' },
+      { name: 'Jogging/Trot', met: 5.0, icon: '🏃' },
+      { name: 'Fetch/Play', met: 6.5, icon: '🎾' },
+      { name: 'Swimming', met: 4.0, icon: '🏊' },
+      { name: 'Hiking', met: 4.5, icon: '⛰️' },
+    ];
+
+    let actHtml = '<div style="font-weight:700;margin-bottom:.5rem;font-size:.9rem">Calories burned in 30 min by activity:</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.5rem">';
+    activities.forEach(a => {
+      const burn = Math.round(a.met * weightKg * 0.5);
+      actHtml += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .75rem;text-align:center"><div style="font-size:1.3rem">${a.icon}</div><div style="font-size:.78rem;font-weight:700;margin:.2rem 0">${a.name}</div><div style="color:var(--orange);font-weight:700">${burn} kcal</div></div>`;
+    });
+    actHtml += '</div>';
+    document.getElementById('ex-activities').innerHTML = actHtml;
+
+  } else {
+    // Cat
+    const stageMin = { puppy: 30, young: 20, adult: 15, senior: 10 }[stage] || 15;
+    recommendedMin = stageMin;
+    const met = 3.0;
+    const playBurn = Math.round(met * weightKg * (walkMin / 60));
+    const sessions = stage === 'puppy' ? 3 : 2;
+    const dailyBurn = Math.round(playBurn * sessions);
+
+    document.getElementById('ex-recommended').textContent = recommendedMin;
+    document.getElementById('ex-walk-burn').textContent = playBurn;
+    document.getElementById('ex-daily-burn').textContent = dailyBurn;
+
+    planText = `<strong>🐱 Cat Exercise Plan:</strong> Cats need <strong>${recommendedMin} minutes of active play</strong> per day in ${sessions} sessions.<br><br>• Use wand/feather toys that mimic prey movement (irregular, unpredictable)<br>• Short bursts of intense play (2–5 min) then rest — matches natural hunting patterns<br>• Rotate toys to prevent boredom<br>• Puzzle feeders extend feeding time and provide mental stimulation<br>• Laser pointer sessions should end with a catchable toy (prevents frustration)`;
+
+    activities = [
+      { name: 'Wand Toy Play', met: 4.0, icon: '🪄' },
+      { name: 'Laser Chase', met: 5.0, icon: '🔴' },
+      { name: 'Ball Fetch', met: 3.0, icon: '⚽' },
+      { name: 'Cat Wheel', met: 6.0, icon: '🎡' },
+      { name: 'Climbing', met: 3.5, icon: '🧗' },
+    ];
+
+    let actHtml = '<div style="font-weight:700;margin-bottom:.5rem;font-size:.9rem">Calories burned per 10 min session:</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem">';
+    activities.forEach(a => {
+      const burn = Math.round(a.met * weightKg * (10/60));
+      actHtml += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .75rem;text-align:center"><div style="font-size:1.3rem">${a.icon}</div><div style="font-size:.78rem;font-weight:700;margin:.2rem 0">${a.name}</div><div style="color:var(--orange);font-weight:700">${burn} kcal</div></div>`;
+    });
+    actHtml += '</div>';
+    document.getElementById('ex-activities').innerHTML = actHtml;
+  }
+
+  document.getElementById('ex-plan-text').innerHTML = planText;
+  document.getElementById('ex-results').style.display = '';
 }
 
 /* ========================================================
@@ -2686,6 +3134,329 @@ function renderHomemadeRef() {
     tbody.appendChild(tr);
   });
 }
+
+/* ========================================================
+   PET CHASE GAME
+======================================================== */
+(function(){
+  const PET_CFG = {
+    cat: {
+      emojis: { idle:'🐱', move:'😸', eat:'😹', happy:'😻', hungry:'🙀' },
+      foods: ['🐟','🍗','🥩','🦐','🍤','🐠'],
+      trail: '#fde68a'
+    },
+    dog: {
+      emojis: { idle:'🐶', move:'🐕', eat:'😋', happy:'🥰', hungry:'🥺' },
+      foods: ['🦴','🍗','🥩','🎾','🧀','🍖'],
+      trail: '#bfdbfe'
+    }
+  };
+
+  let petType = 'cat';
+  let score = 0;
+  let fullness = 0;
+  let foods = [];
+  let particles = [];
+  let trails = [];
+  let cursor = { x: -999, y: -999, active: false };
+  let pet = { x: 300, y: 190, vx: 0, vy: 0, eatTimer: 0, facingLeft: false, wobble: 0 };
+  let lastFoodTime = 0;
+  let animId = null;
+  let lastTime = 0;
+
+  const canvas = document.getElementById('petgame-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    const wrap = document.getElementById('petgame-wrap');
+    const w = wrap ? wrap.clientWidth : 600;
+    const h = Math.min(370, Math.max(220, Math.round(w * 0.52)));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+      canvas.style.height = h + 'px';
+      pet.x = Math.min(pet.x, w - 30);
+      pet.y = Math.min(pet.y, h - 30);
+    }
+  }
+
+  function spawnFood() {
+    const cfg = PET_CFG[petType];
+    const m = 55;
+    const x = m + Math.random() * (canvas.width - m * 2);
+    const y = m + Math.random() * (canvas.height - m * 2);
+    // avoid spawning on top of pet
+    if (Math.hypot(x - pet.x, y - pet.y) < 90) return;
+    foods.push({
+      x, y,
+      emoji: cfg.foods[Math.floor(Math.random() * cfg.foods.length)],
+      age: 0, maxAge: 9000,
+      scale: 0,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      eaten: false,
+      wobble: Math.random() * Math.PI * 2
+    });
+  }
+
+  function burst(x, y) {
+    const sparks = ['✨','💫','⭐','🌟','💥'];
+    for (let i = 0; i < 10; i++) {
+      const angle = (i / 10) * Math.PI * 2 + Math.random() * 0.4;
+      const spd = 2 + Math.random() * 3.5;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd - 1,
+        emoji: sparks[Math.floor(Math.random() * sparks.length)],
+        life: 1, size: 13 + Math.random() * 9, isEmoji: true
+      });
+    }
+    // floating +1
+    particles.push({ x, y: y - 10, vx: 0, vy: -2, life: 1, size: 17, isEmoji: false, text: '+1', color: '#16a34a' });
+  }
+
+  function updateHUD() {
+    document.getElementById('pg-score').textContent = score;
+    const pct = Math.round(fullness);
+    document.getElementById('pg-hunger-fill').style.width = pct + '%';
+    document.getElementById('pg-hunger-pct').textContent = pct + '%';
+    const emoji = fullness > 75 ? '😻' : fullness > 40 ? '😊' : fullness > 10 ? '😐' : (petType === 'cat' ? '🙀' : '🥺');
+    document.getElementById('pg-hunger-emoji').textContent = emoji;
+  }
+
+  function update(dt) {
+    const W = canvas.width, H = canvas.height;
+    // Move pet toward cursor
+    if (cursor.active) {
+      const dx = cursor.x - pet.x, dy = cursor.y - pet.y;
+      const dist = Math.hypot(dx, dy);
+      const spd = Math.min(dist * 0.13, 9);
+      if (dist > 6) {
+        pet.vx = dx / dist * spd;
+        pet.vy = dy / dist * spd;
+        if (Math.abs(dx) > 2) pet.facingLeft = dx < 0;
+      } else {
+        pet.vx *= 0.75; pet.vy *= 0.75;
+      }
+    } else {
+      // idle wander
+      pet.wobble += dt * 0.001;
+      pet.vx += Math.sin(pet.wobble) * 0.08;
+      pet.vy += Math.cos(pet.wobble * 0.7) * 0.06;
+      pet.vx *= 0.96; pet.vy *= 0.96;
+    }
+
+    const spd = Math.hypot(pet.vx, pet.vy);
+    pet.x += pet.vx; pet.y += pet.vy;
+    pet.x = Math.max(28, Math.min(W - 28, pet.x));
+    pet.y = Math.max(28, Math.min(H - 28, pet.y));
+    if (pet.eatTimer > 0) pet.eatTimer -= dt;
+
+    // Trails when moving fast
+    if (spd > 2.5 && Math.random() < 0.4) {
+      trails.push({ x: pet.x, y: pet.y, life: 0.6, size: 6 + Math.random() * 4 });
+    }
+
+    // Spawn food
+    const now = Date.now();
+    const interval = Math.max(1800, 3000 - score * 40);
+    if (now - lastFoodTime > interval && foods.length < 6) {
+      spawnFood(); lastFoodTime = now;
+    }
+
+    // Update food
+    const EAT_R = 58;
+    foods.forEach(f => {
+      if (f.eaten) return;
+      f.age += dt;
+      f.scale = Math.min(1, f.scale + dt * 0.004);
+      f.x += f.vx; f.y += f.vy;
+      if (f.x < 30 || f.x > W - 30) f.vx *= -1;
+      if (f.y < 30 || f.y > H - 30) f.vy *= -1;
+      if (f.scale > 0.6 && Math.hypot(pet.x - f.x, pet.y - f.y) < EAT_R) {
+        f.eaten = true;
+        score++; fullness = Math.min(100, fullness + 14);
+        pet.eatTimer = 700; burst(f.x, f.y); updateHUD();
+      }
+      if (f.age > f.maxAge) f.eaten = true;
+    });
+    foods = foods.filter(f => !f.eaten);
+
+    // Update particles
+    particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.life -= dt * 0.0022; });
+    particles = particles.filter(p => p.life > 0);
+
+    // Update trails
+    trails.forEach(t => { t.life -= dt * 0.004; });
+    trails = trails.filter(t => t.life > 0);
+
+    // Decay fullness
+    fullness = Math.max(0, fullness - dt * 0.0028);
+  }
+
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    const t = Date.now();
+
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#e0f2fe');
+    grad.addColorStop(1, '#dcfce7');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Ground
+    ctx.fillStyle = 'rgba(134,239,172,0.25)';
+    ctx.fillRect(0, H - 22, W, 22);
+
+    // Trails
+    trails.forEach(tr => {
+      ctx.save();
+      ctx.globalAlpha = tr.life * 0.5;
+      ctx.fillStyle = PET_CFG[petType].trail;
+      ctx.beginPath();
+      ctx.arc(tr.x, tr.y, tr.size * tr.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Food items
+    foods.forEach(f => {
+      if (f.scale <= 0) return;
+      const bob = Math.sin(t * 0.0025 + f.wobble) * 4;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, f.scale * 1.2);
+      ctx.font = `${Math.round(30 * f.scale)}px serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      // glow ring when pet is near
+      const nearDist = Math.hypot(pet.x - f.x, pet.y - f.y);
+      if (nearDist < 100 && f.scale > 0.5) {
+        const pulse = 0.5 + 0.5 * Math.sin(t * 0.01);
+        ctx.shadowColor = '#f97316';
+        ctx.shadowBlur = 10 + pulse * 8;
+      }
+      ctx.fillText(f.emoji, f.x, f.y + bob);
+      ctx.restore();
+    });
+
+    // Pet shadow
+    ctx.save();
+    ctx.globalAlpha = 0.15;
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.ellipse(pet.x, H - 14, 16, 5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Pet
+    const isMoving = Math.hypot(pet.vx, pet.vy) > 0.8;
+    const bounce = isMoving ? Math.sin(t * 0.018) * 5 : Math.sin(t * 0.006) * 2;
+    const eatPulse = pet.eatTimer > 0 ? 1 + Math.sin(pet.eatTimer * 0.025) * 0.18 : 1;
+    const emojis = PET_CFG[petType].emojis;
+    let petEmoji = pet.eatTimer > 300 ? emojis.eat : fullness > 70 ? emojis.happy : fullness < 10 && score > 4 ? emojis.hungry : isMoving ? emojis.move : emojis.idle;
+
+    ctx.save();
+    ctx.translate(pet.x, pet.y + bounce);
+    ctx.scale(pet.facingLeft ? -1 : 1, 1);
+    ctx.scale(eatPulse, eatPulse);
+    ctx.font = '44px serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(petEmoji, 0, 0);
+    ctx.restore();
+
+    // Cursor dot
+    if (cursor.active && cursor.x > 0) {
+      ctx.save();
+      ctx.globalAlpha = 0.5;
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.arc(cursor.x, cursor.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Particles
+    particles.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.life);
+      if (p.isEmoji) {
+        ctx.font = `${p.size}px serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(p.emoji, p.x, p.y);
+      } else {
+        ctx.font = `bold ${p.size}px sans-serif`;
+        ctx.fillStyle = p.color;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.text, p.x, p.y);
+      }
+      ctx.restore();
+    });
+  }
+
+  function loop(ts) {
+    const dt = Math.min(ts - lastTime, 60);
+    lastTime = ts;
+    resize();
+    update(dt);
+    draw();
+    animId = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (animId) return;
+    resize();
+    pet.x = canvas.width / 2; pet.y = canvas.height / 2;
+    lastFoodTime = Date.now() - 1500;
+    lastTime = performance.now();
+    animId = requestAnimationFrame(loop);
+  }
+
+  function stop() {
+    if (animId) { cancelAnimationFrame(animId); animId = null; }
+  }
+
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * (canvas.width / r.width),
+      y: (e.clientY - r.top) * (canvas.height / r.height)
+    };
+  }
+
+  canvas.addEventListener('mousemove', e => { const p = getPos(e); cursor.x = p.x; cursor.y = p.y; cursor.active = true; });
+  canvas.addEventListener('mouseleave', () => { cursor.active = false; });
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); const p = getPos(e.touches[0]); cursor.x = p.x; cursor.y = p.y; cursor.active = true; }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const p = getPos(e.touches[0]); cursor.x = p.x; cursor.y = p.y; cursor.active = true;
+    // Tap drops food near touch point
+    if (foods.length < 6) {
+      const cfg = PET_CFG[petType];
+      foods.push({ x: p.x + (Math.random()-0.5)*60, y: p.y + (Math.random()-0.5)*60,
+        emoji: cfg.foods[Math.floor(Math.random()*cfg.foods.length)],
+        age:0, maxAge:8000, scale:0, vx:0, vy:0, eaten:false, wobble:0 });
+    }
+  }, { passive: false });
+  canvas.addEventListener('touchend', () => { cursor.active = false; });
+
+  window.pgSetPet = function(type) {
+    petType = type;
+    document.getElementById('pg-btn-cat').classList.toggle('active', type==='cat');
+    document.getElementById('pg-btn-dog').classList.toggle('active', type==='dog');
+    foods = []; score = 0; fullness = 0; lastFoodTime = 0; updateHUD();
+  };
+
+  // Hook into switchTool
+  const _orig = window.switchTool;
+  window.switchTool = function(id) {
+    _orig && _orig(id);
+    id === 'quiz' ? setTimeout(start, 60) : stop();
+  };
+
+  window.addEventListener('resize', () => { if (animId) resize(); });
+  updateHUD();
+  if (document.getElementById('quiz').classList.contains('active')) start();
+})();
 
 /* ========================================================
    INIT

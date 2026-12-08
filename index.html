@@ -23,7 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded&amp;display=block&amp;icon_names=cookie,directions_walk,health_and_safety,local_fire_department,monitor_weight,payments,restaurant,show_chart,skillet,sports_esports,vaccines,water_drop">
 <link rel="stylesheet" href="/assets/home.css">
+<script defer src="/assets/tool-catalog.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,55 +67,105 @@
   </section>
 
   <section class="directory" id="more-tools" aria-labelledby="tools-title">
-    <h2 id="tools-title">More pet tools</h2>
-    <div class="tool-grid">
-      <details class="tool-group nutrition" name="pet-tool-category">
-        <summary class="category-tile">
-          <span class="group-icon" aria-hidden="true"></span>
-          <span><strong>Feeding &amp; hydration</strong><small>Portions, calories &amp; water</small></span>
-          <span class="category-control" aria-hidden="true"></span>
-        </summary>
-        <ul class="tool-list">
-          <li id="food"><a class="tool-link" href="/pet-food-portion-calculator/">Food Portion Calculator</a></li>
-          <li id="calorie"><a class="tool-link" href="/pet-calorie-calculator/">Pet Calorie Calculator</a></li>
-          <li id="water"><a class="tool-link" href="/pet-water-intake-calculator/">Water Intake Calculator</a></li>
-          <li id="treat"><a class="tool-link" href="/pet-treat-calorie-calculator/">Treat Calorie Calculator</a></li>
-          <li id="homemade"><a class="tool-link" href="/homemade-pet-food-calculator/">Homemade Food Calories</a></li>
-        </ul>
-      </details>
-
-      <details class="tool-group growth" name="pet-tool-category">
-        <summary class="category-tile">
-          <span class="group-icon" aria-hidden="true"></span>
-          <span><strong>Growth &amp; weight</strong><small>Adult size &amp; body condition</small></span>
-          <span class="category-control" aria-hidden="true"></span>
-        </summary>
-        <ul class="tool-list">
-          <li id="growth"><a class="tool-link" href="/puppy-kitten-growth-calculator/">Puppy &amp; Kitten Growth</a></li>
-          <li id="weight"><a class="tool-link" href="/pet-weight-checker/">Weight &amp; Body Condition</a></li>
-        </ul>
-      </details>
-
-      <details class="tool-group care" name="pet-tool-category">
-        <summary class="category-tile">
-          <span class="group-icon" aria-hidden="true"></span>
-          <span><strong>Care &amp; safety</strong><small>Food safety, vaccines &amp; more</small></span>
-          <span class="category-control" aria-hidden="true"></span>
-        </summary>
-        <ul class="tool-list">
-          <li id="toxic"><a class="tool-link" href="/pet-toxic-food-checker/">Toxic Food Checker</a></li>
-          <li id="vaccine"><a class="tool-link" href="/pet-vaccine-schedule/">Pet Vaccine Schedule</a></li>
-          <li id="exercise"><a class="tool-link" href="/pet-exercise-calculator/">Pet Exercise Calculator</a></li>
-          <li id="cost"><a class="tool-link" href="/pet-cost-calculator/">Pet Cost Calculator</a></li>
-        </ul>
-      </details>
-
-      <a class="tool-group category-tile play" id="quiz" href="/pet-food-frenzy/">
-        <span class="group-icon" aria-hidden="true"></span>
-        <span><strong>Pet Food Frenzy</strong><small>60-second game</small></span>
-        <span class="play-arrow" aria-hidden="true">↗</span>
-      </a>
+    <div class="directory-heading">
+      <h2 id="tools-title">Explore pet tools</h2>
+      <div class="tool-filters" role="group" aria-label="Filter pet tools" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All tools</button>
+        <button type="button" data-filter="feeding" aria-pressed="false">Feeding</button>
+        <button type="button" data-filter="growth" aria-pressed="false">Growth</button>
+        <button type="button" data-filter="care" aria-pressed="false">Care</button>
+      </div>
     </div>
+    <span class="visually-hidden" role="status" id="tool-results"></span>
+    <div class="tool-groups">
+      <section class="tool-group tool-group--feeding" data-category="feeding" aria-labelledby="feeding-title">
+        <h3 id="feeding-title">Feeding &amp; hydration</h3>
+        <ul class="tool-list">
+          <li id="food">
+            <a class="tool-link" href="/pet-food-portion-calculator/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">restaurant</span>
+              <span>Food Portions</span>
+            </a>
+          </li>
+          <li id="calorie">
+            <a class="tool-link" href="/pet-calorie-calculator/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">local_fire_department</span>
+              <span>Daily Calories</span>
+            </a>
+          </li>
+          <li id="water">
+            <a class="tool-link" href="/pet-water-intake-calculator/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">water_drop</span>
+              <span>Water Intake</span>
+            </a>
+          </li>
+          <li id="treat">
+            <a class="tool-link" href="/pet-treat-calorie-calculator/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">cookie</span>
+              <span>Treat Allowance</span>
+            </a>
+          </li>
+          <li id="homemade">
+            <a class="tool-link" href="/homemade-pet-food-calculator/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">skillet</span>
+              <span>Homemade Food Calories</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="tool-group tool-group--growth" data-category="growth" aria-labelledby="growth-title">
+        <h3 id="growth-title">Growth &amp; weight</h3>
+        <ul class="tool-list">
+          <li id="growth">
+            <a class="tool-link" href="/puppy-kitten-growth-calculator/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">show_chart</span>
+              <span>Puppy &amp; Kitten Growth</span>
+            </a>
+          </li>
+          <li id="weight">
+            <a class="tool-link" href="/pet-weight-checker/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">monitor_weight</span>
+              <span>Weight &amp; Body Condition</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="tool-group tool-group--care" data-category="care" aria-labelledby="care-title">
+        <h3 id="care-title">Care &amp; safety</h3>
+        <ul class="tool-list">
+          <li id="toxic">
+            <a class="tool-link" href="/pet-toxic-food-checker/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">health_and_safety</span>
+              <span>Toxic Food Checker</span>
+            </a>
+          </li>
+          <li id="vaccine">
+            <a class="tool-link" href="/pet-vaccine-schedule/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">vaccines</span>
+              <span>Vaccine Schedule</span>
+            </a>
+          </li>
+          <li id="exercise">
+            <a class="tool-link" href="/pet-exercise-calculator/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">directions_walk</span>
+              <span>Exercise Calculator</span>
+            </a>
+          </li>
+          <li id="cost">
+            <a class="tool-link" href="/pet-cost-calculator/">
+              <span class="tool-icon material-symbols-rounded" aria-hidden="true">payments</span>
+              <span>Pet Cost Calculator</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <a class="play-link" id="quiz" href="/pet-food-frenzy/">
+      <span class="tool-icon material-symbols-rounded" aria-hidden="true">sports_esports</span>
+      <span><strong>Pet Food Frenzy</strong><small>60-second game</small></span>
+      <span class="play-action" aria-hidden="true">Play →</span>
+    </a>
   </section>
 </main>
 

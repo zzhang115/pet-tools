@@ -1,9 +1,48 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.pawsmartmate.com/</loc>
-    <lastmod>2026-06-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/dog-age-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/cat-age-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-calorie-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-food-portion-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-weight-checker/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-toxic-food-checker/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-vaccine-schedule/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-cost-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/puppy-kitten-growth-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/homemade-pet-food-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-food-frenzy/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-water-intake-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-treat-calorie-calculator/</loc>
+  </url>
+  <url>
+    <loc>https://www.pawsmartmate.com/pet-exercise-calculator/</loc>
   </url>
 </urlset>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog &amp; Cat Weight and Body Condition Checker | PawSmartMate</title>
+<meta name="description" content="Compare your pet’s weight with its breed reference range and use a body-condition guide to record what you observe.">
+<link rel="canonical" href="https://www.pawsmartmate.com/pet-weight-checker/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/pet-weight-checker/">
+<meta property="og:title" content="Dog &amp; Cat Weight and Body Condition Checker | PawSmartMate">
+<meta property="og:description" content="Compare your pet’s weight with its breed reference range and use a body-condition guide to record what you observe.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/hero-banner.png">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="PawSmartMate tools for dogs and cats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16a34a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Dog & Cat Weight and Body Condition Checker",
+      "url": "https://www.pawsmartmate.com/pet-weight-checker/",
+      "description": "Compare your pet’s weight with its breed reference range and use a body-condition guide to record what you observe.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PawSmartMate",
+          "item": "https://www.pawsmartmate.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dog & Cat Weight and Body Condition Checker",
+          "item": "https://www.pawsmartmate.com/pet-weight-checker/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="logo-icon" aria-hidden="true">🐾</span> PawSmartMate</a>
+    <a class="site-nav-link" href="/#tools">All Pet Tools</a>
+  </div>
+</header>
+<main class="main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Pet Tools</a><span aria-hidden="true">›</span><span aria-current="page">Weight &amp; Body Condition</span></nav>
+  <div class="page-intro"><h1>Dog &amp; Cat Weight and Body Condition Checker</h1><p>Compare your pet’s weight with its breed reference range and use a body-condition guide to record what you observe.</p></div>
+<section id="weight" class="tool-section active">
+  <div class="two-col">
+    <div class="card">
+      <h2 class="card-title">⚖️ Ideal Weight & BCS Estimator</h2>
+      <div class="pet-toggle">
+        <button class="pet-btn active" id="wt-dog-btn" onclick="setPetType('wt','dog')">🐶 Dog</button>
+        <button class="pet-btn" id="wt-cat-btn" onclick="setPetType('wt','cat')">🐱 Cat</button>
+      </div>
+      <div class="form-grid">
+        <div class="fg">
+          <label>Current Weight (lbs)</label>
+          <input type="number" id="wt-current" min="1" max="300" placeholder="e.g. 35">
+        </div>
+        <div class="fg" id="wt-breed-wrap">
+          <label>Breed</label>
+          <select id="wt-breed"></select>
+        </div>
+        <div class="fg">
+          <label>Sex</label>
+          <select id="wt-gender">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Visually Assess (BCS 1–9)</label>
+          <select id="wt-bcs">
+            <option value="1">1 — Emaciated (ribs visible)</option>
+            <option value="2">2 — Very thin</option>
+            <option value="3">3 — Thin</option>
+            <option value="4">4 — Underweight</option>
+            <option value="5" selected>5 — Ideal</option>
+            <option value="6">6 — Overweight</option>
+            <option value="7">7 — Heavy</option>
+            <option value="8">8 — Obese</option>
+            <option value="9">9 — Severely obese</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-calc" onclick="calcWeight()">Assess Weight →</button>
+    </div>
+    <div class="card">
+      <div class="card-title">📖 How to Assess BCS at Home</div>
+      <img id="bcs-pet-photo" src="/images/bcs-dog.png" alt="Dog body condition score — underweight to obese" class="section-img" loading="lazy">
+      <div class="section-intro">The Body Condition Score (BCS) is a 9-point scale used by vets worldwide to assess body fat.</div>
+      <table class="info-table">
+        <thead><tr><th>BCS</th><th>Description</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>1–2</td><td>Bones clearly visible, no fat</td><td><span class="badge badge-red">Immediate vet visit</span></td></tr>
+          <tr><td>3</td><td>Ribs easily felt, minimal fat</td><td><span class="badge badge-amber">Increase calories</span></td></tr>
+          <tr><td>4</td><td>Ribs easily felt, slight cover</td><td><span class="badge badge-amber">Monitor & feed more</span></td></tr>
+          <tr><td>5</td><td>Ribs felt, slight fat cover ✓</td><td><span class="badge badge-green">Ideal weight</span></td></tr>
+          <tr><td>6</td><td>Ribs felt with pressure</td><td><span class="badge badge-amber">Slight reduction</span></td></tr>
+          <tr><td>7</td><td>Ribs hard to feel, fat deposits</td><td><span class="badge badge-orange">Reduce calories 15%</span></td></tr>
+          <tr><td>8–9</td><td>Ribs not palpable, heavy fat</td><td><span class="badge badge-red">Vet weight plan needed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="wt-results" class="results-section">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Current Weight</div><div class="kpi-val" id="wt-curr-kpi">—</div><div class="kpi-sub">lbs</div></div>
+      <div class="kpi green"><div class="kpi-label">Ideal Weight Range</div><div class="kpi-val" id="wt-ideal">—</div><div class="kpi-sub">lbs</div></div>
+      <div class="kpi amber"><div class="kpi-label">Difference</div><div class="kpi-val" id="wt-diff">—</div><div class="kpi-sub" id="wt-diff-sub">—</div></div>
+      <div class="kpi" id="wt-bcs-kpi"><div class="kpi-label">BCS Score</div><div class="kpi-val" id="wt-bcs-val">—</div><div class="kpi-sub" id="wt-bcs-label">—</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Body Condition Score Visual</div>
+      <div class="bcs-labels"><span>Underweight ←</span><span>→ Obese</span></div>
+      <div class="bcs-grid" id="bcs-visual"></div>
+    </div>
+    <div class="result-box" id="wt-advice">
+      <h3 id="wt-advice-title">Weight Recommendation</h3>
+      <p id="wt-advice-text">—</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Weight Loss Plan (if needed)</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="weightChart"></canvas></div>
+      <p id="wt-plan-text" style="font-size:.85rem;color:var(--muted);margin-top:.75rem;line-height:1.7"></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">📖 How Weight Assessment Works</div>
+    <div class="tool-intro" style="margin-bottom:0">
+      <strong>⚖️ Weight &amp; Body Condition</strong> — Over 50% of US pets are overweight or obese — the most common preventable disease in companion animals. Use Body Condition Score (BCS) and this calculator to assess your pet's ideal weight range. BCS is a 9-point scale: 5 is ideal, 6–7 is overweight, 8–9 is obese. For every point above 5, reduce daily calories by ~15% and recheck every 4 weeks.
+    </div>
+  </div>
+</section>
+  <section class="related-tools">
+    <h2>Related Pet Tools</h2>
+    <ul class="related-links"><li><a href="/puppy-kitten-growth-calculator/">Puppy &amp; Kitten Growth Calculator</a></li><li><a href="/pet-calorie-calculator/">Dog &amp; Cat Calorie Calculator</a></li><li><a href="/pet-exercise-calculator/">Dog &amp; Cat Exercise Calculator</a></li></ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo">PawSmartMate</a>
+    <div class="footer-links">
+      <a href="/#tools">All Pet Tools</a>
+      <a href="/dog-age-calculator/">Dog Age Calculator</a>
+      <a href="/cat-age-calculator/">Cat Age Calculator</a>
+      <a href="/pet-calorie-calculator/">Pet Calorie Calculator</a>
+    </div>
+    <p class="footer-note">For educational purposes only. For medical questions about your pet, contact a licensed veterinarian.</p>
+  </div>
+</footer>
+</body>
+</html>

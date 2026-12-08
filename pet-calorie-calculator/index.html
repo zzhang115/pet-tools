@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog &amp; Cat Calorie Calculator | PawSmartMate</title>
+<meta name="description" content="Estimate daily calories for a dog or cat using weight, life stage, and activity. Look up typical breed weights and compare feeding plans.">
+<link rel="canonical" href="https://www.pawsmartmate.com/pet-calorie-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/pet-calorie-calculator/">
+<meta property="og:title" content="Dog &amp; Cat Calorie Calculator | PawSmartMate">
+<meta property="og:description" content="Estimate daily calories for a dog or cat using weight, life stage, and activity. Look up typical breed weights and compare feeding plans.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/hero-banner.png">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="PawSmartMate tools for dogs and cats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16a34a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Dog & Cat Calorie Calculator",
+      "url": "https://www.pawsmartmate.com/pet-calorie-calculator/",
+      "description": "Estimate daily calories for a dog or cat using weight, life stage, and activity. Look up typical breed weights and compare feeding plans.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PawSmartMate",
+          "item": "https://www.pawsmartmate.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dog & Cat Calorie Calculator",
+          "item": "https://www.pawsmartmate.com/pet-calorie-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="logo-icon" aria-hidden="true">🐾</span> PawSmartMate</a>
+    <a class="site-nav-link" href="/#tools">All Pet Tools</a>
+  </div>
+</header>
+<main class="main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Pet Tools</a><span aria-hidden="true">›</span><span aria-current="page">Daily Calories</span></nav>
+  <div class="page-intro"><h1>Dog &amp; Cat Calorie Calculator</h1><p>Estimate daily calories for a dog or cat using weight, life stage, and activity. Look up typical breed weights and compare feeding plans.</p></div>
+<section id="calorie" class="tool-section active">
+  <div class="card">
+    <h2 class="card-title">🔥 Dog & Cat Calorie Calculator</h2>
+    <div class="pet-toggle">
+      <button class="pet-btn active" id="calorie-dog-btn" onclick="setPetType('calorie','dog')">🐶 Dog</button>
+      <button class="pet-btn" id="calorie-cat-btn" onclick="setPetType('calorie','cat')">🐱 Cat</button>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Breed <small style="font-weight:400;color:#6b7280">— auto-fills weight</small></label>
+        <select id="cal-breed" onchange="applyCalorieBreedWeight()">
+          <option value="">— select breed to auto-fill weight —</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Current Weight (lbs)</label>
+        <input type="number" id="cal-weight" min="1" max="250" placeholder="e.g. 25">
+      </div>
+      <div class="fg">
+        <label>Target Weight (lbs) <small style="font-weight:400;color:#6b7280">optional — for weight goals</small></label>
+        <input type="number" id="cal-target-wt" min="1" max="250" placeholder="leave blank = current">
+      </div>
+      <div class="fg">
+        <label>Spayed / Neutered</label>
+        <select id="cal-neuter">
+          <option value="yes" selected>Yes — spayed or neutered</option>
+          <option value="no">No — intact</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Life Stage</label>
+        <select id="cal-stage">
+          <option value="puppy-early">Puppy / Kitten under 4 months</option>
+          <option value="puppy-late">Puppy / Kitten 4–12 months</option>
+          <option value="adult" selected>Adult (1–7 years)</option>
+          <option value="senior">Senior (7+ years)</option>
+          <option value="pregnant">Pregnant</option>
+          <option value="lactating">Nursing / Lactating</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Activity Level</label>
+        <select id="cal-activity">
+          <option value="sedentary">Sedentary (mostly rests, no regular exercise)</option>
+          <option value="low">Low (short daily walks or indoor-only cat)</option>
+          <option value="moderate" selected>Moderate (daily walks / active indoor pet)</option>
+          <option value="active">Active (vigorous daily exercise or outdoor cat)</option>
+          <option value="very-active">Very Active / Working dog (agility, sled, herding)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Food Type</label>
+        <select id="cal-food-type" onchange="updateCalFoodType()">
+          <option value="dry" selected>Dry kibble only</option>
+          <option value="wet">Wet / canned food only</option>
+          <option value="mixed">Mixed (50% dry + 50% wet)</option>
+        </select>
+      </div>
+      <div class="fg" id="cal-dry-density-wrap">
+        <label>Dry Food Density (kcal / cup)</label>
+        <input type="number" id="cal-dry-kcal" min="100" max="700" placeholder="e.g. 350" value="350">
+      </div>
+      <div class="fg" id="cal-wet-density-wrap" style="display:none">
+        <label>Wet Food Density (kcal / 3 oz can)</label>
+        <input type="number" id="cal-wet-kcal" min="20" max="300" placeholder="e.g. 90" value="90">
+      </div>
+    </div>
+    <button class="btn-calc" onclick="calcCalorie()">Calculate Daily Calories →</button>
+  </div>
+
+  <div id="calorie-results" class="results-section">
+    <div class="result-img-wrap" id="cal-result-img" style="display:none">
+      <img src="/images/result-card.png" alt="Happy pet — personalized feeding plan" loading="lazy">
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Resting Calories (RER)</div><div class="kpi-val" id="cal-rer">—</div><div class="kpi-sub">kcal/day</div></div>
+      <div class="kpi sky"><div class="kpi-label">Daily Target (DER)</div><div class="kpi-val" id="cal-der">—</div><div class="kpi-sub">kcal/day</div></div>
+      <div class="kpi amber"><div class="kpi-label">Treat Budget</div><div class="kpi-val" id="cal-treat">—</div><div class="kpi-sub">kcal/day max (10% rule)</div></div>
+      <div class="kpi green"><div class="kpi-label">Food Per Day</div><div class="kpi-val" id="cal-food-day">—</div><div class="kpi-sub" id="cal-food-day-sub">—</div></div>
+    </div>
+
+    <div class="result-box">
+      <h3>🍽️ Meal Plan</h3>
+      <p id="cal-meal-plan-text">—</p>
+    </div>
+
+    <div class="card" id="cal-timeline-box" style="display:none">
+      <div class="card-title">📈 Weight Management Timeline</div>
+      <p id="cal-timeline-text" style="padding:0 1rem 1rem;margin:0;color:#374151;line-height:1.6">—</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Daily Calorie Composition</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="calorieChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Calorie Reference by Weight</div>
+      <div style="overflow-x:auto">
+        <table class="info-table">
+          <thead><tr><th>Weight</th><th>RER (kcal)</th><th>Neutered Adult (kcal)</th><th>Active Adult (kcal)</th></tr></thead>
+          <tbody id="cal-ref-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">📖 How the Calorie Calculator Works</div>
+    <div class="tool-intro" style="margin-bottom:0">
+      <strong>🔥 Daily Calorie Needs</strong> — This calculator uses the veterinary-standard RER (Resting Energy Requirement) formula: <strong>RER = 70 × (body weight in kg)<sup>0.75</sup></strong>. RER is multiplied by a life-stage factor to produce the Daily Energy Requirement (DER). Neutered pets need roughly 10–20% fewer calories than intact animals. For safe weight loss, feed ~80% of DER — but never below RER. For cats specifically, rapid weight loss risks hepatic lipidosis (fatty liver disease), so keep loss to 0.5–1% of body weight per week maximum. Treats should never exceed 10% of daily calories to avoid nutrient imbalance.
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">🐕 Popular Breeds Calorie Guide</div>
+    <p class="section-intro">Daily calorie needs for popular dog and cat breeds at typical adult weight. Based on veterinary RER formula (70 × kg<sup>0.75</sup>) for a neutered adult. Use the calculator above for your pet's exact number.</p>
+    <div class="pet-toggle" style="margin-bottom:1rem">
+      <button class="pet-btn active" id="breed-guide-dog-btn" onclick="setBreedGuideType('dog')">🐶 Dogs</button>
+      <button class="pet-btn" id="breed-guide-cat-btn" onclick="setBreedGuideType('cat')">🐱 Cats</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="info-table" id="breed-guide-table">
+        <thead><tr><th>Breed</th><th>Typical Adult Weight</th><th>RER (kcal/day)</th><th>Neutered Adult (kcal/day)</th><th>Active Adult (kcal/day)</th></tr></thead>
+        <tbody id="breed-guide-body"></tbody>
+      </table>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:.75rem">Calorie ranges shown for typical male adult weight. Active adult uses 1.9× RER multiplier (daily vigorous exercise). Neutered adult uses 1.6× RER. Adjust for your pet's actual weight and body condition score every 4 weeks.</p>
+  </div>
+</section>
+<section class="card tool-method"><h2>Frequently asked questions</h2>
+    <details class="faq-item"><summary class="faq-q">How do I use a dog calorie calculator?</summary><div class="faq-a">Enter your dog's weight (or select a breed to auto-fill the typical weight), choose life stage, spayed/neutered status, and activity level. The calculator computes the Resting Energy Requirement (<strong>RER = 70 × kg<sup>0.75</sup></strong>) and multiplies it by a life-stage factor to get the Daily Energy Requirement (DER). Enter your food's kcal/cup (from the bag) to get an estimated cup count per meal. Reassess every 4 weeks based on body condition score.</div></details>
+    <details class="faq-item"><summary class="faq-q">How many calories does a Labrador Retriever need per day?</summary><div class="faq-a">A typical 70 lb neutered adult Labrador with moderate activity needs approximately <strong>1,100–1,250 kcal/day</strong>. Active or working Labs can need 1,400–1,600 kcal/day. Labradors are genetically prone to obesity (many lack the normal satiety response) — never free-feed a Lab and always measure portions precisely. Use our Calorie Calculator above and select "Labrador Retriever" for a tailored calculation.</div></details>
+    <details class="faq-item"><summary class="faq-q">How many calories does a Golden Retriever need per day?</summary><div class="faq-a">A typical 70 lb neutered adult Golden Retriever with moderate activity needs approximately <strong>1,100–1,200 kcal/day</strong>. Active Goldens (daily runs, fetch, swimming) may need 1,400–1,500 kcal/day. Goldens tend to gain weight in middle age — reduce calories by 10–15% around age 7 or when activity decreases. Ribs should be easily felt with gentle pressure but not visible.</div></details>
+    <details class="faq-item"><summary class="faq-q">How many calories does a kitten need per day?</summary><div class="faq-a">Kittens under 6 months need roughly 2–3× their future adult calorie needs to support rapid growth. A 3 lb kitten needs ~200–250 kcal/day; a 5 lb kitten at 6 months needs ~280–320 kcal/day. Use kitten-formula food (higher protein and fat) until 12 months for most breeds. Feed 3–4 small meals per day under 6 months, then transition to 2 meals/day. Never restrict calories in a growing kitten — nutritional deficiency during growth causes irreversible damage.</div></details>
+    <details class="faq-item"><summary class="faq-q">How many calories should my dog eat per day?</summary><div class="faq-a">It depends on weight, life stage, and activity. The formula is <strong>RER = 70 × (kg body weight)<sup>0.75</sup></strong>, multiplied by a life-stage factor (1.6 for a neutered adult, 1.8 for intact, 3.0 for puppies). A 25 lb neutered adult dog with moderate activity needs roughly 650–750 kcal/day. Use our Calorie Calculator to estimate the starting amount — bag recommendations are often 20–30% too high.</div></details>
+    <details class="faq-item"><summary class="faq-q">How many calories does a cat need per day?</summary><div class="faq-a">Most adult indoor cats need 180–300 kcal/day depending on weight and activity. A typical 10 lb neutered indoor cat needs ~200–240 kcal/day. Outdoor or active cats need 20–40% more. Over 50% of US cats are overweight — precise measuring with a food scale or graduated cup makes a real difference.</div></details>
+</section>
+  <section class="related-tools">
+    <h2>Related Pet Tools</h2>
+    <ul class="related-links"><li><a href="/pet-food-portion-calculator/">Dog &amp; Cat Food Portion Calculator</a></li><li><a href="/pet-treat-calorie-calculator/">Dog &amp; Cat Treat Calorie Calculator</a></li><li><a href="/pet-weight-checker/">Dog &amp; Cat Weight and Body Condition Checker</a></li></ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo">PawSmartMate</a>
+    <div class="footer-links">
+      <a href="/#tools">All Pet Tools</a>
+      <a href="/dog-age-calculator/">Dog Age Calculator</a>
+      <a href="/cat-age-calculator/">Cat Age Calculator</a>
+      <a href="/pet-calorie-calculator/">Pet Calorie Calculator</a>
+    </div>
+    <p class="footer-note">For educational purposes only. For medical questions about your pet, contact a licensed veterinarian.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog &amp; Cat Water Intake Calculator | PawSmartMate</title>
+<meta name="description" content="Estimate your pet’s daily water intake using body weight, food type, and activity. See how wet food contributes to the estimate.">
+<link rel="canonical" href="https://www.pawsmartmate.com/pet-water-intake-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/pet-water-intake-calculator/">
+<meta property="og:title" content="Dog &amp; Cat Water Intake Calculator | PawSmartMate">
+<meta property="og:description" content="Estimate your pet’s daily water intake using body weight, food type, and activity. See how wet food contributes to the estimate.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/hero-banner.png">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="PawSmartMate tools for dogs and cats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16a34a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Dog & Cat Water Intake Calculator",
+      "url": "https://www.pawsmartmate.com/pet-water-intake-calculator/",
+      "description": "Estimate your pet’s daily water intake using body weight, food type, and activity. See how wet food contributes to the estimate.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PawSmartMate",
+          "item": "https://www.pawsmartmate.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dog & Cat Water Intake Calculator",
+          "item": "https://www.pawsmartmate.com/pet-water-intake-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="logo-icon" aria-hidden="true">🐾</span> PawSmartMate</a>
+    <a class="site-nav-link" href="/#tools">All Pet Tools</a>
+  </div>
+</header>
+<main class="main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Pet Tools</a><span aria-hidden="true">›</span><span aria-current="page">Water Intake</span></nav>
+  <div class="page-intro"><h1>Dog &amp; Cat Water Intake Calculator</h1><p>Estimate your pet’s daily water intake using body weight, food type, and activity. See how wet food contributes to the estimate.</p></div>
+<section id="water" class="tool-section active">
+  <div class="card">
+    <h2 class="card-title">💧 Daily Water Needs Calculator</h2>
+    <p class="section-intro">Proper hydration is as important as nutrition. Calculate how much water your pet needs each day based on weight and diet type.</p>
+    <div class="pet-toggle">
+      <button class="pet-btn active" id="water-dog-btn" onclick="setPetType('water','dog')">🐶 Dog</button>
+      <button class="pet-btn" id="water-cat-btn" onclick="setPetType('water','cat')">🐱 Cat</button>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Weight</label>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <input type="number" id="water-weight" style="flex:1" placeholder="e.g. 25" min="0.5" max="120" step="0.1">
+          <select id="water-unit" style="width:90px">
+            <option value="lbs">lbs</option>
+            <option value="kg">kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Primary Diet Type</label>
+        <select id="water-diet">
+          <option value="dry">Dry kibble only (needs full water intake)</option>
+          <option value="mixed">Mixed (dry + wet food)</option>
+          <option value="wet">Wet/canned food only (food provides ~70% water)</option>
+          <option value="raw">Raw food diet</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Activity Level</label>
+        <select id="water-activity">
+          <option value="low">Low (mostly indoors, minimal activity)</option>
+          <option value="moderate" selected>Moderate (daily walks)</option>
+          <option value="high">High (active outdoor/working dog)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-calc" onclick="calcWater()">Calculate Water Needs →</button>
+    <div id="water-results" style="display:none;margin-top:1.5rem;animation:fadeUp .35s ease">
+      <div class="kpi-grid">
+        <div class="kpi sky"><div class="kpi-label">Total Daily Water</div><div class="kpi-val" id="water-total">—</div><div class="kpi-sub">oz / day</div></div>
+        <div class="kpi green"><div class="kpi-label">From Drinking</div><div class="kpi-val" id="water-drink">—</div><div class="kpi-sub">oz / day needed</div></div>
+        <div class="kpi amber"><div class="kpi-label">In ml</div><div class="kpi-val" id="water-ml">—</div><div class="kpi-sub">ml / day (drinking)</div></div>
+      </div>
+      <div id="water-tips" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--radius);padding:1rem;font-size:.9rem;line-height:1.7"></div>
+    </div>
+    <div class="explainer">
+      <strong>💧 Hydration Formula</strong> — Dogs need approximately <strong>1 oz of water per pound of body weight</strong> per day. Cats need about <strong>3.5–4 oz per kg</strong>. Wet food (70–80% moisture) significantly reduces drinking needs. Active pets, nursing mothers, and pets in hot weather need 20–50% more. Signs of dehydration: dry gums, loss of skin elasticity, lethargy.
+    </div>
+  </div>
+</section>
+  <section class="related-tools">
+    <h2>Related Pet Tools</h2>
+    <ul class="related-links"><li><a href="/pet-food-portion-calculator/">Dog &amp; Cat Food Portion Calculator</a></li><li><a href="/pet-exercise-calculator/">Dog &amp; Cat Exercise Calculator</a></li><li><a href="/pet-calorie-calculator/">Dog &amp; Cat Calorie Calculator</a></li></ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo">PawSmartMate</a>
+    <div class="footer-links">
+      <a href="/#tools">All Pet Tools</a>
+      <a href="/dog-age-calculator/">Dog Age Calculator</a>
+      <a href="/cat-age-calculator/">Cat Age Calculator</a>
+      <a href="/pet-calorie-calculator/">Pet Calorie Calculator</a>
+    </div>
+    <p class="footer-note">For educational purposes only. For medical questions about your pet, contact a licensed veterinarian.</p>
+  </div>
+</footer>
+</body>
+</html>

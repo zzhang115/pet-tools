@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog &amp; Cat Food Portion Calculator | PawSmartMate</title>
+<meta name="description" content="Estimate daily and per-meal portions for dry, wet, or mixed pet food using the calorie density printed on the package.">
+<link rel="canonical" href="https://www.pawsmartmate.com/pet-food-portion-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/pet-food-portion-calculator/">
+<meta property="og:title" content="Dog &amp; Cat Food Portion Calculator | PawSmartMate">
+<meta property="og:description" content="Estimate daily and per-meal portions for dry, wet, or mixed pet food using the calorie density printed on the package.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/hero-banner.png">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="PawSmartMate tools for dogs and cats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16a34a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Dog & Cat Food Portion Calculator",
+      "url": "https://www.pawsmartmate.com/pet-food-portion-calculator/",
+      "description": "Estimate daily and per-meal portions for dry, wet, or mixed pet food using the calorie density printed on the package.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PawSmartMate",
+          "item": "https://www.pawsmartmate.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dog & Cat Food Portion Calculator",
+          "item": "https://www.pawsmartmate.com/pet-food-portion-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="logo-icon" aria-hidden="true">🐾</span> PawSmartMate</a>
+    <a class="site-nav-link" href="/#tools">All Pet Tools</a>
+  </div>
+</header>
+<main class="main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Pet Tools</a><span aria-hidden="true">›</span><span aria-current="page">Food Portions</span></nav>
+  <div class="page-intro"><h1>Dog &amp; Cat Food Portion Calculator</h1><p>Estimate daily and per-meal portions for dry, wet, or mixed pet food using the calorie density printed on the package.</p></div>
+<section id="food" class="tool-section active">
+  <div class="card">
+    <h2 class="card-title">🔥 Dog & Cat Food Portion Calculator</h2>
+    <div class="tool-intro">
+      <strong>How many calories does my dog or cat need?</strong> Enter your pet's details for a starting calorie estimate and use their food's calorie density to estimate portions. Supports dry food, wet food, mixed feeding, and weight loss or gain goals.
+    </div>
+    <div class="pet-toggle">
+      <button class="pet-btn active" id="food-dog-btn" onclick="setPetType('food','dog')">🐶 Dog</button>
+      <button class="pet-btn" id="food-cat-btn" onclick="setPetType('food','cat')">🐱 Cat</button>
+    </div>
+    <div style="margin-bottom:1rem">
+      <label style="display:block;margin-bottom:.45rem;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Weight Goal</label>
+      <div class="pet-toggle" style="width:auto">
+        <button class="pet-btn active" id="food-goal-maintain" onclick="setFoodGoal('maintain')">⚖️ Maintain</button>
+        <button class="pet-btn" id="food-goal-lose" onclick="setFoodGoal('lose')">📉 Lose Weight</button>
+        <button class="pet-btn" id="food-goal-gain" onclick="setFoodGoal('gain')">📈 Gain Weight</button>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Weight (lbs)</label>
+        <input type="number" id="food-weight" min="1" max="250" placeholder="e.g. 25">
+      </div>
+      <div class="fg">
+        <label>Age (years)</label>
+        <input type="number" id="food-age" min="0" max="25" step="0.5" placeholder="e.g. 3">
+      </div>
+      <div class="fg">
+        <label>Life Stage</label>
+        <select id="food-stage">
+          <option value="puppy">Puppy / Kitten (&lt; 1 yr)</option>
+          <option value="adult" selected>Adult (neutered / spayed)</option>
+          <option value="adult-intact">Adult (intact)</option>
+          <option value="senior">Senior</option>
+          <option value="pregnant">Pregnant</option>
+          <option value="lactating">Lactating</option>
+          <option value="obese-prone">Obese Prone</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Activity Level</label>
+        <select id="food-activity">
+          <option value="low">Low (mostly indoors / sedentary)</option>
+          <option value="moderate" selected>Moderate (daily walks)</option>
+          <option value="high">High (active / working)</option>
+          <option value="very-high">Very High (athlete / sled dog)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Food Type</label>
+        <select id="food-type" onchange="updateFoodTypeInputs()">
+          <option value="dry">Dry Food (kibble)</option>
+          <option value="wet">Wet Food (canned)</option>
+          <option value="mixed">Mixed (dry + wet)</option>
+        </select>
+      </div>
+      <div class="fg" id="food-kcal-dry-wrap">
+        <label>Dry Food Density (kcal/cup)</label>
+        <input type="number" id="food-kcal-cup" min="100" max="700" placeholder="e.g. 350" value="350">
+      </div>
+      <div class="fg" id="food-kcal-wet-wrap" style="display:none">
+        <label>Wet Food (kcal / 3 oz can)</label>
+        <input type="number" id="food-kcal-can" min="30" max="500" placeholder="e.g. 90" value="90">
+      </div>
+      <div class="fg" id="food-wet-pct-wrap" style="display:none">
+        <label>Wet Food % of Diet</label>
+        <select id="food-wet-pct">
+          <option value="25">25% wet / 75% dry</option>
+          <option value="50" selected>50% wet / 50% dry</option>
+          <option value="75">75% wet / 25% dry</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-calc" onclick="calcFood()">Calculate Daily Calories →</button>
+  </div>
+
+  <div id="food-results" class="results-section">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Daily Calories (Target)</div><div class="kpi-val" id="food-der">—</div><div class="kpi-sub" id="food-der-sub">kcal/day</div></div>
+      <div class="kpi sky"><div class="kpi-label">Resting Calories (RER)</div><div class="kpi-val" id="food-rer">—</div><div class="kpi-sub">kcal/day baseline</div></div>
+      <div class="kpi amber"><div class="kpi-label">Daily Food Amount</div><div class="kpi-val" id="food-cups" style="font-size:1.2rem;word-break:break-word">—</div><div class="kpi-sub" id="food-cups-sub">cups/day</div></div>
+      <div class="kpi green"><div class="kpi-label">Per Meal (2×/day)</div><div class="kpi-val" id="food-per-meal" style="font-size:1.2rem;word-break:break-word">—</div><div class="kpi-sub" id="food-per-meal-sub">per meal</div></div>
+    </div>
+    <div id="food-goal-panel" style="display:none" class="result-box">
+      <h3 id="food-goal-title">📉 Weight Loss Mode</h3>
+      <p id="food-goal-text">—</p>
+    </div>
+    <div class="card">
+      <div class="card-title">⚖️ Calorie Targets by Goal</div>
+      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi sky"><div class="kpi-label">Weight Loss (−20%)</div><div class="kpi-val" id="food-cals-lose">—</div><div class="kpi-sub">kcal/day</div></div>
+        <div class="kpi green"><div class="kpi-label">Maintain Weight</div><div class="kpi-val" id="food-cals-maintain">—</div><div class="kpi-sub">kcal/day</div></div>
+        <div class="kpi amber"><div class="kpi-label">Weight Gain (+15%)</div><div class="kpi-val" id="food-cals-gain">—</div><div class="kpi-sub">kcal/day</div></div>
+      </div>
+    </div>
+    <div class="result-box">
+      <h3>📋 Feeding Schedule Recommendation</h3>
+      <p id="food-schedule-text">—</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Calorie Breakdown</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="foodChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔍 DER Multipliers by Life Stage</div>
+      <div style="overflow-x:auto">
+        <table class="info-table">
+          <thead><tr><th>Life Stage</th><th>DER Multiplier</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Puppy/Kitten (&lt;4 mo)</td><td>3.0</td><td>Rapid growth phase</td></tr>
+            <tr><td>Puppy/Kitten (4–12 mo)</td><td>2.0</td><td>Slowing growth</td></tr>
+            <tr><td>Adult (neutered/spayed)</td><td>1.6</td><td>Most common</td></tr>
+            <tr><td>Adult (intact)</td><td>1.8</td><td>Higher metabolism</td></tr>
+            <tr><td>Senior</td><td>1.4</td><td>Reduced activity</td></tr>
+            <tr><td>Obese prone</td><td>1.2–1.4</td><td>Weight management</td></tr>
+            <tr><td>Pregnant</td><td>3.0</td><td>Supports fetal growth</td></tr>
+            <tr><td>Lactating</td><td>4.0–8.0</td><td>Depends on litter size</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">📖 How the Calorie Calculator Works</div>
+    <div class="tool-intro" style="margin-bottom:0">
+      <strong>🔥 RER &amp; DER Formulas</strong> — Bag feeding guidelines are often 20–30% too high (manufacturers profit from over-feeding). This tool uses the WSAVA-endorsed RER formula: <strong>RER = 70 × (body weight in kg)^0.75</strong>, then multiplied by a life-stage factor to get the Daily Energy Requirement (DER). Weight loss applies an 80% modifier; weight gain applies 115%. Always confirm targets with your vet, especially for senior pets or pets with health conditions.
+    </div>
+  </div>
+</section>
+<section class="card tool-method"><h2>Frequently asked questions</h2>
+    <details class="faq-item"><summary class="faq-q">Is wet food or dry food better for managing my cat's calories?</summary><div class="faq-a">Wet food is 70–80% moisture, meaning fewer calories per gram and more satiety — ideal for weight management. Dry kibble is calorie-dense (300–500 kcal/cup) and extremely easy to over-serve. For calorie control, scheduled wet food meals twice a day beat free-feeding dry kibble. Our calculator supports dry, wet, and mixed feeding plans so you can see the exact portions needed for any combination.</div></details>
+</section>
+  <section class="related-tools">
+    <h2>Related Pet Tools</h2>
+    <ul class="related-links"><li><a href="/pet-calorie-calculator/">Dog &amp; Cat Calorie Calculator</a></li><li><a href="/homemade-pet-food-calculator/">Homemade Dog &amp; Cat Food Calorie Calculator</a></li><li><a href="/pet-treat-calorie-calculator/">Dog &amp; Cat Treat Calorie Calculator</a></li></ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo">PawSmartMate</a>
+    <div class="footer-links">
+      <a href="/#tools">All Pet Tools</a>
+      <a href="/dog-age-calculator/">Dog Age Calculator</a>
+      <a href="/cat-age-calculator/">Cat Age Calculator</a>
+      <a href="/pet-calorie-calculator/">Pet Calorie Calculator</a>
+    </div>
+    <p class="footer-note">For educational purposes only. For medical questions about your pet, contact a licensed veterinarian.</p>
+  </div>
+</footer>
+</body>
+</html>

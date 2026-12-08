@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog Age Calculator – Dog Years to Human Years | PawSmartMate</title>
+<meta name="description" content="Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.">
+<link rel="canonical" href="https://www.pawsmartmate.com/dog-age-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/dog-age-calculator/">
+<meta property="og:title" content="Dog Age Calculator – Dog Years to Human Years | PawSmartMate">
+<meta property="og:description" content="Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/hero-banner.png">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="PawSmartMate tools for dogs and cats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16a34a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Dog Age Calculator",
+      "url": "https://www.pawsmartmate.com/dog-age-calculator/",
+      "description": "Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PawSmartMate",
+          "item": "https://www.pawsmartmate.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dog Age Calculator",
+          "item": "https://www.pawsmartmate.com/dog-age-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="logo-icon" aria-hidden="true">🐾</span> PawSmartMate</a>
+    <a class="site-nav-link" href="/#tools">All Pet Tools</a>
+  </div>
+</header>
+<main class="main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Pet Tools</a><span aria-hidden="true">›</span><span aria-current="page">Dog Age</span></nav>
+  <div class="page-intro"><h1>Dog Age Calculator</h1><p>Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.</p></div>
+<section id="age" class="tool-section active">
+  <div class="card">
+    <h2 class="card-title">Enter your dog’s age</h2>
+    <nav class="pet-toggle" aria-label="Pet species">
+      <a class="pet-btn active" href="/dog-age-calculator/" aria-current="page">Dog</a>
+      <a class="pet-btn" href="/cat-age-calculator/">Cat</a>
+    </nav>
+    <form id="age-form" data-pet="dog" novalidate>
+      <div class="form-grid">
+        <div class="fg">
+          <label for="age-mode">Age input</label>
+          <select id="age-mode"><option value="duration">Years and months</option><option value="birthday">Birthday</option></select>
+        </div>
+        <div class="fg">
+          <label for="age-breed">Breed or adult size</label>
+          <select id="age-breed"></select>
+        </div>
+      </div>
+      <div id="age-duration-group" class="form-grid">
+        <div class="fg"><label for="age-years">Years</label><input id="age-years" type="number" min="0" max="30" step="any" inputmode="decimal" placeholder="e.g. 3"></div>
+        <div class="fg"><label for="age-months">Months</label><input id="age-months" type="number" min="0" max="11" step="1" inputmode="numeric" placeholder="e.g. 6"></div>
+      </div>
+      <div id="age-birthday-group" class="form-grid" hidden>
+        <div class="fg"><label for="age-birthday">Birthday</label><input id="age-birthday" type="date"></div>
+      </div>
+      <p id="age-error" class="age-error" role="alert" hidden></p>
+      <button class="btn-calc" type="submit">Calculate Human Age</button>
+      <p class="age-copy">The human-age equivalent and life stage are estimates. Breed averages describe groups of pets.</p>
+    </form>
+  </div>
+
+  <div id="age-results" class="results-section" aria-live="polite">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Human Age Equivalent</div><div class="kpi-val" id="age-human">—</div><div class="kpi-sub" id="age-stage">Life stage</div></div>
+      <div class="kpi sky"><div class="kpi-label">Life Stage</div><div class="kpi-val" id="age-stage-big">—</div><div class="kpi-sub" id="age-stage-sub">—</div></div>
+      <div class="kpi amber"><div class="kpi-label">Typical Breed Lifespan</div><div class="kpi-val" id="age-lifespan">—</div><div class="kpi-sub">years</div></div>
+      <div class="kpi green"><div class="kpi-label">Age vs. Breed Average</div><div class="kpi-val" id="age-pct">—</div><div class="kpi-sub" id="age-pct-sub">—</div></div>
+    </div>
+    <div class="result-box" id="age-advice-box">
+      <h3 id="age-advice-title">Life Stage Tips</h3>
+      <p id="age-advice-text">—</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Full Age Comparison Chart</div>
+      <div class="chart-wrap"><canvas id="ageChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 Pet Age Reference Table</div>
+      <div style="overflow-x:auto">
+        <table class="info-table" id="age-table">
+          <thead><tr><th>Pet Age</th><th>Human Equivalent</th><th>Life Stage</th><th>Key Focus</th></tr></thead>
+          <tbody id="age-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="card tool-method">
+    <h2>Dog years to human years chart</h2>
+    <p>Examples from the calculator’s reference table, shown in approximate human years.</p>
+    <div style="overflow-x:auto"><table class="info-table" style="margin-top:.75rem">
+        <thead><tr><th scope="col">Dog age</th><th scope="col">Small</th><th scope="col">Medium</th><th scope="col">Large</th><th scope="col">Giant</th></tr></thead>
+        <tbody><tr><th scope="row">1 year</th><td>15</td><td>15</td><td>15</td><td>12</td></tr>
+        <tr><th scope="row">5 years</th><td>36</td><td>36</td><td>36</td><td>45</td></tr>
+        <tr><th scope="row">8 years</th><td>48</td><td>48</td><td>51</td><td>64</td></tr>
+        <tr><th scope="row">10 years</th><td>56</td><td>56</td><td>60</td><td>79</td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="card tool-method">
+    <h2>How the dog age calculator works</h2>
+    <p>If you know your dog’s breed, select it to use the corresponding size group. For a mixed-breed dog, choose its adult size. You can also enter a birthday to calculate your dog’s age before converting it. The calculator estimates values between rows and extends the table for ages beyond its last row.</p>
+    <p>The <a href="https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/">American Kennel Club’s dog-years guide</a> explains how body size affects age estimates.</p>
+  </div>
+</section>
+  <section class="related-tools">
+    <h2>Related Pet Tools</h2>
+    <ul class="related-links"><li><a href="/cat-age-calculator/">Cat Age Calculator</a></li><li><a href="/puppy-kitten-growth-calculator/">Puppy &amp; Kitten Growth Calculator</a></li><li><a href="/pet-weight-checker/">Dog &amp; Cat Weight and Body Condition Checker</a></li></ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo">PawSmartMate</a>
+    <div class="footer-links">
+      <a href="/#tools">All Pet Tools</a>
+      <a href="/dog-age-calculator/">Dog Age Calculator</a>
+      <a href="/cat-age-calculator/">Cat Age Calculator</a>
+      <a href="/pet-calorie-calculator/">Pet Calorie Calculator</a>
+    </div>
+    <p class="footer-note">For educational purposes only. For medical questions about your pet, contact a licensed veterinarian.</p>
+  </div>
+</footer>
+</body>
+</html>

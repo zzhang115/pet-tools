@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homemade Dog &amp; Cat Food Calorie Calculator | PawSmartMate</title>
+<meta name="description" content="Add ingredients and weights to estimate the calories in a batch of homemade pet food and explore portions.">
+<link rel="canonical" href="https://www.pawsmartmate.com/homemade-pet-food-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/homemade-pet-food-calculator/">
+<meta property="og:title" content="Homemade Dog &amp; Cat Food Calorie Calculator | PawSmartMate">
+<meta property="og:description" content="Add ingredients and weights to estimate the calories in a batch of homemade pet food and explore portions.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/hero-banner.png">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="PawSmartMate tools for dogs and cats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16a34a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Homemade Dog & Cat Food Calorie Calculator",
+      "url": "https://www.pawsmartmate.com/homemade-pet-food-calculator/",
+      "description": "Add ingredients and weights to estimate the calories in a batch of homemade pet food and explore portions.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PawSmartMate",
+          "item": "https://www.pawsmartmate.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Homemade Dog & Cat Food Calorie Calculator",
+          "item": "https://www.pawsmartmate.com/homemade-pet-food-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="logo-icon" aria-hidden="true">🐾</span> PawSmartMate</a>
+    <a class="site-nav-link" href="/#tools">All Pet Tools</a>
+  </div>
+</header>
+<main class="main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Pet Tools</a><span aria-hidden="true">›</span><span aria-current="page">Homemade Food Calories</span></nav>
+  <div class="page-intro"><h1>Homemade Dog &amp; Cat Food Calorie Calculator</h1><p>Add ingredients and weights to estimate the calories in a batch of homemade pet food and explore portions.</p></div>
+<section id="homemade" class="tool-section active">
+  <div class="card">
+    <h2 class="card-title">🥩 Homemade & Raw Pet Food Calorie Calculator</h2>
+    <img src="/images/homemade-food.png" alt="Fresh ingredients for homemade pet food — chicken, salmon, vegetables" class="section-img" loading="lazy">
+    <p class="section-intro" style="margin-bottom:1rem">Calculate calories in your homemade or raw dog/cat food recipe. Enter your pet's details and add recipe ingredients to find out how much to feed per day.</p>
+    <div class="pet-toggle">
+      <button class="pet-btn active" id="homemade-dog-btn" onclick="setPetType('homemade','dog')">🐶 Dog</button>
+      <button class="pet-btn" id="homemade-cat-btn" onclick="setPetType('homemade','cat')">🐱 Cat</button>
+    </div>
+    <div class="form-grid">
+      <div class="fg">
+        <label>Pet's Weight (lbs)</label>
+        <input type="number" id="hm-pet-weight" min="1" max="250" placeholder="e.g. 25">
+      </div>
+      <div class="fg">
+        <label>Life Stage</label>
+        <select id="hm-stage">
+          <option value="puppy">Puppy / Kitten (&lt; 1 yr)</option>
+          <option value="adult" selected>Adult (1–7 years)</option>
+          <option value="senior">Senior (7+ years)</option>
+        </select>
+      </div>
+    </div>
+
+    <h3 style="margin:1.25rem 0 0.5rem;font-size:.95rem;font-weight:700;color:#374151">Recipe Ingredients</h3>
+    <p style="font-size:.82rem;color:#6b7280;margin-bottom:.75rem">All amounts in <strong>ounces (oz)</strong>. Nutritional values based on cooked weight unless noted.</p>
+    <div class="hm-columns" style="margin-bottom:.35rem;padding:0 .1rem">
+      <span style="font-size:.75rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em">Ingredient</span>
+      <span style="font-size:.75rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.04em">Amount (oz)</span>
+      <span></span>
+    </div>
+    <div id="hm-ingredients">
+      <div class="hm-columns hm-row">
+        <select class="hm-ing-select" style="padding:.5rem .75rem;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem;background:#fff"><option value="">— select ingredient —</option></select>
+        <input type="number" class="hm-ing-oz" min="0.1" step="0.1" placeholder="oz" style="padding:.5rem .75rem;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem;text-align:center">
+        <button onclick="removeIngredientRow(this)" title="Remove" style="background:#fee2e2;border:none;border-radius:6px;cursor:pointer;color:#dc2626;font-size:1.1rem;font-weight:700;line-height:1">×</button>
+      </div>
+    </div>
+    <button onclick="addIngredientRow()" style="background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px;padding:.45rem 1rem;cursor:pointer;color:#374151;font-size:.85rem;margin-bottom:1.25rem;margin-top:.25rem">+ Add Ingredient</button>
+
+    <button class="btn-calc" onclick="calcHomemade()">Calculate Recipe Calories →</button>
+  </div>
+
+  <div id="homemade-results" class="results-section">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Recipe Total</div><div class="kpi-val" id="hm-total-kcal">—</div><div class="kpi-sub">kcal in this batch</div></div>
+      <div class="kpi sky"><div class="kpi-label">Pet's Daily Need</div><div class="kpi-val" id="hm-daily-need">—</div><div class="kpi-sub">kcal/day</div></div>
+      <div class="kpi amber"><div class="kpi-label">Batch Lasts</div><div class="kpi-val" id="hm-servings">—</div><div class="kpi-sub">days</div></div>
+      <div class="kpi green"><div class="kpi-label">Daily Serving</div><div class="kpi-val" id="hm-serving-oz">—</div><div class="kpi-sub">oz per day</div></div>
+    </div>
+
+    <div class="result-box">
+      <h3>🥣 Feeding Summary</h3>
+      <p id="hm-result-text">—</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Macronutrient Breakdown</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="homemadeChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Ingredient Calorie Breakdown</div>
+      <div style="overflow-x:auto">
+        <table class="info-table">
+          <thead><tr><th>Ingredient</th><th>Amount (oz)</th><th>Calories (kcal)</th><th>Protein (g)</th><th>Fat (g)</th></tr></thead>
+          <tbody id="hm-ing-breakdown"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">📖 How to Calculate Homemade Pet Food Calories</div>
+    <div class="tool-intro" style="margin-bottom:0">
+      <strong>🥩 Homemade & Raw Food</strong> — This calculator estimates the caloric content of your homemade or raw pet food recipe using published USDA nutritional data. Total calories are compared against your pet's Daily Energy Requirement (DER) calculated with the veterinary RER formula: <strong>70 × (kg)<sup>0.75</sup> × life-stage factor</strong>. The result tells you how many ounces to feed daily and how many days the batch will last.<br><br>
+      <strong>⚠️ Important:</strong> Homemade diets can be nutritionally incomplete without proper balancing. A recipe that hits the calorie target may still be deficient in calcium, taurine, vitamins, or other critical nutrients. Consult a board-certified veterinary nutritionist (DACVN) before making homemade or raw food the sole diet — especially for cats, who require dietary taurine.
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem">
+    <div class="card-title">🥘 Ingredient Calorie Reference (per 100g / 3.5 oz)</div>
+    <p class="section-intro">Cooked weight unless noted. Use these values to manually verify or plan recipes.</p>
+    <div style="overflow-x:auto">
+      <table class="info-table">
+        <thead><tr><th>Ingredient</th><th>kcal / 100g</th><th>Protein (g)</th><th>Fat (g)</th><th>Notes</th></tr></thead>
+        <tbody id="hm-ref-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+  <section class="related-tools">
+    <h2>Related Pet Tools</h2>
+    <ul class="related-links"><li><a href="/pet-food-portion-calculator/">Dog &amp; Cat Food Portion Calculator</a></li><li><a href="/pet-calorie-calculator/">Dog &amp; Cat Calorie Calculator</a></li><li><a href="/pet-toxic-food-checker/">Toxic Food Checker for Dogs &amp; Cats</a></li></ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo">PawSmartMate</a>
+    <div class="footer-links">
+      <a href="/#tools">All Pet Tools</a>
+      <a href="/dog-age-calculator/">Dog Age Calculator</a>
+      <a href="/cat-age-calculator/">Cat Age Calculator</a>
+      <a href="/pet-calorie-calculator/">Pet Calorie Calculator</a>
+    </div>
+    <p class="footer-note">For educational purposes only. For medical questions about your pet, contact a licensed veterinarian.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -88,7 +88,7 @@ const CAT_BREEDS = [
   { name: 'Mixed Breed',           male: [8,12],  female: [6,10],  lifespan: 15, adultMonths: 12 },
 ];
 
-function populateBreeds(type, selectId) {
+function populateBreeds(type, selectId, copy) {
   const sel = document.getElementById(selectId);
   if (!sel) return;
   const prev = sel.value;
@@ -101,13 +101,13 @@ function populateBreeds(type, selectId) {
       { label: 'Large (65–135 lbs)', sizes: ['large'] },
       { label: 'Giant (135+ lbs)', sizes: ['giant'] },
     ];
-    groups.forEach(g => {
+    groups.forEach((g, index) => {
       const og = document.createElement('optgroup');
-      og.label = g.label;
+      og.label = copy?.breedGroups?.[index] ?? g.label;
       DOG_BREEDS.filter(b => g.sizes.includes(b.size)).forEach(b => {
         const o = document.createElement('option');
         o.value = b.name;
-        o.textContent = b.name;
+        o.textContent = copy?.breedNames?.[b.name] ?? b.name;
         if (b.name === prev) o.selected = true;
         og.appendChild(o);
       });
@@ -412,15 +412,33 @@ function interpAge(table, age) {
   return table[0][1];
 }
 
-function getLifeStage(humanAge, type) {
-  if (type === 'dog' || type === 'cat') {
-    if (humanAge < 20) return ['Puppy / Kitten', 'Early development phase — crucial for socialization and training'];
-    if (humanAge < 40) return ['Young Adult', 'Peak physical condition — best time for training and activity'];
-    if (humanAge < 60) return ['Middle Age', 'Monitor weight and dental health; vet check-ups every 6 months'];
-    if (humanAge < 75) return ['Senior', 'Increased vet monitoring, joint support, cognitive health focus'];
-    return ['Geriatric', 'Comfort care priority; regular bloodwork and pain management'];
-  }
-  return ['Adult', ''];
+const ENGLISH_AGE_COPY = {
+  sizeGroup: 'Unknown or mixed breed',
+  sizeLabels: ['Small (under 30 lb)', 'Medium (30–65 lb)', 'Large (over 65–135 lb)', 'Giant (over 135 lb)'],
+  invalidBirthday: 'Enter a birthday before today and within the last 30 years.',
+  invalidAge: 'Enter an age greater than zero and up to 30 years. Use 0–11 for months.',
+  year: 'yr',
+  years: 'yrs',
+  humanYears: 'human yrs',
+  ofBreedAverage: 'of listed breed average',
+  requiresBreed: 'Available with breed selection',
+  careTitle: stage => stage + ' Care Tips',
+  chartLabels: ['Pet Age (years)', 'Human Equivalent', 'Years'],
+  stages: [
+    ['Puppy / Kitten', 'Early development phase', 'Focus on socialization (expose to different people, sounds, environments), start basic obedience training, feed 3–4 times daily with puppy/kitten formula. Schedule initial vaccine series with your vet.'],
+    ['Young Adult', 'Peak physical condition', 'This is prime time for training and activity. Brush teeth daily, maintain healthy weight, and schedule annual wellness exams. Most pets in this stage need 30–60 min of exercise daily.'],
+    ['Middle Age', 'Monitor weight and dental health; vet check-ups every 6 months', 'Start semi-annual vet visits. Watch for weight gain — metabolism slows. Dental cleanings become more important. Consider joint supplements for large breeds. Screen for early disease markers.'],
+    ['Senior', 'Increased vet monitoring, joint support, cognitive health focus', 'Increase vet visits to every 6 months. Switch to senior food formula. Provide orthopedic bedding for joints. Watch for cognitive changes (confusion, changes in sleep patterns). Blood panels to check organ function.'],
+    ['Geriatric', 'Comfort care priority; regular bloodwork and pain management', 'Focus on quality of life and comfort. Pain management is a priority. Keep routines predictable. Assist with grooming if mobility is limited. Work closely with your vet on palliative care options.'],
+  ],
+};
+
+function ageStageIndex(humanAge) {
+  if (humanAge < 20) return 0;
+  if (humanAge < 40) return 1;
+  if (humanAge < 60) return 2;
+  if (humanAge < 75) return 3;
+  return 4;
 }
 
 function dateAsUtc(value) {
@@ -429,6 +447,10 @@ function dateAsUtc(value) {
 
 function initAgeCalculator(form) {
   const type = form.dataset.pet;
+  const locale = document.documentElement.lang || 'en';
+  const copy = globalThis.petAgeLocales?.[locale] ?? ENGLISH_AGE_COPY;
+  const numberFormat = new Intl.NumberFormat(locale);
+  const percentFormat = new Intl.NumberFormat(locale, { style: 'percent' });
   const breedSelect = document.getElementById('age-breed');
   const birthday = document.getElementById('age-birthday');
   const mode = document.getElementById('age-mode');
@@ -439,17 +461,13 @@ function initAgeCalculator(form) {
     String(now.getDate()).padStart(2, '0')
   ].join('-');
 
-  populateBreeds(type, 'age-breed');
+  populateBreeds(type, 'age-breed', copy);
   if (type === 'dog') {
     const sizeOptions = document.createElement('optgroup');
-    sizeOptions.label = 'Unknown or mixed breed';
-    const sizes = [
-      ['small', 'Small (under 30 lb)'],
-      ['medium', 'Medium (30–65 lb)'],
-      ['large', 'Large (over 65–135 lb)'],
-      ['giant', 'Giant (over 135 lb)']
-    ];
-    sizes.forEach(([key, label]) => sizeOptions.appendChild(new Option(label, 'size:' + key)));
+    sizeOptions.label = copy.sizeGroup;
+    ['small', 'medium', 'large', 'giant'].forEach((key, index) => {
+      sizeOptions.appendChild(new Option(copy.sizeLabels[index], 'size:' + key));
+    });
     breedSelect.prepend(sizeOptions);
     breedSelect.value = 'size:medium';
   } else {
@@ -476,45 +494,36 @@ function initAgeCalculator(form) {
     error.hidden = valid;
     if (!valid) {
       document.getElementById('age-results').classList.remove('visible');
-      error.textContent = byBirthday
-        ? 'Enter a birthday before today and within the last 30 years.'
-        : 'Enter an age greater than zero and up to 30 years. Use 0–11 for months.';
+      error.textContent = byBirthday ? copy.invalidBirthday : copy.invalidAge;
       return;
     }
-    calcAge(type, age, breedSelect.value);
+    calcAge(type, age, breedSelect.value, copy, numberFormat, percentFormat);
   });
 }
 
-function calcAge(type, yrs, selection) {
+function calcAge(type, yrs, selection, copy, numberFormat, percentFormat) {
   const breed = (type === 'dog' ? DOG_BREEDS : CAT_BREEDS).find(item => item.name === selection);
   const size = breed ? breed.size : selection.replace('size:', '');
   const table = type === 'cat' ? catAgeTable : dogAgeTable[size === 'toy' ? 'small' : size] || dogAgeTable.medium;
   const humanAge = interpAge(table, yrs);
   const lifespan = breed?.lifespan;
   const pct = lifespan ? Math.round((yrs / lifespan) * 100) : null;
-  const [stage, stageSub] = getLifeStage(humanAge, type);
+  const [stage, focus, advice] = copy.stages[ageStageIndex(humanAge)];
+  const formatNumber = numberFormat.format;
 
-  document.getElementById('age-human').textContent = humanAge + ' yrs';
+  document.getElementById('age-human').textContent = `${formatNumber(humanAge)} ${copy.years}`;
   document.getElementById('age-stage-big').textContent = stage;
-  document.getElementById('age-stage-sub').textContent = stageSub.split('—')[0];
-  document.getElementById('age-lifespan').textContent = lifespan ? '~' + lifespan : '—';
-  document.getElementById('age-pct').textContent = pct === null ? '—' : pct + '%';
-  document.getElementById('age-pct-sub').textContent = lifespan ? 'of listed breed average' : 'Available with breed selection';
-  document.getElementById('age-advice-title').textContent = '🐾 ' + stage + ' Care Tips';
-
-  const adviceMap = {
-    'Puppy / Kitten': 'Focus on socialization (expose to different people, sounds, environments), start basic obedience training, feed 3–4 times daily with puppy/kitten formula. Schedule initial vaccine series with your vet.',
-    'Young Adult': 'This is prime time for training and activity. Brush teeth daily, maintain healthy weight, and schedule annual wellness exams. Most pets in this stage need 30–60 min of exercise daily.',
-    'Middle Age': 'Start semi-annual vet visits. Watch for weight gain — metabolism slows. Dental cleanings become more important. Consider joint supplements for large breeds. Screen for early disease markers.',
-    'Senior': 'Increase vet visits to every 6 months. Switch to senior food formula. Provide orthopedic bedding for joints. Watch for cognitive changes (confusion, changes in sleep patterns). Blood panels to check organ function.',
-    'Geriatric': 'Focus on quality of life and comfort. Pain management is a priority. Keep routines predictable. Assist with grooming if mobility is limited. Work closely with your vet on palliative care options.'
-  };
-  document.getElementById('age-advice-text').textContent = adviceMap[stage] || '';
+  document.getElementById('age-stage-sub').textContent = focus;
+  document.getElementById('age-lifespan').textContent = lifespan ? '~' + formatNumber(lifespan) : '—';
+  document.getElementById('age-pct').textContent = pct === null ? '—' : percentFormat.format(pct / 100);
+  document.getElementById('age-pct-sub').textContent = lifespan ? copy.ofBreedAverage : copy.requiresBreed;
+  document.getElementById('age-advice-title').textContent = '🐾 ' + copy.careTitle(stage);
+  document.getElementById('age-advice-text').textContent = advice;
 
   // Chart
   const labels = [], petData = [], humanData = [];
   for (let i = 1; i <= Math.min(table.length, 16); i++) {
-    labels.push(i + ' yr');
+    labels.push(`${formatNumber(i)} ${copy.year}`);
     petData.push(i);
     humanData.push(interpAge(table, i));
   }
@@ -524,20 +533,21 @@ function calcAge(type, yrs, selection) {
     data: {
       labels,
       datasets: [
-        { label: 'Pet Age (years)', data: petData, borderColor: '#94a3b8', fill: false, tension: 0.4, pointRadius: 2, borderDash: [5,5] },
-        { label: 'Human Equivalent', data: humanData, borderColor: '#f97316', backgroundColor: 'rgba(249,115,22,.08)', fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2.5 }
+        { label: copy.chartLabels[0], data: petData, borderColor: '#94a3b8', fill: false, tension: 0.4, pointRadius: 2, borderDash: [5,5] },
+        { label: copy.chartLabels[1], data: humanData, borderColor: '#f97316', backgroundColor: 'rgba(249,115,22,.08)', fill: true, tension: 0.4, pointRadius: 3, borderWidth: 2.5 }
       ]
     },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, title: { display: true, text: 'Years' } } } }
+    options: { locale: numberFormat.resolvedOptions().locale, responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, title: { display: true, text: copy.chartLabels[2] } } } }
   });
 
   // Table
   const tbody = document.getElementById('age-table-body');
   tbody.innerHTML = '';
-  for (let r of table) {
-    const [s, ss] = getLifeStage(r[1], type);
+  for (const [petAge, equivalent] of table) {
+    const [rowStage, rowFocus] = copy.stages[ageStageIndex(equivalent)];
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${r[0]} yr${r[0]>1?'s':''}</td><td><strong>${r[1]}</strong> human yrs</td><td>${s}</td><td>${ss.split('—')[0]}</td>`;
+    const unit = petAge === 1 ? copy.year : copy.years;
+    tr.innerHTML = `<td>${formatNumber(petAge)} ${unit}</td><td><strong>${formatNumber(equivalent)}</strong> ${copy.humanYears}</td><td>${rowStage}</td><td>${rowFocus}</td>`;
     tbody.appendChild(tr);
   }
 

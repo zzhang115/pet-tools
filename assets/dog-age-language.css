@@ -1,0 +1,90 @@
+.dog-age-language-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .65rem;
+  margin-bottom: .85rem;
+}
+
+.dog-age-language-bar > .dog-age-languages,
+.dog-age-language-bar > .dog-age-language-suggestion {
+  margin-bottom: 0;
+}
+
+.dog-age-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-bottom: .85rem;
+}
+
+.dog-age-languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .3rem .65rem;
+  border: 1px solid #dedfd7;
+  border-radius: 8px;
+  color: #264936;
+  background: #fff;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dog-age-languages a:hover,
+.dog-age-languages a[aria-current="page"] {
+  border-color: #60816a;
+  background: #edf3e9;
+}
+
+.dog-age-language-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: .8rem;
+  padding: .2rem .3rem .2rem .75rem;
+  border: 1px solid #dce5d6;
+  border-radius: 10px;
+  background: #edf3e9;
+  color: #264936;
+}
+
+.dog-age-language-suggestion[hidden] {
+  display: none;
+}
+
+.hero-copy > .dog-age-language-suggestion {
+  margin: .7rem 0 0;
+}
+
+.dog-age-language-suggestion a {
+  color: inherit;
+  font-size: .875rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.dog-age-language-suggestion button {
+  flex: 0 0 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.dog-age-language-suggestion button:hover {
+  background: #dce5d6;
+}
+
+html[lang="hi-IN"] body {
+  font-family: Inter, "Noto Sans Devanagari", system-ui, sans-serif;
+}

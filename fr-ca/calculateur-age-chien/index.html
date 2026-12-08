@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur d’âge du chien en âge humain | PawSmartMate</title>
+<meta name="description" content="Calculez l’âge de votre chien en années humaines à partir de sa date de naissance ou de son âge. Précisez sa race ou sa taille adulte.">
+<link rel="canonical" href="https://www.pawsmartmate.com/fr-ca/calculateur-age-chien/">
+<link rel="alternate" hreflang="en" href="https://www.pawsmartmate.com/dog-age-calculator/">
+<link rel="alternate" hreflang="fr-CA" href="https://www.pawsmartmate.com/fr-ca/calculateur-age-chien/">
+<link rel="alternate" hreflang="hi-IN" href="https://www.pawsmartmate.com/hi-in/dog-age-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://www.pawsmartmate.com/dog-age-calculator/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/fr-ca/calculateur-age-chien/">
+<meta property="og:title" content="Calculateur d’âge du chien en âge humain | PawSmartMate">
+<meta property="og:description" content="Calculez l’âge de votre chien en années humaines à partir de sa date de naissance ou de son âge. Précisez sa race ou sa taille adulte.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/hero-banner.png">
+<meta property="og:image:width" content="1376">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="La photo d’un chien et d’un chat de PawSmartMate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16a34a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dog-age-language.css">
+<script defer src="/assets/dog-age-language.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculateur d’âge du chien",
+      "url": "https://www.pawsmartmate.com/fr-ca/calculateur-age-chien/",
+      "description": "Calculez l’âge de votre chien en années humaines à partir de sa date de naissance ou de son âge. Précisez sa race ou sa taille adulte.",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CAD"
+      },
+      "inLanguage": "fr-CA"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PawSmartMate",
+          "item": "https://www.pawsmartmate.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculateur d’âge du chien",
+          "item": "https://www.pawsmartmate.com/fr-ca/calculateur-age-chien/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script defer src="/assets/dog-age-locales.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="logo-icon" aria-hidden="true">🐾</span> PawSmartMate</a>
+    <a class="site-nav-link" href="/#tools" hreflang="en">Tous les outils (anglais)</a>
+  </div>
+</header>
+<main class="main">
+  <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Outils pour animaux</a><span aria-hidden="true">›</span><span aria-current="page">Âge du chien</span></nav>
+  <div class="page-intro page-intro--dog"><h1>Calculateur d’âge du chien</h1><p>Calculez l’âge de votre chien en années humaines à partir de sa date de naissance ou de son âge. Précisez sa race ou sa taille adulte.</p></div>
+  <nav class="dog-age-languages" aria-label="Langue du calculateur">
+    <a href="/dog-age-calculator/" lang="en" hreflang="en" data-dog-age-language="en">English</a>
+    <a href="/fr-ca/calculateur-age-chien/" lang="fr-CA" hreflang="fr-CA" data-dog-age-language="fr-CA" aria-current="page">Français (Canada)</a>
+    <a href="/hi-in/dog-age-calculator/" lang="hi-IN" hreflang="hi-IN" data-dog-age-language="hi-IN">हिन्दी (भारत)</a>
+  </nav>
+<section id="age" class="tool-section active">
+  <div class="card">
+    <h2 class="card-title">Indiquez l’âge de votre chien</h2>
+    <nav class="pet-toggle" aria-label="Espèce de l’animal">
+      <a class="pet-btn active" href="/fr-ca/calculateur-age-chien/" aria-current="page">Chien</a>
+      <a class="pet-btn" href="/cat-age-calculator/" hreflang="en">Chat (anglais)</a>
+    </nav>
+    <form id="age-form" data-pet="dog" novalidate>
+      <div class="form-grid">
+        <div class="fg">
+          <label for="age-mode">Mode de saisie</label>
+          <select id="age-mode"><option value="duration">Années et mois</option><option value="birthday">Date de naissance</option></select>
+        </div>
+        <div class="fg">
+          <label for="age-breed">Race ou taille à l’âge adulte</label>
+          <select id="age-breed"></select>
+        </div>
+      </div>
+      <div id="age-duration-group" class="form-grid">
+        <div class="fg"><label for="age-years">Années</label><input id="age-years" type="number" min="0" max="30" step="any" inputmode="decimal" placeholder="p. ex. 3"></div>
+        <div class="fg"><label for="age-months">Mois</label><input id="age-months" type="number" min="0" max="11" step="1" inputmode="numeric" placeholder="p. ex. 6"></div>
+      </div>
+      <div id="age-birthday-group" class="form-grid" hidden>
+        <div class="fg"><label for="age-birthday">Date de naissance</label><input id="age-birthday" type="date"></div>
+      </div>
+      <p id="age-error" class="age-error" role="alert" hidden></p>
+      <button class="btn-calc" type="submit">Calculer l’âge en années humaines</button>
+      <p class="age-copy">L’équivalent en âge humain et le stade de vie sont des estimations. Les moyennes par race s’appliquent à des groupes d’animaux.</p>
+    </form>
+  </div>
+
+  <div id="age-results" class="results-section" aria-live="polite">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Équivalent en âge humain</div><div class="kpi-val" id="age-human">—</div><div class="kpi-sub" id="age-stage">Stade de vie</div></div>
+      <div class="kpi sky"><div class="kpi-label">Stade de vie</div><div class="kpi-val" id="age-stage-big">—</div><div class="kpi-sub" id="age-stage-sub">—</div></div>
+      <div class="kpi amber"><div class="kpi-label">Espérance de vie typique de la race</div><div class="kpi-val" id="age-lifespan">—</div><div class="kpi-sub">ans</div></div>
+      <div class="kpi green"><div class="kpi-label">Âge par rapport à la moyenne de la race</div><div class="kpi-val" id="age-pct">—</div><div class="kpi-sub" id="age-pct-sub">—</div></div>
+    </div>
+    <div class="result-box" id="age-advice-box">
+      <h3 id="age-advice-title">Conseils selon le stade de vie</h3>
+      <p id="age-advice-text">—</p>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Graphique des âges comparés</div>
+      <div class="chart-wrap"><canvas id="ageChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 Tableau de référence des âges</div>
+      <div style="overflow-x:auto">
+        <table class="info-table" id="age-table">
+          <thead><tr><th>Âge du chien</th><th>Équivalent en âge humain</th><th>Stade de vie</th><th>Points à surveiller</th></tr></thead>
+          <tbody id="age-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="card tool-method">
+    <h2>Tableau de conversion en années humaines</h2>
+    <p>Exemples tirés du tableau de référence du calculateur, exprimés en années humaines approximatives.</p>
+    <div style="overflow-x:auto"><table class="info-table" style="margin-top:.75rem">
+        <thead><tr><th scope="col">Âge du chien</th><th scope="col">Petit</th><th scope="col">Moyen</th><th scope="col">Grand</th><th scope="col">Géant</th></tr></thead>
+        <tbody><tr><th scope="row">1 an</th><td>15</td><td>15</td><td>15</td><td>12</td></tr>
+        <tr><th scope="row">5 ans</th><td>36</td><td>36</td><td>36</td><td>45</td></tr>
+        <tr><th scope="row">8 ans</th><td>48</td><td>48</td><td>51</td><td>64</td></tr>
+        <tr><th scope="row">10 ans</th><td>56</td><td>56</td><td>60</td><td>79</td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="card tool-method">
+    <h2>Comment le calculateur estime l’âge du chien</h2>
+    <p>Si vous connaissez la race de votre chien, sélectionnez-la pour utiliser la catégorie de taille correspondante. Pour un chien croisé, choisissez sa taille adulte. Vous pouvez aussi indiquer sa date de naissance. Le calculateur estime l’équivalent entre deux âges du tableau et prolonge la tendance au-delà du dernier âge indiqué.</p>
+    <p>Le <a href="https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/" hreflang="en">guide de l’American Kennel Club sur l’âge des chiens (anglais)</a> explique comment la taille du chien influence l’estimation.</p>
+  </div>
+</section>
+  <section class="related-tools">
+    <h2>Outils connexes en anglais</h2>
+    <ul class="related-links"><li><a href="/cat-age-calculator/" hreflang="en">Calculateur d’âge du chat</a></li><li><a href="/puppy-kitten-growth-calculator/" hreflang="en">Calculateur de croissance des chiots et chatons</a></li><li><a href="/pet-weight-checker/" hreflang="en">Outil d’évaluation du poids et de l’état corporel</a></li></ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="logo">PawSmartMate</a>
+    <div class="footer-links">
+      <a href="/#tools" hreflang="en">Tous les outils (anglais)</a>
+      <a href="/fr-ca/calculateur-age-chien/">Calculateur d’âge du chien</a>
+      <a href="/cat-age-calculator/" hreflang="en">Calculateur d’âge du chat</a>
+      <a href="/pet-calorie-calculator/" hreflang="en">Calculateur de calories pour animaux</a>
+    </div>
+    <p class="footer-note">À titre informatif. Pour toute question de santé au sujet de votre animal, consultez un vétérinaire.</p>
+  </div>
+</footer>
+</body>
+</html>

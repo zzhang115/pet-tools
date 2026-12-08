@@ -6,6 +6,10 @@
 <title>Dog Age Calculator – Dog Years to Human Years | PawSmartMate</title>
 <meta name="description" content="Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.">
 <link rel="canonical" href="https://www.pawsmartmate.com/dog-age-calculator/">
+<link rel="alternate" hreflang="en" href="https://www.pawsmartmate.com/dog-age-calculator/">
+<link rel="alternate" hreflang="fr-CA" href="https://www.pawsmartmate.com/fr-ca/calculateur-age-chien/">
+<link rel="alternate" hreflang="hi-IN" href="https://www.pawsmartmate.com/hi-in/dog-age-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://www.pawsmartmate.com/dog-age-calculator/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
 <link rel="apple-touch-icon" href="/images/favicon-192.png">
@@ -24,6 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/dog-age-language.css">
+<script defer src="/assets/dog-age-language.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +82,14 @@
 <main class="main">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Pet Tools</a><span aria-hidden="true">›</span><span aria-current="page">Dog Age</span></nav>
   <div class="page-intro page-intro--dog"><h1>Dog Age Calculator</h1><p>Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.</p></div>
+  <div class="dog-age-language-bar">
+    <nav class="dog-age-languages" aria-label="Calculator language">
+      <a href="/dog-age-calculator/" lang="en" hreflang="en" data-dog-age-language="en" aria-current="page">English</a>
+      <a href="/fr-ca/calculateur-age-chien/" lang="fr-CA" hreflang="fr-CA" data-dog-age-language="fr-CA">Français (Canada)</a>
+      <a href="/hi-in/dog-age-calculator/" lang="hi-IN" hreflang="hi-IN" data-dog-age-language="hi-IN">हिन्दी (भारत)</a>
+    </nav>
+    <div class="dog-age-language-suggestion" data-dog-age-language-suggestion aria-live="polite" hidden></div>
+  </div>
 <section id="age" class="tool-section active">
   <div class="card">
     <h2 class="card-title">Enter your dog’s age</h2>

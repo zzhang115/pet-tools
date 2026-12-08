@@ -218,9 +218,55 @@ footer{background:#fff;border-top:1px solid var(--border);padding:2rem 1.5rem;te
 .site-nav-link:hover,.breadcrumb a:hover{color:var(--orange-dark)}
 .breadcrumb{display:flex;gap:.5rem;align-items:center;color:var(--muted);font-size:.82rem;margin-bottom:1rem}
 .breadcrumb a{color:var(--muted)}
-.page-intro{max-width:760px;margin-bottom:1.35rem}
+.page-intro {
+  --intro-art-width: 25rem;
+  --intro-art-position: center 19%;
+  --intro-art-size: cover;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 9rem;
+  margin-bottom: 1.35rem;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  overflow: hidden;
+  border: 1px solid #e8e0d4;
+  border-radius: 16px;
+  background-color: #fbf5eb;
+}
+.page-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(var(--intro-art-width), 66%);
+  background: url("/images/pawsmartmate-hero.webp") var(--intro-art-position) / var(--intro-art-size) no-repeat;
+  opacity: .38;
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+  pointer-events: none;
+}
+.page-intro--dog {
+  --intro-art-width: 15rem;
+  --intro-art-position: 14.5% 17%;
+  --intro-art-size: 209% auto;
+}
+.page-intro--cat {
+  --intro-art-width: 15rem;
+  --intro-art-position: 92% 45%;
+  --intro-art-size: 255% auto;
+}
+.page-intro h1, .page-intro p { max-width: 43rem; }
 .page-intro h1{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.15;letter-spacing:-.035em;margin-bottom:.55rem}
-.page-intro p,.tool-method p{color:var(--muted)}
+.page-intro p { color: #354255; }
+.tool-method p{color:var(--muted)}
+@media (max-width: 600px) {
+  .page-intro { min-height: 0; }
+  .page-intro::before {
+    opacity: .24;
+    mask-image: linear-gradient(90deg, transparent, #000 55%);
+  }
+}
 .tool-directory h2,.related-tools h2,.tool-method h2{font-size:1.15rem;margin-bottom:.75rem}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.85rem;list-style:none}
 .tool-grid li{min-width:0}

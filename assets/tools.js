@@ -391,22 +391,23 @@ const dogAgeTable = {
 const catAgeTable = [[1,15],[2,24],[3,28],[4,32],[5,36],[6,40],[7,44],[8,48],[9,52],[10,56],[11,60],[12,64],[13,68],[14,72],[15,76],[16,80],[17,84],[18,88],[19,92],[20,96]];
 const dogLifespan = { small: 15, medium: 13, large: 11, giant: 9 };
 const catLifespan = 15;
+const MAX_PET_AGE = 30;
 
-function interpAge(table, age) {
+function interpolateAge(table, age) {
   if (age <= 0) return 0;
   const [firstAge, firstEquivalent] = table[0];
-  if (age < firstAge) return Math.round(age / firstAge * firstEquivalent);
+  if (age < firstAge) return age / firstAge * firstEquivalent;
   const maxAge = table[table.length - 1][0];
   if (age >= maxAge) {
     const last = table[table.length - 1];
     const prev = table[table.length - 2];
     const rate = (last[1] - prev[1]) / (last[0] - prev[0]);
-    return Math.round(last[1] + rate * (age - last[0]));
+    return last[1] + rate * (age - last[0]);
   }
   for (let i = 0; i < table.length - 1; i++) {
     if (age >= table[i][0] && age <= table[i+1][0]) {
       const t = (age - table[i][0]) / (table[i+1][0] - table[i][0]);
-      return Math.round(table[i][1] + t * (table[i+1][1] - table[i][1]));
+      return table[i][1] + t * (table[i+1][1] - table[i][1]);
     }
   }
   return table[0][1];
@@ -470,6 +471,8 @@ function initAgeCalculator(form) {
     });
     breedSelect.prepend(sizeOptions);
     breedSelect.value = 'size:medium';
+    const direction = document.getElementById('age-direction');
+    if (direction) initDogAgeDirections(direction, sizeOptions, locale);
   } else {
     breedSelect.value = 'Mixed Breed';
   }
@@ -489,7 +492,7 @@ function initAgeCalculator(form) {
       ? (dateAsUtc(birthday.max) - dateAsUtc(birthday.value)) / (365.2425 * 86400000)
       : Number(years.value) + Number(months.value) / 12;
     const error = document.getElementById('age-error');
-    const valid = Number.isFinite(age) && age > 0 && age <= 30 &&
+    const valid = Number.isFinite(age) && age > 0 && age <= MAX_PET_AGE &&
       (byBirthday ? birthday.validity.valid : years.validity.valid && months.validity.valid);
     error.hidden = valid;
     if (!valid) {
@@ -501,11 +504,75 @@ function initAgeCalculator(form) {
   });
 }
 
+function initDogAgeDirections(direction, sizeOptions, locale) {
+  const forwardPanel = document.getElementById('age-to-human');
+  const forwardResults = document.getElementById('age-results');
+  const reversePanel = document.getElementById('age-to-dog');
+  const reverseForm = document.getElementById('reverse-age-form');
+  const humanAge = document.getElementById('reverse-age-years');
+  const sizeSelect = document.getElementById('reverse-age-size');
+  const error = document.getElementById('reverse-age-error');
+  const value = document.getElementById('reverse-age-value');
+  const context = document.getElementById('reverse-age-context');
+  const yearFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: 'year', unitDisplay: 'long' });
+  const monthFormat = new Intl.NumberFormat(locale, { style: 'unit', unit: 'month', unitDisplay: 'long' });
+
+  for (const option of sizeOptions.children) {
+    sizeSelect.add(new Option(option.text, option.value));
+  }
+  sizeSelect.value = 'size:medium';
+
+  function syncDirection() {
+    const isReverse = direction.querySelector('input:checked').value === 'human-to-dog';
+    forwardPanel.hidden = isReverse;
+    forwardResults.hidden = isReverse;
+    reversePanel.hidden = !isReverse;
+  }
+
+  function renderReverseAge() {
+    const table = dogAgeTable[sizeSelect.value.slice('size:'.length)];
+    const maxHumanAge = interpolateAge(table, MAX_PET_AGE);
+    const age = humanAge.valueAsNumber;
+    const valid = humanAge.validity.valid && age > 0 && age <= maxHumanAge;
+    error.hidden = valid;
+    if (!valid) {
+      humanAge.setAttribute('aria-invalid', 'true');
+      error.textContent = age > maxHumanAge
+        ? 'For this size, enter a human age up to ' + yearFormat.format(maxHumanAge) + '.'
+        : 'Enter a human age greater than zero.';
+      value.textContent = '—';
+      context.textContent = '';
+      return false;
+    }
+    humanAge.removeAttribute('aria-invalid');
+
+    const reverseTable = table.map(([dog, human]) => [human, dog]);
+    const totalMonths = Math.round(interpolateAge(reverseTable, age) * 12);
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+    const parts = [];
+    if (years) parts.push(yearFormat.format(years));
+    if (months) parts.push(monthFormat.format(months));
+    value.textContent = parts.join(', ') || 'Less than 1 month';
+    context.textContent = yearFormat.format(age) + ' of human age · ' + sizeSelect.selectedOptions[0].text;
+    return true;
+  }
+
+  direction.addEventListener('change', syncDirection);
+  reverseForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!renderReverseAge()) humanAge.focus();
+  });
+  renderReverseAge();
+  syncDirection();
+  direction.hidden = false;
+}
+
 function calcAge(type, yrs, selection, copy, numberFormat, percentFormat) {
   const breed = (type === 'dog' ? DOG_BREEDS : CAT_BREEDS).find(item => item.name === selection);
   const size = breed ? breed.size : selection.replace('size:', '');
   const table = type === 'cat' ? catAgeTable : dogAgeTable[size === 'toy' ? 'small' : size] || dogAgeTable.medium;
-  const humanAge = interpAge(table, yrs);
+  const humanAge = Math.round(interpolateAge(table, yrs));
   const lifespan = breed?.lifespan;
   const pct = lifespan ? Math.round((yrs / lifespan) * 100) : null;
   const [stage, focus, advice] = copy.stages[ageStageIndex(humanAge)];
@@ -525,7 +592,7 @@ function calcAge(type, yrs, selection, copy, numberFormat, percentFormat) {
   for (let i = 1; i <= Math.min(table.length, 16); i++) {
     labels.push(`${formatNumber(i)} ${copy.year}`);
     petData.push(i);
-    humanData.push(interpAge(table, i));
+    humanData.push(Math.round(interpolateAge(table, i)));
   }
   if (ageChartInst) ageChartInst.destroy();
   ageChartInst = new Chart(document.getElementById('ageChart'), {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dog Age Calculator – Dog Years to Human Years | PawSmartMate</title>
-<meta name="description" content="Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.">
+<meta name="description" content="Convert dog years to human years by age and breed or size. Switch directions to estimate dog years from a human age.">
 <link rel="canonical" href="https://www.pawsmartmate.com/dog-age-calculator/">
 <link rel="alternate" hreflang="en" href="https://www.pawsmartmate.com/dog-age-calculator/">
 <link rel="alternate" hreflang="fr-CA" href="https://www.pawsmartmate.com/fr-ca/calculateur-age-chien/">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PawSmartMate">
 <meta property="og:url" content="https://www.pawsmartmate.com/dog-age-calculator/">
 <meta property="og:title" content="Dog Age Calculator – Dog Years to Human Years | PawSmartMate">
-<meta property="og:description" content="Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.">
+<meta property="og:description" content="Convert dog years to human years by age and breed or size. Switch directions to estimate dog years from a human age.">
 <meta property="og:image" content="https://www.pawsmartmate.com/images/hero-banner.png">
 <meta property="og:image:width" content="1376">
 <meta property="og:image:height" content="768">
@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/dog-age-language.css">
+<link rel="stylesheet" href="/assets/dog-age-calculator.css">
 <script defer src="/assets/dog-age-language.js"></script>
 <script type="application/ld+json">
 {
@@ -38,7 +39,7 @@
       "@type": "WebApplication",
       "name": "Dog Age Calculator",
       "url": "https://www.pawsmartmate.com/dog-age-calculator/",
-      "description": "Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.",
+      "description": "Convert dog years to human years by age and breed or size. Switch directions to estimate dog years from a human age.",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "Any",
       "offers": {
@@ -81,7 +82,7 @@
 </header>
 <main class="main">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Pet Tools</a><span aria-hidden="true">›</span><span aria-current="page">Dog Age</span></nav>
-  <div class="page-intro page-intro--dog"><h1>Dog Age Calculator</h1><p>Convert dog years to estimated human years using your dog’s birthday or age in years and months, plus breed or adult size.</p></div>
+  <div class="page-intro page-intro--dog"><h1>Dog Age Calculator</h1><p>Convert your dog’s age to human years, or switch directions to turn a human age into dog years.</p></div>
   <div class="dog-age-language-bar">
     <nav class="dog-age-languages" aria-label="Calculator language">
       <a href="/dog-age-calculator/" lang="en" hreflang="en" data-dog-age-language="en" aria-current="page">English</a>
@@ -91,34 +92,70 @@
     <div class="dog-age-language-suggestion" data-dog-age-language-suggestion aria-live="polite" hidden></div>
   </div>
 <section id="age" class="tool-section active">
-  <div class="card">
-    <h2 class="card-title">Enter your dog’s age</h2>
-    <nav class="pet-toggle" aria-label="Pet species">
-      <a class="pet-btn active" href="/dog-age-calculator/" aria-current="page">Dog</a>
-      <a class="pet-btn" href="/cat-age-calculator/">Cat</a>
-    </nav>
-    <form id="age-form" data-pet="dog" novalidate>
-      <div class="form-grid">
-        <div class="fg">
-          <label for="age-mode">Age input</label>
-          <select id="age-mode"><option value="duration">Years and months</option><option value="birthday">Birthday</option></select>
+  <div class="card dog-age-card">
+    <div class="age-calculator-header">
+      <fieldset id="age-direction" class="age-direction" hidden>
+        <legend class="age-visually-hidden">Conversion direction</legend>
+        <label>
+          <input class="age-visually-hidden" type="radio" name="age-direction" value="dog-to-human" checked>
+          <span>Dog <span aria-hidden="true">→</span><span class="age-visually-hidden">to</span> Human</span>
+        </label>
+        <label>
+          <input class="age-visually-hidden" type="radio" name="age-direction" value="human-to-dog">
+          <span>Human <span aria-hidden="true">→</span><span class="age-visually-hidden">to</span> Dog</span>
+        </label>
+      </fieldset>
+      <a class="age-cat-link" href="/cat-age-calculator/">Cat Age Calculator <span aria-hidden="true">→</span></a>
+    </div>
+    <div id="age-to-human">
+      <h2 class="age-form-title">Enter your dog’s age</h2>
+      <form id="age-form" data-pet="dog" novalidate>
+        <div class="form-grid">
+          <div class="fg">
+            <label for="age-mode">Age input</label>
+            <select id="age-mode"><option value="duration">Years and months</option><option value="birthday">Birthday</option></select>
+          </div>
+          <div class="fg">
+            <label for="age-breed">Breed or adult size</label>
+            <select id="age-breed"></select>
+          </div>
         </div>
-        <div class="fg">
-          <label for="age-breed">Breed or adult size</label>
-          <select id="age-breed"></select>
+        <div id="age-duration-group" class="form-grid">
+          <div class="fg"><label for="age-years">Years</label><input id="age-years" type="number" min="0" max="30" step="any" inputmode="decimal" placeholder="e.g. 3"></div>
+          <div class="fg"><label for="age-months">Months</label><input id="age-months" type="number" min="0" max="11" step="1" inputmode="numeric" placeholder="e.g. 6"></div>
         </div>
-      </div>
-      <div id="age-duration-group" class="form-grid">
-        <div class="fg"><label for="age-years">Years</label><input id="age-years" type="number" min="0" max="30" step="any" inputmode="decimal" placeholder="e.g. 3"></div>
-        <div class="fg"><label for="age-months">Months</label><input id="age-months" type="number" min="0" max="11" step="1" inputmode="numeric" placeholder="e.g. 6"></div>
-      </div>
-      <div id="age-birthday-group" class="form-grid" hidden>
-        <div class="fg"><label for="age-birthday">Birthday</label><input id="age-birthday" type="date"></div>
-      </div>
-      <p id="age-error" class="age-error" role="alert" hidden></p>
-      <button class="btn-calc" type="submit">Calculate Human Age</button>
-      <p class="age-copy">The human-age equivalent and life stage are estimates. Breed averages describe groups of pets.</p>
-    </form>
+        <div id="age-birthday-group" class="form-grid" hidden>
+          <div class="fg"><label for="age-birthday">Birthday</label><input id="age-birthday" type="date"></div>
+        </div>
+        <p id="age-error" class="age-error" role="alert" hidden></p>
+        <button class="btn-calc" type="submit">Calculate Human Age</button>
+        <p class="age-copy">The human-age equivalent and life stage are estimates. Breed averages describe groups of pets.</p>
+      </form>
+    </div>
+    <div id="age-to-dog" hidden>
+      <form id="reverse-age-form" class="age-reverse-grid" novalidate>
+        <div>
+          <h2 class="age-form-title">Human Years to Dog Years Calculator</h2>
+          <div class="form-grid age-reverse-inputs">
+            <div class="fg">
+              <label for="reverse-age-years">Human age (years)</label>
+              <input id="reverse-age-years" type="number" min="0" step="any" inputmode="decimal" value="30" required aria-describedby="reverse-age-error">
+            </div>
+            <div class="fg">
+              <label for="reverse-age-size">Adult dog size</label>
+              <select id="reverse-age-size"></select>
+            </div>
+          </div>
+          <p id="reverse-age-error" class="age-error" role="alert" hidden></p>
+          <button class="btn-calc age-reverse-submit" type="submit">Calculate Dog Age</button>
+        </div>
+        <div class="age-reverse-result" role="status">
+          <p class="age-result-label">Estimated dog age</p>
+          <p class="age-result-value" id="reverse-age-value">—</p>
+          <p class="age-result-context" id="reverse-age-context"></p>
+        </div>
+      </form>
+    </div>
   </div>
 
   <div id="age-results" class="results-section" aria-live="polite">
@@ -160,6 +197,7 @@
   <div class="card tool-method">
     <h2>How the dog age calculator works</h2>
     <p>If you know your dog’s breed, select it to use the corresponding size group. For a mixed-breed dog, choose its adult size. You can also enter a birthday to calculate your dog’s age before converting it. The calculator estimates values between rows and extends the table for ages beyond its last row.</p>
+    <p>To convert human years to dog years, switch to <strong>Human → Dog</strong>, enter a human age and choose an adult dog size. Both directions use the same reference table. The result is an approximate age comparison.</p>
     <p>The <a href="https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/">American Kennel Club’s dog-years guide</a> explains how body size affects age estimates.</p>
   </div>
 </section>

@@ -1206,6 +1206,16 @@ function calcGrowth() {
     tbody2.appendChild(tr);
   }
 
+  const challenge = document.getElementById('gr-challenge');
+  if (challenge) {
+    challenge.hidden = type !== 'dog';
+    if (type === 'dog') {
+      const query = new URLSearchParams({
+        age: ageWeeks, currentWeight: wt, breed: document.getElementById('gr-breed').value,
+      });
+      document.getElementById('gr-challenge-link').href = '/puppy-weight-challenge/?' + query;
+    }
+  }
   document.getElementById('gr-results').classList.add('visible');
 }
 

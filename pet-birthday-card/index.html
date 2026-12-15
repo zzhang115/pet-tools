@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pet Birthday &amp; Gotcha Day Card | PawSmartMate</title>
+<meta name="description" content="Create a free group birthday or Gotcha Day card for your pet. Share one link so friends and family can leave wishes for the big day.">
+<link rel="canonical" href="https://www.pawsmartmate.com/pet-birthday-card/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/pet-birthday-card/">
+<meta property="og:title" content="Pet Birthday &amp; Gotcha Day Card | PawSmartMate">
+<meta property="og:description" content="Create a free group birthday or Gotcha Day card for your pet. Share one link so friends and family can leave wishes for the big day.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/pawsmartmate-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pet-boards.css">
+<script>if (new URLSearchParams(location.search).get("board")) document.documentElement.dataset.invitation = "";</script>
+<script defer src="/assets/pet-boards.js"></script>
+</head>
+<body data-board-kind="birthday">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/images/favicon-32.png" width="24" height="24" alt="">PawSmartMate</a>
+    <a class="header-link" href="/#more-tools">All tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="wrap board-main">
+  <div class="creator">
+    <div class="board-hero">
+      <div class="board-intro">
+        <h1>Pet Birthday &amp; Gotcha Day Card</h1>
+        <p>Give your pet a group card. Send one link and let friends fill it with birthday or Gotcha Day wishes.</p>
+        <div class="board-photo" aria-hidden="true">
+          <img src="/images/pawsmartmate-hero.webp" alt="" width="1200" height="800">
+          <span>🎂</span>
+        </div>
+      </div>
+      <form id="create-form" class="board-panel">
+        <h2>Create your card</h2>
+        <label>Pet’s name<input name="name" maxlength="40" required placeholder="e.g. Biscuit"></label>
+        <div class="board-fields">
+          <label>Pet type<select name="species"><option value="dog">Dog</option><option value="cat">Cat</option><option value="other">Other pet</option></select></label>
+          <label>Occasion<select name="occasion"><option value="birthday">Birthday</option><option value="gotcha">Gotcha Day</option></select></label>
+        </div>
+        <label>Celebration date<input name="date" type="date" required></label>
+        <button class="board-primary" type="submit">Create birthday card <span aria-hidden="true">→</span></button>
+        <p class="board-hint">Friends can leave a wish from their phone. The card opens on the celebration date in your time zone.</p>
+        <a class="board-text-link" id="recent-board" hidden>Reopen your latest board</a>
+      </form>
+    </div>
+    <section class="board-explanation">
+      <h2>How it works</h2>
+      <p>Choose a birthday or the anniversary of when your pet joined the family. Friends can write a note from the same link. Reopen it on the big day to see and share the finished card.</p>
+      <a class="board-text-link" href="/dog-age-calculator/">Dog Age Calculator →</a>
+    </section>
+  </div>
+
+  <div id="invitation" class="board-invitation" hidden>
+    <div class="board-banner">
+      <span class="board-emblem" aria-hidden="true">🎂</span>
+      <h1 id="board-title" tabindex="-1"></h1>
+      <p id="board-context"></p>
+      <ul id="board-clues" class="board-clues" hidden></ul>
+    </div>
+    <p class="board-message" id="submission-status" hidden></p>
+    <div class="board-layout">
+      <form id="guest-form" class="board-panel" hidden>
+        <h2>Leave a wish</h2>
+        <label>Your display name<input name="name" maxlength="40" required placeholder="e.g. Jamie"></label>
+        <label>Your wish<textarea name="message" maxlength="240" rows="4" required placeholder="Happy birthday, Biscuit!"></textarea></label>
+        <button class="board-primary" type="submit">Add my wish <span aria-hidden="true">→</span></button>
+      </form>
+      <section id="board-content" class="board-panel" hidden>
+        <h2 id="entries-title"></h2>
+        <ol id="entries-list" class="board-entries"></ol>
+        <p id="empty-board" class="board-hint" hidden></p>
+      </section>
+    </div>
+    <section id="share-panel" class="board-panel board-share" hidden>
+      <h2>Share the card</h2>
+      <p>Send the invite link to your group chat.</p>
+      <div class="board-share-actions">
+        <button type="button" id="share-board" class="board-primary">Share invite</button>
+        <button type="button" id="copy-board" class="board-secondary">Copy invite link</button>
+        <input id="invite-link" aria-label="Invite link" type="url" readonly hidden>
+      </div>
+      <details class="board-owner-link" id="host-details" hidden>
+        <summary>Save your private host link</summary>
+        <p>Use this link to manage this board later. Keep it for yourself.</p>
+        <button id="copy-owner" type="button" class="board-secondary">Copy private host link</button>
+        <input id="owner-link" aria-label="Private host link" type="url" readonly hidden>
+      </details>
+    </section>
+    <div class="board-next">
+      <a class="board-primary" href="/pet-birthday-card/">Create your card <span aria-hidden="true">→</span></a>
+      <button id="delete-board" class="board-text-link board-danger" type="button" hidden>Delete board</button>
+    </div>
+  </div>
+  <p class="board-message" id="board-status" role="status" aria-live="polite" hidden></p>
+  <noscript><p class="board-message">Enable JavaScript to create or join a board.</p></noscript>
+</main>
+<footer class="wrap site-footer">
+  <a class="brand footer-brand" href="/">PawSmartMate</a>
+  <a class="header-link" href="/dog-age-calculator/">Dog Age Calculator</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,245 @@
+const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" };
+const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
+const ownerPattern = /^[\da-f]{64}$/i;
+
+class InputError extends Error {
+  constructor(message, status = 400) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function json(value, status = 200) {
+  return Response.json(value, { status, headers });
+}
+
+function cleanText(value, max, label, required = false) {
+  const clean = typeof value === "string" ? value.trim() : "";
+  if ((required && !clean) || clean.length > max) throw new InputError(`Enter a valid ${label}.`);
+  return clean;
+}
+
+function choice(value, choices, label) {
+  if (!choices.includes(value)) throw new InputError(`Choose a valid ${label}.`);
+  return value;
+}
+
+function weight(value, max, required = true) {
+  if (!required && (value === null || value === undefined || value === "")) return null;
+  const n = typeof value === "string" && /^\d+(?:\.\d)?$/.test(value.trim()) ? Number(value) : NaN;
+  if (!Number.isFinite(n) || n < 0.1 || n > max) {
+    throw new InputError(`Enter a weight between 0.1 and ${max}, with up to one decimal place.`);
+  }
+  return Math.round(n * 10);
+}
+
+function validDate(value) {
+  const date = typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value) : null;
+  if (!date || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== value) {
+    throw new InputError("Choose a valid celebration date.");
+  }
+  return value;
+}
+
+function localDate(timeZone) {
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts();
+  const date = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${date.year}-${date.month}-${date.day}`;
+}
+
+function validZone(value) {
+  const zone = cleanText(value, 64, "time zone", true);
+  try {
+    localDate(zone);
+  } catch {
+    throw new InputError("Choose a valid time zone.");
+  }
+  return zone;
+}
+
+async function hash(value) {
+  const data = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(data), n => n.toString(16).padStart(2, "0")).join("");
+}
+
+async function readBody(request) {
+  if (request.headers.get("Origin") !== new URL(request.url).origin) {
+    throw new InputError("Open the page on PawSmartMate to submit.", 403);
+  }
+  if (!request.headers.get("Content-Type")?.startsWith("application/json")) {
+    throw new InputError("Send the form as JSON.", 415);
+  }
+  const reader = request.body?.getReader();
+  if (!reader) throw new InputError("The form is empty.");
+  const decoder = new TextDecoder();
+  let text = "";
+  let bytes = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    bytes += value.byteLength;
+    if (bytes > 8192) {
+      await reader.cancel();
+      throw new InputError("The form is too large.", 413);
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  try {
+    const data = JSON.parse(text + decoder.decode());
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error();
+    return data;
+  } catch {
+    throw new InputError("The form could not be read.");
+  }
+}
+
+async function loadBoard(db, id) {
+  if (typeof id !== "string" || !uuid.test(id)) throw new InputError("This invitation link is invalid.", 404);
+  const board = await db.prepare("SELECT * FROM pet_boards WHERE id = ?").bind(id).first();
+  if (!board) throw new InputError("This board could not be found. Ask the host for a fresh link.", 404);
+  return board;
+}
+
+async function ownerAccess(request, board) {
+  const token = request.headers.get("Authorization")?.replace(/^Bearer /, "");
+  return !!token && ownerPattern.test(token) && (await hash(token)) === board.owner_hash;
+}
+
+async function buildResponse(db, board, owner, guestKey) {
+  const birthday = board.kind === "birthday";
+  const open = birthday ? localDate(board.time_zone) >= board.occasion_date : board.actual_weight !== null;
+  const status = await db.prepare(
+    "SELECT COUNT(*) AS total, COALESCE(MAX(guest_key = ?), 0) AS submitted FROM pet_board_entries WHERE board_id = ?"
+  ).bind(guestKey ?? "", board.id).first();
+  let entries = [];
+  if (open || owner) {
+    const { results } = await db.prepare(
+      "SELECT id, guest_name AS name, message, guess_weight AS guess FROM pet_board_entries WHERE board_id = ? ORDER BY id"
+    ).bind(board.id).all();
+    entries = results;
+  }
+  if (!birthday && open) {
+    entries = entries.map(entry => ({ ...entry, difference: Math.abs(entry.guess - board.actual_weight) }));
+    entries.sort((a, b) => a.difference - b.difference || a.id - b.id);
+    let rank = 0;
+    entries.forEach((entry, index) => {
+      if (index === 0 || entry.difference !== entries[index - 1].difference) rank = index + 1;
+      entry.rank = rank;
+    });
+  }
+  return {
+    id: board.id, kind: board.kind, name: board.pet_name, owner, open, entries,
+    count: status.total, submitted: !!status.submitted, species: board.species,
+    occasion: board.occasion, date: board.occasion_date, unit: board.unit, breed: board.breed,
+    age: board.age_weeks, currentWeight: board.current_weight, actualWeight: board.actual_weight,
+  };
+}
+
+async function createBoard(db, body) {
+  if (typeof body.id !== "string" || !uuid.test(body.id) ||
+      typeof body.ownerKey !== "string" || !ownerPattern.test(body.ownerKey)) {
+    throw new InputError("Reload the page and try again.");
+  }
+  const ownerHash = await hash(body.ownerKey);
+  const kind = choice(body.kind, ["birthday", "weight"], "board type");
+  const name = cleanText(body.name, 40, "pet name", true);
+  let fields;
+  if (kind === "birthday") {
+    fields = [
+      choice(body.species, ["dog", "cat", "other"], "pet"),
+      choice(body.occasion, ["birthday", "gotcha"], "celebration"),
+      validDate(body.date), validZone(body.zone), null, null, null, null,
+    ];
+  } else {
+    const unit = choice(body.unit, ["lb", "kg"], "unit");
+    const age = body.age === "" || body.age === undefined ? null : Number(body.age);
+    if (age !== null && (!Number.isInteger(age) || age < 1 || age > 104)) {
+      throw new InputError("Enter an age from 1 to 104 weeks.");
+    }
+    fields = [null, null, null, null, unit, cleanText(body.breed, 60, "breed"), age,
+      weight(body.currentWeight, unit === "lb" ? 400 : 180, false)];
+  }
+  await db.prepare(`INSERT INTO pet_boards
+    (id, owner_hash, kind, pet_name, species, occasion, occasion_date, time_zone, unit, breed, age_weeks, current_weight)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`)
+    .bind(body.id, ownerHash, kind, name, ...fields).run();
+  const board = await loadBoard(db, body.id);
+  if (board.owner_hash !== ownerHash) throw new InputError("Reset the form and try again.", 409);
+  return json(await buildResponse(db, board, true), 201);
+}
+
+async function contribute(db, board, body) {
+  if (typeof body.guest !== "string" || !uuid.test(body.guest)) throw new InputError("Reload the page and try again.");
+  const guestName = cleanText(body.name, 40, "display name", true);
+  const birthday = board.kind === "birthday";
+  const message = birthday ? cleanText(body.message, 240, "wish", true) : null;
+  const guess = birthday ? null : weight(body.weight, board.unit === "lb" ? 400 : 180);
+  const result = await db.prepare(`
+    INSERT INTO pet_board_entries (board_id, guest_key, guest_name, message, guess_weight)
+    SELECT id, ?, ?, ?, ? FROM pet_boards
+    WHERE id = ? AND actual_weight IS NULL
+      AND (SELECT COUNT(*) FROM pet_board_entries WHERE board_id = ?) < 100
+    ON CONFLICT (board_id, guest_key) DO NOTHING
+  `).bind(body.guest, guestName, message, guess, board.id, board.id).run();
+  if (!result.meta.changes) {
+    const existing = await db.prepare(
+      "SELECT 1 FROM pet_board_entries WHERE board_id = ? AND guest_key = ?"
+    ).bind(board.id, body.guest).first();
+    if (!existing) throw new InputError("This board is full or closed for new entries.", 409);
+  }
+  return loadBoard(db, board.id);
+}
+
+async function mutate(db, board, owner, body) {
+  if (body.action === "contribute") return contribute(db, board, body);
+  if (!owner) throw new InputError("Open the private host link to make changes.", 403);
+
+  if (body.action === "reveal" && board.kind === "weight") {
+    const actual = weight(body.weight, board.unit === "lb" ? 400 : 180);
+    const result = await db.prepare(
+      "UPDATE pet_boards SET actual_weight = ? WHERE id = ? AND actual_weight IS NULL"
+    ).bind(actual, board.id).run();
+    const updated = await loadBoard(db, board.id);
+    if (!result.meta.changes && updated.actual_weight !== actual) {
+      throw new InputError("The final result has already been posted.", 409);
+    }
+    return updated;
+  }
+  if (body.action === "remove" && Number.isSafeInteger(body.entry) && body.entry > 0) {
+    await db.prepare("DELETE FROM pet_board_entries WHERE board_id = ? AND id = ?")
+      .bind(board.id, body.entry).run();
+    return board;
+  }
+  if (body.action === "delete") {
+    await db.prepare("DELETE FROM pet_boards WHERE id = ?").bind(board.id).run();
+    return null;
+  }
+  throw new InputError("Choose a valid action.");
+}
+
+export async function onRequest({ request, env }) {
+  try {
+    const db = env.PET_BOARDS;
+    if (!db) return json({ error: "Boards are temporarily unavailable. Please try again later." }, 503);
+    const id = new URL(request.url).searchParams.get("board");
+    if (request.method === "GET") {
+      const board = await loadBoard(db, id);
+      const owner = await ownerAccess(request, board);
+      const guest = request.headers.get("X-Guest-Key");
+      return json(await buildResponse(db, board, owner, guest?.length === 36 ? guest : null));
+    }
+    if (request.method !== "POST") return json({ error: "This method is not supported." }, 405);
+    const body = await readBody(request);
+    if (body.action === "create") return await createBoard(db, body);
+    const board = await loadBoard(db, id);
+    const owner = await ownerAccess(request, board);
+    const updated = await mutate(db, board, owner, body);
+    return updated ? json(await buildResponse(db, updated, owner, body.guest)) : json({ deleted: true });
+  } catch (error) {
+    if (error instanceof InputError) return json({ error: error.message }, error.status);
+    console.error("Pet board request failed", error.message);
+    return json({ error: "Something went wrong. Please try again." }, 500);
+  }
+}

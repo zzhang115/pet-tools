@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/api/dog-age-locale"],
+  "include": ["/api/dog-age-locale", "/api/pet-boards", "/pet-birthday-card/", "/puppy-weight-challenge/"],
   "exclude": []
 }

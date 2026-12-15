@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Puppy Weight Prediction Challenge | PawSmartMate</title>
+<meta name="description" content="Invite friends to guess your puppy’s adult weight. Add a few clues, collect guesses with one link, and reveal the closest predictions when your dog is grown.">
+<link rel="canonical" href="https://www.pawsmartmate.com/puppy-weight-challenge/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/puppy-weight-challenge/">
+<meta property="og:title" content="Puppy Weight Prediction Challenge | PawSmartMate">
+<meta property="og:description" content="Invite friends to guess your puppy’s adult weight. Add a few clues, collect guesses with one link, and reveal the closest predictions when your dog is grown.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/pawsmartmate-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pet-boards.css">
+<script>if (new URLSearchParams(location.search).get("board")) document.documentElement.dataset.invitation = "";</script>
+<script defer src="/assets/pet-boards.js"></script>
+</head>
+<body data-board-kind="weight">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/images/favicon-32.png" width="24" height="24" alt="">PawSmartMate</a>
+    <a class="header-link" href="/#more-tools">All tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="wrap board-main">
+  <div class="creator">
+    <div class="board-hero">
+      <div class="board-intro">
+        <h1>Puppy Weight Prediction Challenge</h1>
+        <p>How big will your puppy get? Invite your friends to guess, then reveal who came closest when you have the real number.</p>
+        <div class="board-photo" aria-hidden="true">
+          <img src="/images/pawsmartmate-hero.webp" alt="" width="1200" height="800">
+          <span>🐾</span>
+        </div>
+      </div>
+      <form id="create-form" class="board-panel">
+        <h2>Start a challenge</h2>
+        <label>Puppy’s name<input name="name" maxlength="40" required placeholder="e.g. Biscuit"></label>
+        <div class="board-fields">
+          <label><span>Breed <small>(optional)</small></span><input name="breed" maxlength="60" placeholder="e.g. Labrador Retriever"></label>
+          <label><span>Age in weeks <small>(optional)</small></span><input name="age" type="number" inputmode="numeric" min="1" max="104" step="1" placeholder="e.g. 12"></label>
+          <label><span>Current weight <small>(optional)</small></span><input name="currentWeight" type="number" inputmode="decimal" min="0.1" max="400" step="0.1" placeholder="e.g. 16"></label>
+          <label>Weight unit<select name="unit"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select></label>
+        </div>
+        <button class="board-primary" type="submit">Create weight challenge <span aria-hidden="true">→</span></button>
+        <p class="board-hint">Guesses stay sealed until you post your puppy’s actual adult weight.</p>
+        <a class="board-text-link" id="recent-board" hidden>Reopen your latest board</a>
+      </form>
+    </div>
+    <section class="board-explanation">
+      <h2>How it works</h2>
+      <p>Add your puppy’s breed, age or current weight as clues, then invite friends to make a prediction. Keep the host link so you can post the measured adult weight later. The board ranks guesses by how close they were.</p>
+      <a class="board-text-link" href="/puppy-kitten-growth-calculator/">Puppy &amp; Kitten Weight Calculator →</a>
+    </section>
+  </div>
+
+  <div id="invitation" class="board-invitation" hidden>
+    <div class="board-banner">
+      <span class="board-emblem" aria-hidden="true">🐾</span>
+      <h1 id="board-title" tabindex="-1"></h1>
+      <p id="board-context"></p>
+      <ul id="board-clues" class="board-clues" hidden></ul>
+    </div>
+    <p class="board-message" id="submission-status" hidden></p>
+    <div class="board-layout">
+      <form id="guest-form" class="board-panel" hidden>
+        <h2>Make your guess</h2>
+        <label>Your display name<input name="name" maxlength="40" required placeholder="e.g. Jamie"></label>
+        <label><span>Adult weight (<span data-unit>lb</span>)</span><input name="weight" type="number" inputmode="decimal" min="0.1" max="400" step="0.1" required placeholder="e.g. 48"></label>
+        <button class="board-primary" type="submit">Submit my guess <span aria-hidden="true">→</span></button>
+      </form>
+      <section id="board-content" class="board-panel" hidden>
+        <h2 id="entries-title"></h2>
+        <ol id="entries-list" class="board-entries"></ol>
+        <p id="empty-board" class="board-hint" hidden></p>
+      </section>
+    </div>
+    <section id="share-panel" class="board-panel board-share" hidden>
+      <h2>Share the challenge</h2>
+      <p>Send the invite link to your group chat.</p>
+      <div class="board-share-actions">
+        <button type="button" id="share-board" class="board-primary">Share invite</button>
+        <button type="button" id="copy-board" class="board-secondary">Copy invite link</button>
+        <input id="invite-link" aria-label="Invite link" type="url" readonly hidden>
+      </div>
+      <details class="board-owner-link" id="host-details" hidden>
+        <summary>Save your private host link</summary>
+        <p>Use this link to manage this board later. Keep it for yourself.</p>
+        <button id="copy-owner" type="button" class="board-secondary">Copy private host link</button>
+        <input id="owner-link" aria-label="Private host link" type="url" readonly hidden>
+      </details>
+    </section>
+      <form id="reveal-form" class="board-panel" hidden>
+        <h2>Reveal the adult weight</h2>
+        <p>The measured weight closes guessing and shows everyone the rankings.</p>
+        <label><span>Measured adult weight (<span data-unit>lb</span>)</span><input name="weight" type="number" inputmode="decimal" min="0.1" max="400" step="0.1" required></label>
+        <button class="board-primary" type="submit">Publish results</button>
+      </form>
+    <div class="board-next">
+      <a class="board-primary" href="/puppy-weight-challenge/">Start a challenge <span aria-hidden="true">→</span></a>
+      <button id="delete-board" class="board-text-link board-danger" type="button" hidden>Delete board</button>
+    </div>
+  </div>
+  <p class="board-message" id="board-status" role="status" aria-live="polite" hidden></p>
+  <noscript><p class="board-message">Enable JavaScript to create or join a board.</p></noscript>
+</main>
+<footer class="wrap site-footer">
+  <a class="brand footer-brand" href="/">PawSmartMate</a>
+  <a class="header-link" href="/puppy-kitten-growth-calculator/">Puppy &amp; Kitten Weight Calculator</a>
+</footer>
+</body>
+</html>

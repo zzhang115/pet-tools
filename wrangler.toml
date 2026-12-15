@@ -1,0 +1,8 @@
+name = "pawsmartmate"
+compatibility_date = "2026-11-26"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "PET_BOARDS"
+database_name = "pawsmartmate-pet-boards"
+database_id = "14d1652f-94c7-4066-b48b-472a477d9b45"

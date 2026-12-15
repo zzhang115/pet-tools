@@ -20,7 +20,7 @@ import { birthdayThemes, themeForSpecies } from "./birthday-themes.mjs";
   let previewSource;
   let saving;
   let showStatus;
-  let sample;
+  const samples = new Map();
   const pendingPaints = new WeakMap();
 
   function image(src) {
@@ -32,13 +32,12 @@ import { birthdayThemes, themeForSpecies } from "./birthday-themes.mjs";
     });
   }
 
-  function samplePicture() {
-    sample ??= image("/images/pawsmartmate-hero.webp").catch(() => null);
-    return sample;
-  }
-
-  function sampleCrop(species) {
-    return species === "cat" ? [644, 228, 400, 445] : [153, 42, 510, 566];
+  function samplePicture(species) {
+    const animal = species === "cat" || species === "dog" ? species : "pet";
+    if (!samples.has(animal)) {
+      samples.set(animal, image(`/images/${animal}-birthday-photo.webp`).catch(() => null));
+    }
+    return samples.get(animal);
   }
 
   function makeGallery(form) {
@@ -134,12 +133,12 @@ import { birthdayThemes, themeForSpecies } from "./birthday-themes.mjs";
       lastSpecies = species;
       lastPhoto = photo;
       const current = ++paintVersion;
-      const picture = await (photo || samplePicture());
+      const picture = await (photo || samplePicture(species));
       await fonts;
       if (current !== paintVersion) return;
       const data = { name: species === "cat" ? "Cleo" : "Biscuit", occasion: "birthday", species };
       for (const { id, canvas } of thumbnails) {
-        drawBirthdayCard(canvas, { ...data, theme: id }, picture, photo ? undefined : sampleCrop(species));
+        drawBirthdayCard(canvas, { ...data, theme: id }, picture);
       }
     }
     return { refresh, revealSelected };
@@ -152,17 +151,13 @@ import { birthdayThemes, themeForSpecies } from "./birthday-themes.mjs";
     const pending = (async () => {
       await fonts;
       let picture;
-      let crop;
       try {
         if (photo) picture = await photo;
-        else if (data.sample) {
-          picture = await samplePicture();
-          crop = sampleCrop(data.species);
-        }
+        else if (data.sample) picture = await samplePicture(data.species);
       } catch {
         picture = null;
       }
-      if (pendingPaints.get(canvas) === pending) drawBirthdayCard(canvas, data, picture, crop);
+      if (pendingPaints.get(canvas) === pending) drawBirthdayCard(canvas, data, picture);
     })();
     pendingPaints.set(canvas, pending);
     return pending;

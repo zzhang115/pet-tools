@@ -28,19 +28,13 @@
 .board-main h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); }
 .board-intro > p { color: var(--muted); max-width: 34rem; font-size: 1.075rem; }
 .board-photo {
-  position: relative;
-  height: clamp(138px, 23vw, 280px);
+  aspect-ratio: 5 / 3;
   border-radius: 24px;
   overflow: hidden;
   background: var(--tint);
 }
-.board-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 42%; }
-[data-board-kind="weight"] .board-photo img {
-  width: 128%;
-  max-width: none;
-  object-position: 28% 36%;
-}
-.board-photo > span, .board-emblem {
+.board-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.board-emblem {
   display: grid;
   place-items: center;
   width: 58px;
@@ -49,7 +43,6 @@
   background: var(--paper);
   font-size: 28px;
 }
-.board-photo > span { position: absolute; left: 18px; bottom: 15px; }
 .board-panel {
   padding: clamp(20px, 3.5vw, 34px);
   border: 1px solid var(--soft-line);
@@ -84,6 +77,9 @@
 .board-panel :is(input, select, textarea, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .board-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
 .board-fields label { margin-block: 4px 8px; }
+.challenge-age { margin-block: 12px; }
+.challenge-age label { margin: 0 0 5px; }
+.challenge-age-inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 110px); gap: 8px; }
 .board-primary, .board-secondary {
   display: inline-flex;
   align-items: center;
@@ -149,7 +145,6 @@
 #board-status { position: fixed; bottom: 12px; right: 12px; z-index: 5; max-width: min(420px, calc(100% - 24px)); box-shadow: 0 5px 22px #263d2a20; }
 @media (max-width: 730px) {
   .board-hero { grid-template-columns: 1fr; gap: 16px; }
-  .board-photo img { object-position: 50% 41%; }
   .board-intro > p { font-size: 1rem; }
 }
 @media (max-width: 385px) {

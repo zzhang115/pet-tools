@@ -1,3 +1,5 @@
+import { challengeAgeUnits } from "./challenge-age.mjs";
+
 (() => {
   const byId = id => document.getElementById(id);
   const kind = document.body.dataset.boardKind;
@@ -115,6 +117,14 @@
     return `${new Intl.NumberFormat("en", { maximumFractionDigits: 1 }).format(tenths / 10)} ${state.board.unit}`;
   }
 
+  function prettyAge(board) {
+    const value = board.ageValue ?? board.age;
+    if (!value) return null;
+    const unit = board.ageUnit ?? "weeks";
+    const label = value === 1 ? unit.slice(0, -1) : unit;
+    return `${new Intl.NumberFormat("en").format(value)} ${label} old`;
+  }
+
   function patternDate(value) {
     return new Intl.DateTimeFormat("en", {
       dateStyle: "long", timeZone: "UTC",
@@ -163,7 +173,7 @@
       ? (board.open ? `${count} for ${board.name}` : `Opens ${patternDate(board.date)} · ${count} so far`)
       : (board.open ? `Measured adult weight: ${prettyWeight(board.actualWeight)}` : `${count} so far · Results open when the host weighs ${board.name}`);
 
-    const clues = [board.breed, board.age && `${board.age} weeks old`,
+    const clues = [board.breed, prettyAge(board),
       board.currentWeight !== null && `${prettyWeight(board.currentWeight)} at the start`].filter(Boolean);
     byId("board-clues").replaceChildren(...clues.map(clue => text("li", clue)));
     byId("board-clues").hidden = !clues.length;
@@ -214,7 +224,9 @@
   }
 
   function fields(form) {
-    return Object.fromEntries(new FormData(form));
+    const { breedOther, ...data } = Object.fromEntries(new FormData(form));
+    if (data.breed === "__other__") data.breed = breedOther;
+    return data;
   }
 
   function createOwnerKey() {
@@ -279,11 +291,46 @@
       card?.paintDraft();
       return;
     }
-    for (const name of ["breed", "age", "currentWeight"]) {
-      if (pageQuery.has(name)) createForm.elements[name].value = pageQuery.get(name);
+    const { age, ageUnit, breed, breedOther, currentWeight, unit } = createForm.elements;
+    function updateAgeBounds() {
+      const { max, step, example } = challengeAgeUnits[ageUnit.value];
+      age.min = step;
+      age.max = max;
+      age.step = step;
+      age.inputMode = step === 1 ? "numeric" : "decimal";
+      age.placeholder = `e.g. ${example}`;
     }
-    createForm.elements.unit.addEventListener("change", () => {
-      createForm.elements.currentWeight.max = createForm.elements.unit.value === "lb" ? "400" : "180";
+    if (pageQuery.has("age")) {
+      const requestedUnit = pageQuery.get("ageUnit");
+      ageUnit.value = Object.hasOwn(challengeAgeUnits, requestedUnit) ? requestedUnit : "weeks";
+      age.value = pageQuery.get("age");
+    }
+    ageUnit.addEventListener("change", updateAgeBounds);
+    updateAgeBounds();
+
+    function updateCustomBreed() {
+      const custom = breed.value === "__other__";
+      byId("custom-breed").hidden = !custom;
+      breedOther.disabled = !custom;
+      breedOther.required = custom;
+    }
+    const requestedBreed = pageQuery.get("breed");
+    if (requestedBreed && requestedBreed !== "__other__") {
+      breed.value = requestedBreed;
+      if (!breed.value) {
+        breed.value = "__other__";
+        breedOther.value = requestedBreed.slice(0, 60);
+      }
+    }
+    updateCustomBreed();
+    breed.addEventListener("change", () => {
+      updateCustomBreed();
+      if (!breedOther.disabled) breedOther.focus();
+    });
+
+    if (pageQuery.has("currentWeight")) currentWeight.value = pageQuery.get("currentWeight");
+    unit.addEventListener("change", () => {
+      currentWeight.max = unit.value === "lb" ? "400" : "180";
     });
   }
 

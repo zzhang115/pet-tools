@@ -1,4 +1,5 @@
 import { birthdayThemes } from "../../assets/birthday-themes.mjs";
+import { challengeAgeUnits } from "../../assets/challenge-age.mjs";
 
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" };
 const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
@@ -36,6 +37,20 @@ function weight(value, max, required = true) {
     throw new InputError(`Enter a weight between 0.1 and ${max}, with up to one decimal place.`);
   }
   return Math.round(n * 10);
+}
+
+function challengeAge(value, unit) {
+  if (value === "" || value === undefined) return [null, null, null];
+  const ageUnit = choice(unit ?? "weeks", Object.keys(challengeAgeUnits), "age unit");
+  const format = ageUnit === "years" ? /^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/ : /^\d+$/;
+  const { max, step, weeks } = challengeAgeUnits[ageUnit];
+  const age = Number(value);
+  if ((typeof value !== "number" && typeof value !== "string") || !format.test(String(value)) || age < step || age > max) {
+    throw new InputError(ageUnit === "years"
+      ? `Enter an age from ${step} to ${max} years, with up to two decimal places.`
+      : `Enter a whole-number age from ${step} to ${max} ${ageUnit}.`);
+  }
+  return [Math.max(1, Math.round(age * weeks)), age, ageUnit];
 }
 
 function validDate(value) {
@@ -103,7 +118,7 @@ async function readBody(request) {
 async function loadBoard(db, id) {
   if (typeof id !== "string" || !uuid.test(id)) throw new InputError("This invitation link is invalid.", 404);
   const board = await db.prepare(`SELECT id, owner_hash, kind, pet_name, species, occasion, occasion_date,
-    time_zone, unit, breed, age_weeks, current_weight, actual_weight, card_theme, share_code,
+    time_zone, unit, breed, age_weeks, age_value, age_unit, current_weight, actual_weight, card_theme, share_code,
     CASE WHEN card_photo IS NOT NULL THEN photo_version END AS photo_version
     FROM pet_boards WHERE id = ?`).bind(id).first();
   if (!board) throw new InputError("This board could not be found. Ask the host for a fresh link.", 404);
@@ -182,7 +197,8 @@ async function buildResponse(db, board, owner, guestKey) {
     id: board.id, shareCode: await getShareCode(db, board), kind: board.kind, name: board.pet_name, owner, open, entries,
     count: status.total, submitted: !!status.submitted, species: board.species,
     occasion: board.occasion, date: board.occasion_date, unit: board.unit, breed: board.breed,
-    age: board.age_weeks, currentWeight: board.current_weight, actualWeight: board.actual_weight,
+    age: board.age_weeks, ageValue: board.age_value, ageUnit: board.age_unit,
+    currentWeight: board.current_weight, actualWeight: board.actual_weight,
     theme: board.card_theme, photoVersion: board.photo_version,
   };
 }
@@ -200,24 +216,20 @@ async function createBoard(db, body) {
     fields = [
       choice(body.species, ["dog", "cat", "other"], "pet"),
       choice(body.occasion, ["birthday", "gotcha"], "celebration"),
-      validDate(body.date), validZone(body.zone), null, null, null, null,
+      validDate(body.date), validZone(body.zone), null, null, null, null, null, null,
     ];
   } else {
     const unit = choice(body.unit, ["lb", "kg"], "unit");
-    const age = body.age === "" || body.age === undefined ? null : Number(body.age);
-    if (age !== null && (!Number.isInteger(age) || age < 1 || age > 104)) {
-      throw new InputError("Enter an age from 1 to 104 weeks.");
-    }
-    fields = [null, null, null, null, unit, cleanText(body.breed, 60, "breed"), age,
+    fields = [null, null, null, null, unit, cleanText(body.breed, 60, "breed"), ...challengeAge(body.age, body.ageUnit),
       weight(body.currentWeight, unit === "lb" ? 400 : 180, false)];
   }
   const isBirthday = kind === "birthday";
   const theme = isBirthday && body.theme !== undefined ? choice(body.theme, cardThemes, "design") : null;
   const photo = isBirthday ? cardPhoto(body.photo) : null;
   await db.prepare(`INSERT INTO pet_boards
-    (id, owner_hash, kind, pet_name, species, occasion, occasion_date, time_zone, unit, breed, age_weeks,
+    (id, owner_hash, kind, pet_name, species, occasion, occasion_date, time_zone, unit, breed, age_weeks, age_value, age_unit,
      current_weight, card_theme, card_photo, photo_version)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`)
     .bind(body.id, ownerHash, kind, name, ...fields, theme, photo, photo ? 1 : 0).run();
   const board = await loadBoard(db, body.id);
   if (board.owner_hash !== ownerHash) throw new InputError("Reset the form and try again.", 409);

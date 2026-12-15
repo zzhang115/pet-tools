@@ -20,10 +20,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/home.css">
 <link rel="stylesheet" href="/assets/pet-boards.css">
-<link rel="stylesheet" href="/assets/birthday-cards.css">
+<link rel="stylesheet" href="/assets/birthday-cards.css?v=collection">
 <script>if (new URLSearchParams(location.search).get("board")) document.documentElement.dataset.invitation = "";</script>
-<script defer src="/assets/birthday-cards.js"></script>
-<script defer src="/assets/pet-boards.js"></script>
+<script type="module" src="/assets/birthday-cards.js?v=collection"></script>
+<script type="module" src="/assets/pet-boards.js"></script>
 </head>
 <body data-board-kind="birthday" data-card-animal="dog">
 <header class="site-header">
@@ -55,7 +55,7 @@
           <label>Occasion<select name="occasion"><option value="birthday">Birthday</option><option value="gotcha">Gotcha Day</option></select></label>
           <label>Celebration date<input name="date" type="date" required></label>
         </div>
-        <fieldset class="theme-picker"><legend>Card design</legend><div class="theme-options"><label class="theme-option"><input type="radio" id="create-garden" name="theme" value="garden" checked><span class="theme-chip" data-theme="garden">Garden Party</span></label><label class="theme-option"><input type="radio" id="create-lavender" name="theme" value="lavender"><span class="theme-chip" data-theme="lavender">Lilac Ribbon</span></label><label class="theme-option"><input type="radio" id="create-candlelight" name="theme" value="candlelight"><span class="theme-chip" data-theme="candlelight">Candlelight</span></label></div></fieldset>
+        <fieldset class="theme-picker"><legend>Card design</legend></fieldset>
         <button class="board-primary" type="submit">Create birthday card <span aria-hidden="true">→</span></button>
         <a class="board-text-link" id="recent-board" hidden>Reopen your latest card</a>
       </form>
@@ -109,7 +109,7 @@
           <button class="board-text-link" id="edit-clear" type="button" hidden>Remove photo</button>
           <p class="photo-error" id="edit-photo-error" role="status" hidden></p>
         </div>
-          <fieldset class="theme-picker"><legend>Card design</legend><div class="theme-options"><label class="theme-option"><input type="radio" id="edit-garden" name="theme" value="garden" checked><span class="theme-chip" data-theme="garden">Garden Party</span></label><label class="theme-option"><input type="radio" id="edit-lavender" name="theme" value="lavender"><span class="theme-chip" data-theme="lavender">Lilac Ribbon</span></label><label class="theme-option"><input type="radio" id="edit-candlelight" name="theme" value="candlelight"><span class="theme-chip" data-theme="candlelight">Candlelight</span></label></div></fieldset>
+          <fieldset class="theme-picker"><legend>Card design</legend></fieldset>
           <button class="board-primary" type="submit">Save card design</button>
         </form>
       </details>

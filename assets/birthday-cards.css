@@ -54,16 +54,54 @@
 .board-panel .photo-error { margin: 6px 0 0; color: #922e34; font-size: .875rem; }
 .theme-picker { border: 0; padding: 0; margin: 10px 0 0; min-width: 0; }
 .theme-picker legend { font-weight: 700; font-size: .9rem; padding: 0; }
-.theme-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
-.board-panel .theme-option { position: relative; display: inline-flex; margin: 0; cursor: pointer; }
+.theme-controls { display: flex; gap: 6px; align-items: center; margin: 0 0 5px; }
+.theme-expand, .theme-arrow {
+  border: 1px solid var(--soft-line);
+  border-radius: 8px;
+  min-height: 39px;
+  background: var(--paper);
+  color: var(--accent);
+  font: 700 .83rem var(--sans);
+  cursor: pointer;
+}
+.theme-expand { margin-right: auto; padding: 4px 9px; }
+.theme-arrow { width: 39px; font-size: 1.35rem; line-height: 1; }
+.board-main .theme-arrow:disabled { opacity: .36; cursor: default; }
+.theme-options {
+  position: relative;
+  display: flex;
+  gap: 7px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding: 3px 2px 7px;
+}
+.theme-options[data-expanded] { display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); overflow: visible; }
+.board-panel .theme-option { position: relative; display: flex; flex: 0 0 96px; margin: 0; cursor: pointer; }
 .board-panel .theme-option input { position: absolute; opacity: 0; width: 1px; min-height: 0; height: 1px; }
-.theme-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 9px; border: 1px solid #c8c7c0; border-radius: 8px; font-size: .81rem; }
-.theme-chip::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--swatch); border: 1px solid #0002; }
-.theme-chip[data-theme="garden"] { --swatch: #9caa78; }
-.theme-chip[data-theme="lavender"] { --swatch: #c3a8d8; }
-.theme-chip[data-theme="candlelight"] { --swatch: #da9a65; }
-.theme-option input:checked + .theme-chip { border-color: var(--accent); background: var(--tint); color: var(--accent); }
-.theme-option input:focus-visible + .theme-chip { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-chip {
+  display: grid;
+  width: 100%;
+  grid-template-rows: 77px minmax(1.8em, auto);
+  place-items: center;
+  align-content: start;
+  gap: 5px;
+  padding: 6px 4px;
+  border: 1px solid #d7d6cc;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  font-size: .72rem;
+  line-height: 1.15;
+}
+.theme-chip canvas { height: 77px; width: auto; background: var(--tint); border-radius: 3px; box-shadow: 0 1px 4px #2e20312b; }
+.theme-option input:checked + .theme-chip { border-color: var(--accent); background: var(--tint); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.theme-option input:focus-visible + .theme-chip { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (min-width: 791px) {
+  .birthday-studio .birthday-preview { position: sticky; top: 20px; align-self: start; }
+}
 .birthday-invitation { max-width: none; }
 .birthday-published { position: sticky; top: 22px; }
 .birthday-side { display: grid; gap: 12px; min-width: 0; }

@@ -1,8 +1,10 @@
+import { birthdayThemes } from "../../assets/birthday-themes.mjs";
+
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" };
 const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
 const maxPhotoLength = 240_000;
 const maxRequestLength = maxPhotoLength + 8192;
-const cardThemes = ["garden", "lavender", "candlelight"];
+const cardThemes = birthdayThemes.map(theme => theme.id);
 const ownerPattern = /^[\da-f]{64}$/i;
 
 class InputError extends Error {

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Cat Birthday Card Maker | PawSmartMate</title>
+<meta name="description" content="Turn your cat’s photo into a free birthday or adoption anniversary card. Download it as an image and invite friends to sign the group card online.">
+<link rel="canonical" href="https://www.pawsmartmate.com/cat-birthday-card/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PawSmartMate">
+<meta property="og:url" content="https://www.pawsmartmate.com/cat-birthday-card/">
+<meta property="og:title" content="Cat Birthday Card Maker | PawSmartMate">
+<meta property="og:description" content="Turn your cat’s photo into a free birthday or adoption anniversary card. Download it as an image and invite friends to sign the group card online.">
+<meta property="og:image" content="https://www.pawsmartmate.com/images/pawsmartmate-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/home.css">
+<link rel="stylesheet" href="/assets/pet-boards.css">
+<link rel="stylesheet" href="/assets/birthday-cards.css">
+<script>if (new URLSearchParams(location.search).get("board")) document.documentElement.dataset.invitation = "";</script>
+<script defer src="/assets/birthday-cards.js"></script>
+<script defer src="/assets/pet-boards.js"></script>
+</head>
+<body data-board-kind="birthday" data-card-animal="cat">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/images/favicon-32.png" width="24" height="24" alt="">PawSmartMate</a>
+    <a class="header-link" href="/#more-tools">All tools <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="wrap board-main birthday-main">
+  <div class="creator">
+    <div class="birthday-intro">
+      <div><h1 id="board-title" tabindex="-1">Cat Birthday Card</h1><p>Turn a favorite photo of your cat into a birthday card. Download it or send a link for friends to add their wishes.</p></div>
+      <a class="birthday-switch" href="/dog-birthday-card/">Dog Birthday Card →</a>
+    </div>
+    <div class="birthday-studio">
+      <form id="create-form" class="board-panel birthday-editor">
+        <h2>Make your card</h2>
+        <div class="photo-control">
+          <label for="create-photo" class="photo-choose"><span class="photo-plus" aria-hidden="true">+</span>
+            <span><strong>Choose a photo</strong><small id="create-photo-name">JPG, PNG or WebP</small></span>
+            <input id="create-photo" type="file" accept="image/*" aria-describedby="create-photo-name" class="visually-hidden">
+          </label>
+          <button class="board-text-link" id="create-clear" type="button" hidden>Remove photo</button>
+          <p class="photo-error" id="create-photo-error" role="status" hidden></p>
+        </div>
+        <input type="hidden" name="species" value="cat">
+        <label>Pet’s name<input name="name" maxlength="40" required placeholder="e.g. Cleo"></label>
+        <div class="board-fields">
+          <label>Occasion<select name="occasion"><option value="birthday">Birthday</option><option value="gotcha">Gotcha Day</option></select></label>
+          <label>Celebration date<input name="date" type="date" required></label>
+        </div>
+        <fieldset class="theme-picker"><legend>Card design</legend><div class="theme-options"><label class="theme-option"><input type="radio" id="create-garden" name="theme" value="garden" checked><span class="theme-chip" data-theme="garden">Garden Party</span></label><label class="theme-option"><input type="radio" id="create-lavender" name="theme" value="lavender"><span class="theme-chip" data-theme="lavender">Lilac Ribbon</span></label><label class="theme-option"><input type="radio" id="create-candlelight" name="theme" value="candlelight"><span class="theme-chip" data-theme="candlelight">Candlelight</span></label></div></fieldset>
+        <button class="board-primary" type="submit">Create birthday card <span aria-hidden="true">→</span></button>
+        <a class="board-text-link" id="recent-board" hidden>Reopen your latest card</a>
+      </form>
+      <section class="birthday-preview" aria-label="Live card preview">
+        <canvas id="draft-card" class="birthday-art" width="960" height="1200" role="img" aria-label="Birthday card preview"></canvas>
+      </section>
+    </div>
+    <section class="board-explanation">
+      <h2>Make it a group card</h2>
+      <p>Celebrate your cat’s birthday or Gotcha Day with a favorite portrait, a kitten photo, or a snapshot of their usual nap spot. You can change the photo later from your host link. Friends can leave a note using your link, and the wishes open on the date you choose.</p>
+      <a class="board-text-link" href="/cat-age-calculator/">Cat Age Calculator →</a>
+    </section>
+  </div>
+
+  <div id="invitation" class="board-invitation birthday-invitation" hidden>
+    <div class="birthday-preview birthday-published" aria-label="Finished pet birthday card">
+      <canvas id="published-card" class="birthday-art" width="960" height="1200" role="img" aria-label="Pet birthday card"></canvas>
+    </div>
+    <div class="birthday-side">
+      <div class="birthday-summary"><p id="board-context"></p><ul id="board-clues" class="board-clues" hidden></ul></div>
+      <p class="board-message" id="submission-status" hidden></p>
+      <form id="guest-form" class="board-panel" hidden>
+        <h2>Leave a wish</h2>
+        <label>Your display name<input name="name" maxlength="40" required placeholder="e.g. Jamie"></label>
+        <label>Your wish<textarea name="message" maxlength="240" rows="3" required placeholder="Write a birthday wish"></textarea></label>
+        <button class="board-primary" type="submit">Add my wish <span aria-hidden="true">→</span></button>
+      </form>
+      <section id="share-panel" class="board-panel board-share" hidden>
+        <h2>Share the card</h2>
+        <div class="board-share-actions">
+          <button type="button" id="share-board" class="board-primary">Share invite</button>
+          <button type="button" id="copy-board" class="board-secondary">Copy invite link</button>
+          <button type="button" id="download-card" class="board-secondary">Download PNG</button>
+          <input id="invite-link" aria-label="Invite link" type="url" readonly hidden>
+        </div>
+        <details class="board-owner-link" id="host-details" hidden>
+          <summary>Save your private host link</summary>
+          <p>Use this link to manage the card or change its photo later.</p>
+          <button id="copy-owner" type="button" class="board-secondary">Copy private host link</button>
+          <input id="owner-link" aria-label="Private host link" type="url" readonly hidden>
+        </details>
+      </section>
+      <details id="design-panel" class="board-panel birthday-design" hidden>
+        <summary>Edit photo or design</summary>
+        <form id="design-form">
+          <div class="photo-control">
+          <label for="edit-photo" class="photo-choose"><span class="photo-plus" aria-hidden="true">+</span>
+            <span><strong>Replace photo</strong><small id="edit-photo-name">JPG, PNG or WebP</small></span>
+            <input id="edit-photo" type="file" accept="image/*" aria-describedby="edit-photo-name" class="visually-hidden">
+          </label>
+          <button class="board-text-link" id="edit-clear" type="button" hidden>Remove photo</button>
+          <p class="photo-error" id="edit-photo-error" role="status" hidden></p>
+        </div>
+          <fieldset class="theme-picker"><legend>Card design</legend><div class="theme-options"><label class="theme-option"><input type="radio" id="edit-garden" name="theme" value="garden" checked><span class="theme-chip" data-theme="garden">Garden Party</span></label><label class="theme-option"><input type="radio" id="edit-lavender" name="theme" value="lavender"><span class="theme-chip" data-theme="lavender">Lilac Ribbon</span></label><label class="theme-option"><input type="radio" id="edit-candlelight" name="theme" value="candlelight"><span class="theme-chip" data-theme="candlelight">Candlelight</span></label></div></fieldset>
+          <button class="board-primary" type="submit">Save card design</button>
+        </form>
+      </details>
+      <section id="board-content" class="board-panel" hidden>
+        <h2 id="entries-title"></h2>
+        <ol id="entries-list" class="board-entries"></ol>
+        <p id="empty-board" class="board-hint" hidden></p>
+      </section>
+      <div class="board-next">
+        <a class="board-primary" href="/cat-birthday-card/">Create your card <span aria-hidden="true">→</span></a>
+        <button id="delete-board" class="board-text-link board-danger" type="button" hidden>Delete board</button>
+      </div>
+    </div>
+  </div>
+  <p class="board-message" id="board-status" role="status" aria-live="polite" hidden></p>
+  <noscript><p class="board-message">Enable JavaScript to design a card or leave a wish.</p></noscript>
+</main>
+<footer class="wrap site-footer">
+  <a class="brand footer-brand" href="/">PawSmartMate</a>
+  <a class="header-link" href="/cat-age-calculator/">Cat Age Calculator</a>
+</footer>
+</body>
+</html>

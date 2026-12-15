@@ -1,0 +1,90 @@
+.birthday-main { --accent: #58304e; --tint: #efe5ed; --soft-line: #e2d5df; }
+[data-card-animal="dog"] .birthday-main { --accent: #2e5137; --tint: #e5e9da; --soft-line: #d6dfd1; }
+.birthday-intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 36px; margin-bottom: 24px; }
+.birthday-intro p { margin: 12px 0 0; max-width: 38rem; color: var(--muted); font-size: 1.06rem; }
+.birthday-switch, .birthday-links a { display: inline-block; color: var(--accent); min-height: 44px; align-content: center; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.birthday-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.birthday-studio, .birthday-invitation {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(18px, 3.5vw, 42px);
+  align-items: start;
+}
+.birthday-studio { align-items: stretch; }
+.birthday-preview {
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3.3vw, 40px);
+  min-width: 0;
+  background: radial-gradient(ellipse at 25% 12%, #fffaf3 0%, transparent 70%), var(--tint);
+  border: 1px solid var(--soft-line);
+  border-radius: 24px;
+}
+.birthday-art {
+  display: block;
+  width: min(100%, 408px);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 16px 30px #3824372c, 0 2px 6px #38243723;
+}
+.birthday-editor { display: flex; flex-direction: column; justify-content: center; }
+.birthday-editor > .board-primary { align-self: flex-start; margin-top: 16px; }
+.birthday-editor > label { margin-block: 10px 12px; }
+.photo-control { margin-block: 8px; min-width: 0; }
+.board-panel .photo-choose {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  background: var(--tint);
+  cursor: pointer;
+}
+.photo-plus { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--paper); font-size: 1.25rem; color: var(--accent); }
+.board-panel .photo-choose small { display: block; overflow-wrap: anywhere; }
+.board-panel .photo-choose input { width: 1px; min-height: 0; padding: 0; border: 0; }
+.photo-choose:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.board-panel .photo-error { margin: 6px 0 0; color: #922e34; font-size: .875rem; }
+.theme-picker { border: 0; padding: 0; margin: 10px 0 0; min-width: 0; }
+.theme-picker legend { font-weight: 700; font-size: .9rem; padding: 0; }
+.theme-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.board-panel .theme-option { position: relative; display: inline-flex; margin: 0; cursor: pointer; }
+.board-panel .theme-option input { position: absolute; opacity: 0; width: 1px; min-height: 0; height: 1px; }
+.theme-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 9px; border: 1px solid #c8c7c0; border-radius: 8px; font-size: .81rem; }
+.theme-chip::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--swatch); border: 1px solid #0002; }
+.theme-chip[data-theme="garden"] { --swatch: #9caa78; }
+.theme-chip[data-theme="lavender"] { --swatch: #c3a8d8; }
+.theme-chip[data-theme="candlelight"] { --swatch: #da9a65; }
+.theme-option input:checked + .theme-chip { border-color: var(--accent); background: var(--tint); color: var(--accent); }
+.theme-option input:focus-visible + .theme-chip { outline: 2px solid var(--accent); outline-offset: 2px; }
+.birthday-invitation { max-width: none; }
+.birthday-published { position: sticky; top: 22px; }
+.birthday-side { display: grid; gap: 12px; min-width: 0; }
+.birthday-summary h1 { font-size: clamp(2rem, 4vw, 3.3rem); }
+.birthday-summary p { margin: 8px 0 3px; color: var(--muted); }
+.birthday-side .board-share, .birthday-side .board-message, .birthday-side .board-next { margin-top: 0; }
+.birthday-side .board-panel h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+.birthday-design { padding-block: 16px; }
+.birthday-design summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+.birthday-design form { margin: 13px 0 0; }
+.birthday-design .board-primary { margin-top: 14px; }
+@media (max-width: 790px) {
+  .birthday-studio, .birthday-invitation { grid-template-columns: minmax(0, 1fr); }
+  .birthday-studio .birthday-preview { grid-row: 1; }
+  .birthday-published { position: static; }
+  .birthday-art { width: min(100%, 330px); }
+  .birthday-intro { margin-bottom: 12px; gap: 0 12px; }
+}
+@media (max-width: 500px) {
+  .birthday-studio .birthday-art { width: min(100%, 250px); }
+  .birthday-intro h1 { font-size: 2.8rem; }
+  .birthday-editor > .board-primary { align-self: stretch; }
+  .birthday-preview { border-radius: 16px; }
+}

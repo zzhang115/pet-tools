@@ -1,5 +1,12 @@
 {
   "version": 1,
-  "include": ["/api/dog-age-locale", "/api/pet-boards", "/pet-birthday-card/", "/puppy-weight-challenge/"],
+  "include": [
+    "/api/dog-age-locale",
+    "/api/pet-boards",
+    "/pet-birthday-card/",
+    "/dog-birthday-card/",
+    "/cat-birthday-card/",
+    "/puppy-weight-challenge/"
+  ],
   "exclude": []
 }

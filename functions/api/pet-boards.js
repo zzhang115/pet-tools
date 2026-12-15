@@ -1,5 +1,8 @@
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" };
 const uuid = /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
+const maxPhotoLength = 240_000;
+const maxRequestLength = maxPhotoLength + 8192;
+const cardThemes = ["garden", "lavender", "candlelight"];
 const ownerPattern = /^[\da-f]{64}$/i;
 
 class InputError extends Error {
@@ -80,7 +83,7 @@ async function readBody(request) {
     const { done, value } = await reader.read();
     if (done) break;
     bytes += value.byteLength;
-    if (bytes > 8192) {
+    if (bytes > maxRequestLength) {
       await reader.cancel();
       throw new InputError("The form is too large.", 413);
     }
@@ -97,9 +100,35 @@ async function readBody(request) {
 
 async function loadBoard(db, id) {
   if (typeof id !== "string" || !uuid.test(id)) throw new InputError("This invitation link is invalid.", 404);
-  const board = await db.prepare("SELECT * FROM pet_boards WHERE id = ?").bind(id).first();
+  const board = await db.prepare(`SELECT id, owner_hash, kind, pet_name, species, occasion, occasion_date,
+    time_zone, unit, breed, age_weeks, current_weight, actual_weight, card_theme,
+    CASE WHEN card_photo IS NOT NULL THEN photo_version END AS photo_version
+    FROM pet_boards WHERE id = ?`).bind(id).first();
   if (!board) throw new InputError("This board could not be found. Ask the host for a fresh link.", 404);
   return board;
+}
+
+function cardPhoto(value) {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== "string" || value.length > maxPhotoLength || value.length % 4 !== 0 ||
+      !/^\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(value)) {
+    throw new InputError("Choose a valid photo and try again.");
+  }
+  return value;
+}
+
+async function servePhoto(db, id) {
+  if (typeof id !== "string" || !uuid.test(id)) return new Response(null, { status: 404, headers });
+  const photo = await db.prepare(
+    "SELECT card_photo FROM pet_boards WHERE id = ? AND kind = 'birthday'"
+  ).bind(id).first("card_photo");
+  if (!photo) return new Response(null, { status: 404, headers });
+  const decoded = atob(photo);
+  const bytes = new Uint8Array(decoded.length);
+  for (let i = 0; i < decoded.length; i++) bytes[i] = decoded.charCodeAt(i);
+  return new Response(bytes, {
+    headers: { ...headers, "Content-Type": "image/jpeg", "X-Content-Type-Options": "nosniff" },
+  });
 }
 
 async function ownerAccess(request, board) {
@@ -134,6 +163,7 @@ async function buildResponse(db, board, owner, guestKey) {
     count: status.total, submitted: !!status.submitted, species: board.species,
     occasion: board.occasion, date: board.occasion_date, unit: board.unit, breed: board.breed,
     age: board.age_weeks, currentWeight: board.current_weight, actualWeight: board.actual_weight,
+    theme: board.card_theme, photoVersion: board.photo_version,
   };
 }
 
@@ -161,10 +191,14 @@ async function createBoard(db, body) {
     fields = [null, null, null, null, unit, cleanText(body.breed, 60, "breed"), age,
       weight(body.currentWeight, unit === "lb" ? 400 : 180, false)];
   }
+  const isBirthday = kind === "birthday";
+  const theme = isBirthday && body.theme !== undefined ? choice(body.theme, cardThemes, "design") : null;
+  const photo = isBirthday ? cardPhoto(body.photo) : null;
   await db.prepare(`INSERT INTO pet_boards
-    (id, owner_hash, kind, pet_name, species, occasion, occasion_date, time_zone, unit, breed, age_weeks, current_weight)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`)
-    .bind(body.id, ownerHash, kind, name, ...fields).run();
+    (id, owner_hash, kind, pet_name, species, occasion, occasion_date, time_zone, unit, breed, age_weeks,
+     current_weight, card_theme, card_photo, photo_version)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING`)
+    .bind(body.id, ownerHash, kind, name, ...fields, theme, photo, photo ? 1 : 0).run();
   const board = await loadBoard(db, body.id);
   if (board.owner_hash !== ownerHash) throw new InputError("Reset the form and try again.", 409);
   return json(await buildResponse(db, board, true), 201);
@@ -196,6 +230,16 @@ async function mutate(db, board, owner, body) {
   if (body.action === "contribute") return contribute(db, board, body);
   if (!owner) throw new InputError("Open the private host link to make changes.", 403);
 
+  if (body.action === "design" && board.kind === "birthday") {
+    const theme = choice(body.theme, cardThemes, "design");
+    if (body.photo === undefined) {
+      await db.prepare("UPDATE pet_boards SET card_theme = ? WHERE id = ?").bind(theme, board.id).run();
+    } else {
+      await db.prepare(`UPDATE pet_boards SET card_theme = ?, card_photo = ?, photo_version = photo_version + 1
+        WHERE id = ?`).bind(theme, cardPhoto(body.photo), board.id).run();
+    }
+    return loadBoard(db, board.id);
+  }
   if (body.action === "reveal" && board.kind === "weight") {
     const actual = weight(body.weight, board.unit === "lb" ? 400 : 180);
     const result = await db.prepare(
@@ -223,8 +267,10 @@ export async function onRequest({ request, env }) {
   try {
     const db = env.PET_BOARDS;
     if (!db) return json({ error: "Boards are temporarily unavailable. Please try again later." }, 503);
-    const id = new URL(request.url).searchParams.get("board");
+    const query = new URL(request.url).searchParams;
+    const id = query.get("board");
     if (request.method === "GET") {
+      if (query.has("photo")) return await servePhoto(db, id);
       const board = await loadBoard(db, id);
       const owner = await ownerAccess(request, board);
       const guest = request.headers.get("X-Guest-Key");

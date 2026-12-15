@@ -2,6 +2,7 @@
   const byId = id => document.getElementById(id);
   const kind = document.body.dataset.boardKind;
   const birthday = kind === "birthday";
+  const card = window.pawBirthdayCard;
   const createForm = byId("create-form");
   const guestForm = byId("guest-form");
   const revealForm = byId("reveal-form");
@@ -172,6 +173,7 @@
     share.hidden = !navigator.share;
     byId("invite-link").value = boardUrl();
     if (board.owner) byId("owner-link").value = boardUrl(true);
+    card?.render(board);
     if (focus && isNew) byId("board-title").focus();
   }
 
@@ -200,8 +202,9 @@
     event.preventDefault();
     during(event.submitter, async () => {
       state.draft ??= { id: crypto.randomUUID(), ownerKey: createOwnerKey() };
+      const design = card ? await card.createFields() : {};
       const board = await api({
-        ...fields(createForm), ...state.draft, kind, action: "create",
+        ...fields(createForm), ...design, ...state.draft, kind, action: "create",
         zone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
       });
       state.id = board.id;
@@ -209,7 +212,7 @@
       history.replaceState(null, "", boardUrl(true));
       storage(`paw-board-recent-${kind}`, boardUrl(true));
       render(board, true);
-      byId("share-panel").scrollIntoView({ block: "nearest" });
+      if (!card) byId("share-panel").scrollIntoView({ block: "nearest" });
     });
   });
 
@@ -250,7 +253,10 @@
       byId("recent-board").href = recent;
       byId("recent-board").hidden = false;
     }
-    if (birthday) return;
+    if (birthday) {
+      card?.paintDraft();
+      return;
+    }
     for (const name of ["breed", "age", "currentWeight"]) {
       if (pageQuery.has(name)) createForm.elements[name].value = pageQuery.get(name);
     }
@@ -258,6 +264,8 @@
       createForm.elements.currentWeight.max = createForm.elements.unit.value === "lb" ? "400" : "180";
     });
   }
+
+  card?.start(async body => render(await api(body)), showStatus);
 
   if (state.id) {
     showStatus("Loading your board…");

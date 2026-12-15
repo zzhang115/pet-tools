@@ -1,4 +1,4 @@
-const pages = new Set(["/pet-birthday-card/", "/puppy-weight-challenge/"]);
+const pages = new Set(["/pet-birthday-card/", "/dog-birthday-card/", "/cat-birthday-card/", "/puppy-weight-challenge/"]);
 
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);

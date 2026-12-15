@@ -6,7 +6,8 @@
     "/pet-birthday-card/",
     "/dog-birthday-card/",
     "/cat-birthday-card/",
-    "/puppy-weight-challenge/"
+    "/puppy-weight-challenge/",
+    "/c/*"
   ],
   "exclude": []
 }

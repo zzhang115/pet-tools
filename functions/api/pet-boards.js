@@ -103,7 +103,7 @@ async function readBody(request) {
 async function loadBoard(db, id) {
   if (typeof id !== "string" || !uuid.test(id)) throw new InputError("This invitation link is invalid.", 404);
   const board = await db.prepare(`SELECT id, owner_hash, kind, pet_name, species, occasion, occasion_date,
-    time_zone, unit, breed, age_weeks, current_weight, actual_weight, card_theme,
+    time_zone, unit, breed, age_weeks, current_weight, actual_weight, card_theme, share_code,
     CASE WHEN card_photo IS NOT NULL THEN photo_version END AS photo_version
     FROM pet_boards WHERE id = ?`).bind(id).first();
   if (!board) throw new InputError("This board could not be found. Ask the host for a fresh link.", 404);
@@ -138,6 +138,24 @@ async function ownerAccess(request, board) {
   return !!token && ownerPattern.test(token) && (await hash(token)) === board.owner_hash;
 }
 
+async function getShareCode(db, board) {
+  if (board.share_code) return board.share_code;
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    // Ten base64url characters carry 60 random bits.
+    const random = crypto.getRandomValues(new Uint8Array(8));
+    const candidate = btoa(String.fromCharCode(...random)).replaceAll("+", "-").replaceAll("/", "_").slice(0, 10);
+    const assigned = await db.prepare(`UPDATE OR IGNORE pet_boards SET share_code = ?
+      WHERE id = ? AND share_code IS NULL RETURNING share_code`).bind(candidate, board.id).first("share_code");
+    if (assigned) return assigned;
+
+    const existing = await db.prepare("SELECT share_code FROM pet_boards WHERE id = ?").bind(board.id).first();
+    if (!existing) throw new InputError("This board could not be found. Ask the host for a fresh link.", 404);
+    if (existing.share_code) return existing.share_code;
+  }
+  throw new InputError("The short link could not be created. Please try again.", 503);
+}
+
 async function buildResponse(db, board, owner, guestKey) {
   const birthday = board.kind === "birthday";
   const open = birthday ? localDate(board.time_zone) >= board.occasion_date : board.actual_weight !== null;
@@ -161,7 +179,7 @@ async function buildResponse(db, board, owner, guestKey) {
     });
   }
   return {
-    id: board.id, kind: board.kind, name: board.pet_name, owner, open, entries,
+    id: board.id, shareCode: await getShareCode(db, board), kind: board.kind, name: board.pet_name, owner, open, entries,
     count: status.total, submitted: !!status.submitted, species: board.species,
     occasion: board.occasion, date: board.occasion_date, unit: board.unit, breed: board.breed,
     age: board.age_weeks, currentWeight: board.current_weight, actualWeight: board.actual_weight,

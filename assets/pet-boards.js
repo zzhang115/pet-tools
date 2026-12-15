@@ -9,9 +9,11 @@
   const invitation = byId("invitation");
   const originalTitle = document.title;
   const pageQuery = new URLSearchParams(location.search);
+  const pagePath = new URL(document.querySelector('link[rel="canonical"]').href).pathname;
   const state = {
-    id: pageQuery.get("board"),
-    ownerKey: new URLSearchParams(location.hash.slice(1)).get("host"),
+    id: document.body.dataset.boardId || pageQuery.get("board"),
+    shareCode: document.body.dataset.shareCode,
+    ownerKey: readOwnerKey(),
     guest: null,
     board: null,
     draft: null,
@@ -36,11 +38,32 @@
     return state.guest;
   }
 
+  function shortOwnerKey(key) {
+    if (/[A-F]/.test(key)) return `host=${key}`;
+    const bytes = key.match(/.{2}/g).map(pair => parseInt(pair, 16));
+    return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  }
+
+  function readOwnerKey() {
+    const fragment = location.hash.slice(1);
+    const legacy = new URLSearchParams(fragment).get("host");
+    if (legacy && /^[a-f0-9]{64}$/i.test(legacy)) return legacy;
+    if (!/^[A-Za-z0-9_-]{43}$/.test(fragment)) return null;
+    const bytes = atob(fragment.replaceAll("-", "+").replaceAll("_", "/"));
+    return Array.from(bytes, byte => byte.charCodeAt(0).toString(16).padStart(2, "0")).join("");
+  }
+
   function boardUrl(owner = false) {
-    const url = new URL(location.pathname, location.origin);
-    url.searchParams.set("board", state.id);
-    if (owner) url.hash = `host=${state.ownerKey}`;
+    const url = new URL(`/c/${state.shareCode}`, location.origin);
+    if (owner) url.hash = shortOwnerKey(state.ownerKey);
     return url.href;
+  }
+
+  function rememberShortLink(board) {
+    state.shareCode = board.shareCode;
+    const url = boardUrl(board.owner);
+    history.replaceState(null, "", url);
+    if (board.owner) storage(`paw-board-recent-${kind}`, url);
   }
 
   function showStatus(message, error = false) {
@@ -209,8 +232,7 @@
       });
       state.id = board.id;
       state.ownerKey = state.draft.ownerKey;
-      history.replaceState(null, "", boardUrl(true));
-      storage(`paw-board-recent-${kind}`, boardUrl(true));
+      rememberShortLink(board);
       render(board, true);
       if (!card) byId("share-panel").scrollIntoView({ block: "nearest" });
     });
@@ -244,7 +266,7 @@
     if (!confirm("Delete this board and all its entries?")) return;
     await api({ action: "delete" });
     if (storage(`paw-board-recent-${kind}`) === boardUrl(true)) storage(`paw-board-recent-${kind}`, "");
-    location.replace(location.pathname);
+    location.replace(pagePath);
   }));
 
   function setupCreator() {
@@ -270,12 +292,12 @@
   if (state.id) {
     showStatus("Loading your board…");
     api().then(board => {
+      state.shareCode = board.shareCode;
       if (board.kind !== kind) {
-        const other = new URL(boardUrl(board.owner));
-        other.pathname = board.kind === "birthday" ? "/pet-birthday-card/" : "/puppy-weight-challenge/";
-        location.replace(other.href);
+        location.replace(boardUrl(board.owner));
         return;
       }
+      rememberShortLink(board);
       byId("board-status").hidden = true;
       render(board);
     }).catch(error => {
@@ -283,7 +305,7 @@
       document.documentElement.removeAttribute("data-invitation");
       state.id = null;
       state.ownerKey = null;
-      history.replaceState(null, "", location.pathname);
+      history.replaceState(null, "", pagePath);
       setupCreator();
       showStatus(error.message, true);
     });

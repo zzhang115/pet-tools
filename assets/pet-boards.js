@@ -128,7 +128,9 @@
     const title = birthday ? `${board.name}’s ${celebration} Card`
       : board.open ? `${board.name}’s Weight Reveal` : `How big will ${board.name} get?`;
     const isNew = invitation.hidden;
-    byId("board-title").textContent = title;
+    const heading = byId("board-title");
+    heading.textContent = title;
+    byId("board-context").before(heading);
     document.title = `${title} | PawSmartMate`;
     document.documentElement.dataset.invitation = "";
     invitation.hidden = false;

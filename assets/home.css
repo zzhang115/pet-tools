@@ -52,6 +52,8 @@ a:focus-visible {
   min-height: 68px;
 }
 
+.header-inner nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -83,19 +85,19 @@ a:focus-visible {
   text-underline-offset: .2em;
 }
 
-#tools, #more-tools {
+#tools, #more-tools, #pet-ages {
   scroll-margin-top: 16px;
 }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   align-items: center;
   gap: clamp(24px, 4.5vw, 64px);
   padding-block: 34px;
 }
 
-.hero h1, .directory h2 {
+.hero h1, .directory h2, .age-heading h2 {
   margin: 0;
   font-family: var(--serif);
   font-weight: 400;
@@ -116,7 +118,59 @@ a:focus-visible {
   margin: 14px 0 0;
   color: var(--muted);
   font-size: clamp(.9375rem, 1.6vw, 1.125rem);
+  max-width: 31rem;
 }
+
+.feature-type {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #47644d;
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.feature-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 17px; margin-top: 19px; }
+.feature-action, .feature-example { display: inline-flex; align-items: center; min-height: 46px; font-weight: 700; }
+.feature-action { padding: 9px 17px; color: #fff; background: var(--forest); border-radius: 10px; }
+.feature-action:hover { background: #173629; }
+.feature-example { color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+.feature-portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(115px, .84fr);
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 300px;
+  padding: 10px clamp(15px, 3vw, 33px) 10px 5px;
+  border: 1px solid #ccd9bd;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 32% 49%, #f2f4db 8%, #e4edcf 52%, #d9e6cb 100%);
+  overflow: hidden;
+}
+.feature-portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 50%;
+  width: 65%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 1px solid #71916a50;
+  border-radius: 50%;
+}
+.feature-portrait img { display: block; width: 100%; height: auto; max-height: 318px; object-fit: contain; }
+.feature-portrait figcaption { display: grid; gap: 5px; }
+.feature-portrait figcaption span { color: #44624d; font-size: .82rem; font-weight: 700; }
+.feature-portrait figcaption strong { color: var(--forest); font: 400 clamp(1.7rem, 3vw, 2.45rem)/1.02 var(--serif); }
+
+.age-section { padding-block: 23px 28px; border-top: 1px solid var(--line); }
+.age-heading { margin-bottom: 14px; }
+.age-heading h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); line-height: 1.09; }
+.age-heading p { color: var(--muted); margin: 6px 0 0; }
 
 .age-tools {
   display: grid;
@@ -125,8 +179,8 @@ a:focus-visible {
 }
 
 .age-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, .64fr) minmax(0, 1fr);
   overflow: hidden;
   border-radius: 18px;
   background: var(--forest);
@@ -145,7 +199,7 @@ a:focus-visible {
 
 .age-portrait {
   display: block;
-  aspect-ratio: 1.42;
+  min-height: 140px;
   background: #e9dfce url("/images/pawsmartmate-hero.webp") 14.5% 16% / 209% auto no-repeat;
 }
 
@@ -375,9 +429,10 @@ a:focus-visible {
   }
 
   .hero {
-    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
     gap: 20px;
   }
+
+  .feature-portrait { min-height: 245px; }
 
   .tool-groups {
     grid-template-columns: minmax(0, 1fr);
@@ -391,7 +446,10 @@ a:focus-visible {
 
   .header-inner {
     min-height: 58px;
+    gap: 12px;
   }
+  .header-inner nav { gap: 0 8px; }
+  .header-link { padding-inline: 1px; font-size: .8rem; }
 
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -407,12 +465,24 @@ a:focus-visible {
     margin-top: 9px;
   }
 
+  .feature-portrait { min-height: 0; padding-block: 3px; border-radius: 18px; }
+  .feature-portrait img { max-height: 176px; }
+  .feature-portrait::before { width: 53%; }
+  .feature-actions { margin-top: 13px; }
+  .age-section { padding-block: 18px 22px; }
+
   .age-tools {
     gap: 10px;
   }
 
   .age-card {
     border-radius: 14px;
+    grid-template-columns: 1fr;
+  }
+
+  .age-portrait {
+    min-height: 0;
+    aspect-ratio: 1.6;
   }
 
   .age-card-label {
@@ -451,6 +521,9 @@ a:focus-visible {
 }
 
 @media (max-width: 360px) {
+  .header-inner { gap: 7px; }
+  .header-inner .brand { font-size: 1rem; }
+  .header-inner nav { gap: 4px; }
   .tool-link {
     gap: 6px;
     padding-inline: 7px;

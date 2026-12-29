@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/dog-personality-test/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Dog Personality Test for Your Dog | PawSmartMate</title>
+  <meta name="description" content="What is your dog’s personality? Answer 12 questions about your own dog to get a behavior profile, practical training tips, and a shareable 7-day plan.">
+  <meta name="theme-color" content="#f8f7f2">
+  <link rel="canonical" href="https://www.pawsmartmate.com/dog-personality-test/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/favicon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PawSmartMate">
+  <meta property="og:url" content="https://www.pawsmartmate.com/dog-personality-test/">
+  <meta property="og:title" content="What’s Your Dog Really Like? | PawSmartMate">
+  <meta property="og:description" content="Take the free dog personality test. See your dog’s behavior map and try a 7-day practice plan based on what you observe.">
+  <meta property="og:image" content="https://www.pawsmartmate.com/images/dog-personality-dog.webp">
+  <meta property="og:image:width" content="860">
+  <meta property="og:image:height" content="860">
+  <meta property="og:image:alt" content="Illustration of a curious dog wearing a green bandana">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/images/dog-personality-dog.webp">
+  <link rel="stylesheet" href="/assets/dog-personality/style.css">
+  <script type="module" src="/assets/dog-personality/app.mjs"></script>
+  <script type="application/ld+json" data-personality-canonical>
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Dog Personality Test",
+    "url": "https://www.pawsmartmate.com/dog-personality-test/",
+    "description": "A free 12-question personality test for dog owners, with a behavior map and a 7-day practice plan.",
+    "mainEntity": {
+      "@type": "WebApplication",
+      "name": "Dog Personality Test",
+      "url": "https://www.pawsmartmate.com/dog-personality-test/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="site-shell header-inner">
+      <a href="/" class="wordmark"><img src="/images/favicon-32.png" width="24" height="24" alt="">PawSmartMate</a>
+      <nav aria-label="Page information">
+        <a href="/dog-age-calculator/">Dog Age Calculator</a>
+        <a href="#research" data-landing-link>Research</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-shell" id="main">
+    <section id="landing" aria-labelledby="landing-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="quiz-meta"><span aria-hidden="true"></span> 12 questions <b aria-hidden="true">·</b> About 3 minutes</div>
+          <h1 id="landing-title">Dog Personality Test</h1>
+          <p class="hero-description">What’s your dog really like? Answer 12 questions about what your dog does at home, on walks, and with familiar people. Get a behavior map and a 7-day practice plan.</p>
+          <div class="hero-actions">
+            <button class="button primary" id="start-button" type="button">Start the test</button>
+            <button class="button quiet" id="see-example" type="button">See an example</button>
+          </div>
+          <p class="hero-note">Free to take. Includes a 7-day practice plan.</p>
+          <p class="feedback" id="landing-feedback" role="status"></p>
+        </div>
+        <figure class="hero-art" aria-label="Illustration of a curious dog">
+          <div class="art-orbit orbit-edge" aria-hidden="true"></div>
+          <div class="art-orbit orbit-inner" aria-hidden="true"></div>
+          <span class="spark spark-top" aria-hidden="true">✦</span>
+          <span class="spark spark-bottom" aria-hidden="true">✧</span>
+          <img src="/images/dog-personality-dog.webp" width="860" height="860" alt="" class="hero-dog" fetchpriority="high">
+        </figure>
+      </div>
+      <section class="trait-section" id="traits" aria-labelledby="traits-title">
+        <h2 id="traits-title">What does the test look at?</h2>
+        <div class="traits">
+          <article><span class="trait-dot social" aria-hidden="true"></span><h3>Social style</h3><p>How they choose to spend time with people.</p></article>
+          <article><span class="trait-dot curious" aria-hidden="true"></span><h3>Curiosity</h3><p>How they approach new sights, scents, and places.</p></article>
+          <article><span class="trait-dot play" aria-hidden="true"></span><h3>Play drive</h3><p>How often they start a game or come back for more.</p></article>
+          <article><span class="trait-dot focus" aria-hidden="true"></span><h3>Shared focus</h3><p>How they pay attention during time together.</p></article>
+        </div>
+      </section>
+    </section>
+
+    <section id="quiz" class="quiz-wrap" aria-labelledby="question-title" hidden>
+      <div class="quiz-topline">
+        <button class="text-button" id="pause-button" type="button">Back to overview</button>
+        <span id="progress-text"></span>
+      </div>
+      <progress id="quiz-progress" max="12" value="0" aria-label="Quiz progress"></progress>
+      <form id="quiz-form" class="question-card">
+        <fieldset aria-describedby="question-note">
+          <legend><h2 id="question-title" aria-level="1" tabindex="-1"></h2></legend>
+          <p id="question-note">Think of what normally happens on a typical day.</p>
+          <div class="answer-list" id="answers"></div>
+        </fieldset>
+        <div class="question-actions">
+          <button class="button secondary" id="previous-button" type="button">Previous</button>
+          <button class="button primary" id="next-button" type="submit">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result" class="result-wrap" aria-labelledby="result-title" hidden>
+      <div class="result-topline">
+        <button class="text-button" id="result-home" type="button">Back to overview</button>
+        <span id="result-status"></span>
+      </div>
+
+      <div class="report-hero">
+        <div class="result-overview">
+          <p class="report-kicker" id="report-kicker">Your dog’s behavior report</p>
+          <h2 id="result-title" aria-level="1" tabindex="-1"></h2>
+          <p id="result-description" class="result-description"></p>
+          <div class="report-lead">
+            <span class="report-kicker" id="lead-label">What stands out</span>
+            <h2 id="lead-title"></h2>
+            <p id="lead-text"></p>
+          </div>
+          <div class="hero-actions report-actions">
+            <button class="button primary" id="jump-plan" type="button">See the 7-day plan</button>
+            <button class="button quiet" id="copy-link" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="link-icon"><path d="M10 13.5 14 9.5M8.6 15.4l-1 1a3.5 3.5 0 0 1-5-5l3.5-3.5a3.5 3.5 0 0 1 5 0m1.8 8.2a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5l-1 1" transform="rotate(-1 12 12)"/></svg> Copy result link</button>
+          </div>
+          <p class="feedback" id="link-feedback" role="status"></p>
+          <input id="share-url" aria-label="Result link" type="url" readonly hidden>
+        </div>
+        <aside class="share-panel" aria-label="Result card">
+          <div class="personality-card" id="profile-card">
+            <p id="profile-caption">DOG PERSONALITY PROFILE</p>
+            <div class="portrait">
+              <span aria-hidden="true" class="portrait-spark">✦</span>
+              <img src="/images/dog-personality-dog.webp" alt="" width="860" height="860">
+            </div>
+            <h2 id="share-heading"></h2>
+            <p class="profile-name" id="profile-name" hidden></p>
+            <div class="profile-tags" id="profile-tags"></div>
+          </div>
+          <div id="personalize">
+            <label class="field-label" for="dog-name">Dog’s name <span>(optional)</span></label>
+            <input id="dog-name" maxlength="48" autocomplete="off" placeholder="e.g. Miso">
+            <label class="include-name"><input id="include-name" type="checkbox" disabled> Include their name in the result link</label>
+          </div>
+          <div class="share-actions">
+            <button class="text-button" type="button" id="download-button">Download card</button>
+            <button class="text-button" type="button" id="share-button" hidden>Share link</button>
+          </div>
+          <p class="feedback" id="share-feedback" role="status"></p>
+          <p class="share-note">Your short link opens the report summary. Individual answers stay in this browser.</p>
+        </aside>
+      </div>
+
+      <div class="report-section report-map">
+        <div class="map-graphic">
+          <div>
+            <h2>Behavior map</h2>
+            <p id="map-note">Farther out means you reported seeing the behavior more often.</p>
+          </div>
+          <canvas id="behavior-map" width="720" height="570" aria-hidden="true"></canvas>
+        </div>
+        <div class="map-breakdown">
+          <h2>What you observed</h2>
+          <p id="coverage-note"></p>
+          <div id="trait-results" class="trait-results"></div>
+        </div>
+      </div>
+
+      <section class="report-section pattern-section" aria-labelledby="pattern-heading">
+        <h2 id="pattern-heading">Where behavior changes</h2>
+        <p id="pattern-note">Side-by-side observations can show you where to make a routine easier.</p>
+        <div id="patterns" class="patterns"></div>
+      </section>
+
+      <section class="report-section situation-section" aria-labelledby="situation-heading">
+        <h2 id="situation-heading">Make everyday life work better</h2>
+        <p>Choose a moment you share with your dog.</p>
+        <div class="situation-picker" aria-label="Everyday situations" role="group" id="situation-picker"></div>
+        <div class="situation-detail" id="situation-detail" aria-live="polite" aria-atomic="true">
+          <h3 id="situation-title"></h3>
+          <div><h4>Try this</h4><p id="situation-try"></p></div>
+          <div><h4>Watch for</h4><p id="situation-watch"></p></div>
+        </div>
+      </section>
+
+      <section class="report-section practice-section" id="practice-section" aria-labelledby="practice-heading">
+        <div class="practice-header">
+          <div><p class="report-kicker">Your 7-day practice plan</p><h2 id="practice-heading" tabindex="-1"></h2></div>
+          <p id="practice-setup"></p>
+          <p id="practice-why"></p>
+        </div>
+        <div class="practice-reward"><h3>What might make practice click</h3><p id="practice-reward"></p></div>
+        <ol class="practice-steps" id="practice-steps"></ol>
+        <div class="practice-measure"><h3>What to track</h3><p id="practice-measure"></p></div>
+        <p class="practice-note">Keep sessions easy and reward behaviors you want to see again. Give your dog space if they pull away or look uncomfortable. A sudden behavior change, significant fear or aggression warrants guidance from your veterinarian.</p>
+      </section>
+
+      <div class="result-actions">
+        <button class="button secondary" id="review-button" type="button">Review answers</button>
+        <button class="text-button" id="retake-button" type="button">Take the test again</button>
+        <button class="button primary" id="sample-start" type="button" hidden>Start my test</button>
+      </div>
+    </section>
+
+    <details class="research" id="research">
+      <summary>Research and training references</summary>
+      <div class="research-body">
+        <p>We wrote these prompts around everyday observations. The personality names and scoring describe your answers. This short quiz uses exploratory scoring. The map shows how often you reported seeing these behaviors. The practice plan is educational and has not been clinically validated.</p>
+        <ul>
+          <li><a href="https://gosling.psy.utexas.edu/scales-weve-developed/dog-personality-questionnaire-dpq/" target="_blank" rel="noopener noreferrer">Dog Personality Questionnaire (DPQ)</a> · University of Texas at Austin. Informed the questions on playfulness, activity, and response to familiar cues.</li>
+          <li><a href="https://research.monash.edu/en/publications/a-refinement-and-validation-of-the-monash-canine-personality-ques/" target="_blank" rel="noopener noreferrer">Monash Canine Personality Questionnaire (MCPQ-R)</a> · Ley, Bennett &amp; Coleman. Informed social approach and focus during shared activities.</li>
+          <li><a href="https://vetapps.vet.upenn.edu/cbarq/about.cfm" target="_blank" rel="noopener noreferrer">Canine Behavioral Assessment &amp; Research Questionnaire (C-BARQ)</a> · University of Pennsylvania. Informed the use of familiar contexts and observable actions.</li>
+        </ul>
+        <p>Training suggestions use reward-based methods and short, gradual practice. See the <a href="https://avsab.org/resources/position-statements/" target="_blank" rel="noopener noreferrer">AVSAB position on humane dog training</a> and <a href="https://www.dogstrust.org.uk/dog-advice/training/techniques/top-ten-dog-training-tips" target="_blank" rel="noopener noreferrer">Dogs Trust’s training guidance</a>.</p>
+        <p>Your answers and optional dog name are saved in this browser. Result links carry a summary and include your dog’s name only when you opt in.</p>
+      </div>
+    </details>
+    <section class="quiz-faq" id="quiz-faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Dog personality test questions</h2>
+      <details><summary>How do I test my dog’s personality?</summary><p>Answer based on what your dog usually does in each scene. Think about ordinary days, such as whether they greet familiar guests or look back at you on a walk. You can skip a scene you haven’t observed.</p></details>
+      <details><summary>Can I use the test for a mixed-breed dog?</summary><p>Yes. The questions are about the dog you live with. You can take the test without knowing their breed or ancestry.</p></details>
+      <details><summary>What will my dog’s result tell me?</summary><p>You’ll see how often you reported behaviors across four traits, where behavior differed across situations, and one practical activity to try over the next seven days. The report leaves a trait open if there are too few observations.</p></details>
+      <details><summary>Is this a veterinary behavior assessment?</summary><p>This is a free, educational personality quiz. Its questions draw on published canine behavior research, and its own scoring has not been clinically validated. Ask your veterinarian about sudden behavior changes, significant fear, or aggression.</p></details>
+      <p class="related-pet-tool">Also try the <a href="/dog-age-calculator/">Dog Age Calculator</a> to estimate your dog’s age in human years.</p>
+    </section>
+    <noscript><p>Enable JavaScript to complete the questionnaire and create your result card.</p></noscript>
+  </main>
+  <footer class="site-shell site-footer"><a href="/">PawSmartMate</a><a href="/#more-tools">All pet tools</a></footer>
+</body>
+</html>

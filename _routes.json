@@ -3,11 +3,13 @@
   "include": [
     "/api/dog-age-locale",
     "/api/pet-boards",
+    "/api/personality-share",
     "/pet-birthday-card/",
     "/dog-birthday-card/",
     "/cat-birthday-card/",
     "/puppy-weight-challenge/",
-    "/c/*"
+    "/c/*",
+    "/s/*"
   ],
   "exclude": []
 }

@@ -35,6 +35,7 @@ function readState() {
 
 let state = readState();
 let activeResult = null;
+let pendingLink = null;
 
 function persist() {
   try {
@@ -59,6 +60,7 @@ function leaveSharedPage() {
 function showLanding(scroll = true, clearSharedLink = true) {
   if (clearSharedLink) leaveSharedPage();
   activeResult = null;
+  closeShareLink();
   byId('landing-feedback').textContent = '';
   const label = state.complete ? 'View my result' : 'Start the test';
   byId('start-button').textContent = label;
@@ -142,21 +144,26 @@ function showResult(mode = 'own', shared = null, sharePath = '') {
   byId('review-button').hidden = !own;
   byId('retake-button').hidden = !own;
   byId('sample-start').hidden = own;
-  byId('share-button').hidden = typeof navigator.share !== 'function';
   nameInput.value = state.name;
   byId('include-name').checked = false;
   byId('include-name').disabled = !state.name;
   byId('share-feedback').textContent = '';
-  clearLinkFeedback();
+  closeShareLink();
   showScreen('result', 'result-title');
 }
 
-function clearLinkFeedback() {
+function closeShareLink() {
+  pendingLink?.abort();
+  pendingLink = null;
+  byId('share-link-toggle').setAttribute('aria-expanded', 'false');
+  byId('result-link-panel').hidden = true;
+  byId('result-link-row').hidden = true;
+  byId('share-button').hidden = true;
+  byId('share-url').value = '';
   byId('link-feedback').textContent = '';
-  byId('share-url').hidden = true;
 }
 
-async function getResultLink(result) {
+async function getResultLink(result, signal) {
   const { mode, report, name, sharePath } = result;
   if (sharePath) return new URL(sharePath, location.origin).href;
   const includeName = mode !== 'own' || byId('include-name').checked;
@@ -164,6 +171,7 @@ async function getResultLink(result) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify([report.observations, report.gaps, includeName ? name : '']),
+    signal,
   });
   if (!response.ok) throw new Error('Short link unavailable');
   const { path } = await response.json();
@@ -171,55 +179,54 @@ async function getResultLink(result) {
   return new URL(path, location.origin).href;
 }
 
-function showSelectableLink(url) {
-  const field = byId('share-url');
-  field.value = url;
-  field.hidden = false;
-  field.focus();
-  field.select();
-  byId('link-feedback').textContent = 'Copy the selected link to share this result.';
-}
+async function toggleShareLink() {
+  if (!activeResult) return;
+  const panel = byId('result-link-panel');
+  if (!panel.hidden) {
+    closeShareLink();
+    return;
+  }
 
-async function copyResultLink(share = false) {
-  const result = activeResult;
-  if (!result) return;
+  const request = new AbortController();
+  pendingLink = request;
   const feedback = byId('link-feedback');
-  const buttons = [byId('copy-link'), byId('share-button')];
-  if (buttons[0].disabled) return;
-  clearLinkFeedback();
-  buttons.forEach(button => { button.disabled = true; });
+  byId('share-link-toggle').setAttribute('aria-expanded', 'true');
+  panel.hidden = false;
   feedback.textContent = 'Getting your short link…';
-  const link = getResultLink(result);
+
   try {
-    if (!share && navigator.clipboard?.write && typeof ClipboardItem === 'function') {
-      const clipboardText = link.then(url => new Blob([url], { type: 'text/plain' }));
-      const item = new ClipboardItem({ 'text/plain': clipboardText });
-      await navigator.clipboard.write([item]);
-      if (activeResult === result) feedback.textContent = 'Short link copied.';
-      return;
-    }
-    const url = await link;
-    if (activeResult !== result) return;
-    if (share && typeof navigator.share === 'function') {
-      await navigator.share({ url, title: 'Dog behavior report' });
-      feedback.textContent = '';
-    } else {
-      await navigator.clipboard.writeText(url);
-      feedback.textContent = 'Short link copied.';
-    }
-  } catch (error) {
-    if (activeResult !== result) return;
-    if (error.name === 'AbortError') {
-      feedback.textContent = '';
-      return;
-    }
-    try {
-      showSelectableLink(await link);
-    } catch {
-      feedback.textContent = 'The short link could not be created. Try again.';
+    const url = await getResultLink(activeResult, request.signal);
+    if (pendingLink !== request) return;
+    byId('share-url').value = url;
+    byId('result-link-row').hidden = false;
+    byId('share-button').hidden = typeof navigator.share !== 'function';
+    feedback.textContent = '';
+  } catch {
+    if (pendingLink === request) {
+      feedback.textContent = 'The short link could not be created. Close this panel and try again.';
     }
   } finally {
-    buttons.forEach(button => { button.disabled = false; });
+    if (pendingLink === request) pendingLink = null;
+  }
+}
+
+async function shareResultLink(useSystemShare = false) {
+  const field = byId('share-url');
+  const url = field.value;
+  if (!url) return;
+  const feedback = byId('link-feedback');
+  try {
+    if (useSystemShare) {
+      await navigator.share({ url, title: 'Dog behavior report' });
+    } else {
+      await navigator.clipboard.writeText(url);
+      if (field.value === url) feedback.textContent = 'Short link copied.';
+    }
+  } catch (error) {
+    if ((useSystemShare && error.name === 'AbortError') || field.value !== url) return;
+    field.focus();
+    field.select();
+    feedback.textContent = 'Copy the selected link to share this result.';
   }
 }
 
@@ -392,13 +399,14 @@ nameInput.addEventListener('input', () => {
   const includeName = byId('include-name');
   includeName.disabled = !state.name;
   if (!state.name) includeName.checked = false;
-  clearLinkFeedback();
+  closeShareLink();
   persist();
 });
-byId('include-name').addEventListener('change', clearLinkFeedback);
+byId('include-name').addEventListener('change', closeShareLink);
 byId('download-button').addEventListener('click', saveResult);
-byId('copy-link').addEventListener('click', () => copyResultLink());
-byId('share-button').addEventListener('click', () => copyResultLink(true));
+byId('share-link-toggle').addEventListener('click', toggleShareLink);
+byId('copy-link').addEventListener('click', () => shareResultLink());
+byId('share-button').addEventListener('click', () => shareResultLink(true));
 byId('jump-plan').addEventListener('click', () => {
   byId('practice-heading').focus({ preventScroll: true });
   byId('practice-section').scrollIntoView({ block: 'start' });

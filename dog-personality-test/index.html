@@ -134,10 +134,16 @@
           </div>
           <div class="hero-actions report-actions">
             <button class="button primary" id="jump-plan" type="button">See the 7-day plan</button>
-            <button class="button quiet" id="copy-link" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="link-icon"><path d="M10 13.5 14 9.5M8.6 15.4l-1 1a3.5 3.5 0 0 1-5-5l3.5-3.5a3.5 3.5 0 0 1 5 0m1.8 8.2a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5l-1 1" transform="rotate(-1 12 12)"/></svg> Copy result link</button>
+            <button class="button quiet" id="share-link-toggle" type="button" aria-expanded="false" aria-controls="result-link-panel"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="link-icon"><path d="M10 13.5 14 9.5M8.6 15.4l-1 1a3.5 3.5 0 0 1-5-5l3.5-3.5a3.5 3.5 0 0 1 5 0m1.8 8.2a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5l-1 1" transform="rotate(-1 12 12)"/></svg> Share result link</button>
           </div>
-          <p class="feedback" id="link-feedback" role="status"></p>
-          <input id="share-url" aria-label="Result link" type="url" readonly hidden>
+          <div class="result-link-panel" id="result-link-panel" hidden>
+            <div class="result-link-row" id="result-link-row" hidden>
+              <input id="share-url" aria-label="Result link" type="url" readonly>
+              <button class="button secondary" id="copy-link" type="button">Copy</button>
+            </div>
+            <button class="text-button" id="share-button" type="button" hidden>More sharing options</button>
+            <p class="feedback" id="link-feedback" role="status"></p>
+          </div>
         </div>
         <aside class="share-panel" aria-label="Result card">
           <div class="personality-card" id="profile-card">
@@ -157,7 +163,6 @@
           </div>
           <div class="share-actions">
             <button class="text-button" type="button" id="download-button">Download card</button>
-            <button class="text-button" type="button" id="share-button" hidden>Share link</button>
           </div>
           <p class="feedback" id="share-feedback" role="status"></p>
           <p class="share-note">Your short link opens the report summary. Individual answers stay in this browser.</p>

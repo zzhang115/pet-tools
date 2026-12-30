@@ -25,9 +25,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/images/dog-personality-dog.webp">
-  <link rel="stylesheet" href="/assets/dog-personality/style.css">
+  <link rel="stylesheet" href="/assets/dog-personality/style.css?v=share-panel">
   <link rel="stylesheet" href="/assets/dog-test-feature.css">
-  <script type="module" src="/assets/dog-personality/app.mjs"></script>
+  <script type="module" src="/assets/dog-personality/app.mjs?v=share-panel"></script>
   <script type="application/ld+json" data-personality-canonical>
   {
     "@context": "https://schema.org",
@@ -138,7 +138,7 @@
           </div>
           <div class="result-link-panel" id="result-link-panel" hidden>
             <div class="result-link-row" id="result-link-row" hidden>
-              <input id="share-url" aria-label="Result link" type="url" readonly>
+              <textarea id="share-url" aria-label="Result link" rows="2" readonly></textarea>
               <button class="button secondary" id="copy-link" type="button">Copy</button>
             </div>
             <button class="text-button" id="share-button" type="button" hidden>More sharing options</button>

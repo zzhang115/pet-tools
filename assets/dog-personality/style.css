@@ -140,7 +140,7 @@ legend { width: 100%; padding: 0; }
 #dog-name, #share-url { width: 100%; border: 1px solid #bfcdbb; border-radius: 9px; background: var(--white); padding: 9px 11px; min-height: 45px; color: var(--ink); }
 .result-link-panel { margin-top: 13px; max-width: 32rem; }
 .result-link-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-#share-url { min-width: 0; font-size: .88rem; }
+#share-url { min-width: 0; font: inherit; font-size: .88rem; line-height: 1.4; field-sizing: content; overflow-wrap: anywhere; resize: none; }
 .result-link-row .button { min-height: 45px; padding-inline: 13px; }
 .result-link-panel > .text-button { min-height: 44px; margin-top: 4px; font-size: .88rem; }
 .include-name { display: flex; align-items: center; gap: 8px; min-height: 37px; margin-top: 3px; color: var(--muted); font-size: .88rem; cursor: pointer; }

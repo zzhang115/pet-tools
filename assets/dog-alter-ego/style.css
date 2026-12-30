@@ -1,0 +1,136 @@
+.alter-ego {
+  --lavender: #eeebf4;
+  --soft-rule: #d9d4e4;
+}
+.ego-hero { padding-block: clamp(24px, 4.5vw, 56px); }
+.ego-hero h1 em { color: #59644d; }
+.ego-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(4px, 1.15vw, 13px);
+  padding: clamp(11px, 3.5vw, 40px) clamp(8px, 2.5vw, 28px);
+  border: 1px solid #d7dfcc;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 60% 22%, #f1f1da, #e6edda 74%);
+}
+.ego-gallery figure {
+  min-width: 0;
+  margin: 0;
+  padding: 5px 5px 7px;
+  border: 1px solid #d9decc;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 5px 14px #2e412912;
+}
+.ego-gallery figure:first-child { transform: rotate(-4deg); }
+.ego-gallery figure:nth-child(2) { z-index: 1; transform: translateY(-5%); }
+.ego-gallery figure:last-child { transform: rotate(4deg); }
+.ego-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 5px;
+}
+.ego-gallery figcaption {
+  padding-top: 5px;
+  color: var(--forest);
+  text-align: center;
+  font-size: clamp(.66rem, 1.05vw, .81rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ego-gallery figure:nth-child(2) img { object-position: 73% 22%; }
+
+.ego-report { padding: 16px 0 28px; }
+.ego-card {
+  --card-bg: #ecf1e4;
+  --card-border: #d9e2ce;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 54px);
+  padding: clamp(16px, 4vw, 44px);
+  margin: 12px 0 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  background: var(--card-bg);
+}
+.ego-card[data-tone="honey"] { --card-bg: #f4ecdb; --card-border: #e7d9bc; }
+.ego-card[data-tone="lilac"] { --card-bg: var(--lavender); --card-border: var(--soft-rule); }
+.ego-card[data-tone="mist"] { --card-bg: #e8eff2; --card-border: #d3dfe4; }
+.ego-card .breed-meta { margin: 0 0 4px; }
+.ego-card h1 {
+  margin: 0;
+  font: 400 clamp(2.25rem, 5.4vw, 4.65rem)/1 var(--serif);
+  letter-spacing: -.038em;
+}
+.ego-card-copy h2 {
+  margin-top: 7px;
+  color: var(--forest);
+  font-size: clamp(1.15rem, 2.7vw, 2rem);
+  font-style: italic;
+}
+.ego-tagline { max-width: 36ch; margin: 13px 0 0; color: var(--muted); }
+.ego-card-copy #result-action { margin-top: 15px; }
+.ego-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 14px;
+  background: #e4e6d9;
+}
+
+.ego-insights {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.ego-insights section { padding: clamp(16px, 2.5vw, 24px); border: 1px solid var(--line); border-radius: 15px; background: var(--paper); }
+.ego-traits ul { display: grid; gap: 13px; margin: 14px 0 0; padding: 0; list-style: none; }
+.ego-trait strong, .ego-everyday dt { font-size: .92rem; font-weight: 700; }
+.trait-track {
+  position: relative;
+  height: 6px;
+  margin: 8px 5px 6px;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#dce6d8,#eae6d8 50%,#e4dcea);
+}
+.trait-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--trait-position);
+  translate: -50% -50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--forest);
+  box-shadow: 0 0 0 1px var(--forest);
+}
+.trait-ends { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .81rem; }
+.ego-everyday dl { margin: 13px 0 0; }
+.ego-everyday dl div + div { margin-top: 13px; }
+.ego-everyday dd { margin: 3px 0 0; color: var(--muted); }
+.ego-related { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.ego-related a { display: inline-block; padding-block: 8px; color: var(--muted); font-size: .9rem; }
+.ego-related a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.ego-related strong { color: var(--forest); }
+
+@media (max-width: 720px) {
+  .ego-gallery { border-radius: 16px; }
+  .ego-card { grid-template-columns: 1fr; gap: 13px; padding: 14px; }
+  .ego-card img { max-height: 240px; }
+  .ego-insights { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .ego-hero .feature-actions { column-gap: 11px; }
+  .ego-hero .feature-actions > * { font-size: .88rem; }
+}

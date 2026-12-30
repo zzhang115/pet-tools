@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Dog Breed Should I Get? Free Dog Breed Quiz | PawSmartMate</title>
+  <meta name="description" content="Take the free dog breed quiz to find breeds that fit your home and daily routine. Compare activity, barking, grooming, and training needs side by side.">
+  <link rel="canonical" href="https://www.pawsmartmate.com/dog-breed-quiz/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/favicon-192.png">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PawSmartMate">
+  <meta property="og:url" content="https://www.pawsmartmate.com/dog-breed-quiz/">
+  <meta property="og:title" content="What Dog Breed Should I Get? | PawSmartMate">
+  <meta property="og:description" content="Compare dog breeds based on the home, schedule, and daily care you can offer.">
+  <meta property="og:image" content="https://www.pawsmartmate.com/images/dog-breed-quiz.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Illustration of a bichon frise, poodle, and golden retriever at a trail junction">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/dog-breed-quiz/style.css?v=breed-photos">
+  <script type="module" src="/assets/dog-breed-quiz/app.mjs?v=breed-photos"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PawSmartMate Dog Breed Quiz",
+    "url": "https://www.pawsmartmate.com/dog-breed-quiz/",
+    "description": "A free dog breed selector based on your household, schedule, and daily care preferences.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body class="breed-page">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><img src="/images/favicon-32.png" width="24" height="24" alt="">PawSmartMate</a>
+      <nav aria-label="Main navigation"><a class="header-link" href="/#more-tools">Pet tools</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="overview">
+      <section class="hero breed-hero" aria-labelledby="breed-title">
+        <div class="hero-copy">
+          <h1 id="breed-title" tabindex="-1">What dog breed<br> <em>should I get?</em></h1>
+          <p>Find dogs that could fit your actual weekday. Compare a shortlist based on your home, your routine, and the care you can offer.</p>
+          <div class="feature-actions">
+            <button class="feature-action" id="start" type="button" disabled>Start the test</button>
+            <a class="feature-example" href="#example">See a sample result</a>
+          </div>
+          <p class="breed-meta">8 questions · About 2 minutes · Free</p>
+          <p id="overview-feedback" role="status" hidden></p>
+          <noscript><p>Enable JavaScript to take the dog breed quiz.</p></noscript>
+        </div>
+        <img class="breed-cover" src="/images/dog-breed-quiz.webp" width="1200" height="800" fetchpriority="high" alt="Illustrated bichon frise, poodle, and golden retriever at a trail junction">
+      </section>
+
+      <section class="intro-method" aria-labelledby="what-title">
+        <h2 id="what-title">What the quiz compares</h2>
+        <div class="method-grid">
+          <div><h3>Your home</h3><p>Adult size limits, noise, and who already lives with you.</p></div>
+          <div><h3>Your weekday</h3><p>Time for walks, play, training, and company during the day.</p></div>
+          <div><h3>Daily care</h3><p>Brushing, grooming appointments, and how much shedding you can live with.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="breed-quiz" id="quiz" aria-labelledby="question-title" hidden>
+      <div class="view-toolbar">
+        <button class="quiet-button" id="back-to-overview" type="button">← Overview</button>
+        <span id="progress-label"></span>
+      </div>
+      <progress id="progress" aria-label="Quiz progress"></progress>
+      <form class="question-card" id="question-form">
+        <h1 id="question-title" tabindex="-1"></h1>
+        <p id="question-note" hidden></p>
+        <div class="answers" id="answers" role="radiogroup" aria-labelledby="question-title"></div>
+        <div class="quiz-actions">
+          <button class="quiet-button" id="previous" type="button">Back</button>
+          <button class="feature-action" id="next" type="submit">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="breed-report" id="result" aria-labelledby="result-title" hidden>
+      <div class="view-toolbar">
+        <button class="quiet-button" id="result-back" type="button">← Overview</button>
+        <div class="share-actions">
+          <span id="share-feedback" role="status"></span>
+          <button class="share-button" id="share" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"></path>
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+      <header class="result-heading">
+        <p id="report-type" class="breed-meta"></p>
+        <h1 id="result-title" tabindex="-1"></h1>
+        <p id="result-description"></p>
+      </header>
+      <aside class="care-note" id="care-note" hidden>
+        <strong>Plan for long stretches alone</strong>
+        <p>Arrange a midday visit or dog walker before bringing a dog home. Ask the shelter or breeder how the individual dog handles time alone.</p>
+      </aside>
+      <div id="comparison"></div>
+      <section class="visit" id="visit" aria-labelledby="visit-title">
+        <div>
+          <h2 id="visit-title">What to ask when you meet a dog</h2>
+          <ul id="visit-list"></ul>
+          <p>A foster or shelter may know exactly how an adult dog handles a workday, visitors, or other pets. Ask about mixed-breed dogs with similar needs, too.</p>
+        </div>
+        <a class="feature-example" href="/pet-cost-calculator/">Estimate the cost of a dog&nbsp; →</a>
+      </section>
+      <button class="feature-action" id="result-action" type="button"></button>
+    </section>
+
+    <section class="breed-details" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How the dog breed selector works</h2>
+      <p>We compare 15 breed profiles. Your size limit narrows the list, and differences in exercise, training, barking, coat care, and household needs help order the results. A match is a starting point for meeting individual dogs.</p>
+      <details><summary>Can the quiz help if I live in an apartment?</summary><p>Yes. Choose the size limit your building allows and tell us how much noise and daily exercise you can accommodate. Confirm any lease rules and ask how the individual dog behaves when alone or hearing neighbors.</p></details>
+      <details><summary>How should I use the results if I have children or pets?</summary><p>Ask a shelter, foster, or responsible breeder about what they have actually observed around children and other animals. Make introductions gradually and supervise interactions with children.</p></details>
+      <details class="photo-credits">
+        <summary id="breed-photo-credits">Breed photo credits</summary>
+        <p>Photos are resized for the cards and carry the licenses listed below.</p>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:A_havanese_dog.jpg">Havanese</a> by QHuge · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Bichon_Fris%C3%A9_-_studdogbichon.jpg">Bichon Frise</a> by Heike Andres · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en">CC BY-SA 3.0 de</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:A_Miniature_Poodle.jpg">Miniature Poodle</a> by daveynin · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Outdoor_Continental_Toy_Spaniel_Papillon.jpeg">Papillon</a> by Gvdmoort · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Miniature_Schnauzer_salt_%26_pepper_(cropped).jpg">Miniature Schnauzer</a> by Canarian · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Whippet_2018_6.jpg">Whippet</a> by Canarian · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:20191110_Bill_-_For%C3%AAt_du_fourneau_Saint-Michel_(4).JPG">English Cocker Spaniel</a> by Jean-Pol GRANDMONT · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Beagle_600.jpg">Beagle</a> by sannse · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Golden_Retriever_Dukedestiny01_drvd.jpg">Golden Retriever</a> by Janneke Vreugdenhil, derivative by Anka Friedrich · Public domain</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Labrador_on_Quantock_(2175262184).jpg">Labrador Retriever</a> by IDS.photos from Tiverton, UK · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Standard_Poodle_cream_standing.jpg">Standard Poodle</a> by John Leslie from London, UK · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Border_Collie_600.jpg">Border Collie</a> by Sannse · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:C%C3%A3o_de_agua_Portugu%C3%AAs_2.jpg">Portuguese Water Dog</a> by Silke Hollje-Schumacher · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:GraceTheGreyhound.jpg">Greyhound</a> by Neurodoc · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Australian_Shepherd_Blue_Merle.jpg">Australian Shepherd</a> by Martin Voss · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+        </ul>
+      </details>
+      <p class="sources">Sources <a href="https://www.akc.org/expert-advice/lifestyle/what-dog-is-right-for-me/">AKC’s guide to choosing a dog</a> and <a href="https://avma.org/public/PetCare/Pages/Selecting-a-Pet-Dog.aspx">AVMA’s guidance on selecting a pet dog</a>.</p>
+      <p>Looking for a quiz about your own personality? <a class="feature-example" href="/what-dog-breed-am-i/">Find your dog alter ego →</a></p>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <a class="brand footer-brand" href="/">PawSmartMate</a>
+    <a href="/dog-personality-test/">Already have a dog? Try the Dog Personality Test →</a>
+  </footer>
+</body>
+</html>

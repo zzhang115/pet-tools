@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Dog Breed Am I? Free Personality Quiz | PawSmartMate</title>
+  <meta name="description" content="What dog breed are you? Take a free 9-question personality quiz for people. Get your dog alter ego, see why it fits, and share the result with friends.">
+  <link rel="canonical" href="https://www.pawsmartmate.com/what-dog-breed-am-i/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/images/favicon-192.png">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PawSmartMate">
+  <meta property="og:url" content="https://www.pawsmartmate.com/what-dog-breed-am-i/">
+  <meta property="og:title" content="What Dog Breed Am I? | PawSmartMate">
+  <meta property="og:description" content="Nine questions about your real life. One dog alter ego. Get your result and see what your friends get.">
+  <meta property="og:image" content="https://www.pawsmartmate.com/images/dog-breeds/golden-retriever.webp">
+  <meta property="og:image:alt" content="Golden Retriever standing outdoors">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/dog-breed-quiz/style.css?v=breed-photos">
+  <link rel="stylesheet" href="/assets/dog-alter-ego/style.css">
+  <script type="module" src="/assets/dog-alter-ego/app.mjs"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "What Dog Breed Am I? Quiz",
+    "url": "https://www.pawsmartmate.com/what-dog-breed-am-i/",
+    "description": "A free personality quiz for people that matches your daily habits with one of eight dog-inspired profiles.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NGT0KR2BW7"></script>
+  <script defer src="/assets/analytics.js"></script>
+</head>
+<body class="breed-page alter-ego">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/"><img src="/images/favicon-32.png" width="24" height="24" alt="">PawSmartMate</a>
+      <nav aria-label="Main navigation"><a class="header-link" href="/#dog-tests">Dog tests</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="overview" class="hero ego-hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title" tabindex="-1">What dog breed<br> <em>am I?</em></h1>
+        <p>Tell us what you’re like at a party, on a free Saturday, and when plans change. Find your dog alter ego and see how it compares with your friends’ results.</p>
+        <div class="feature-actions">
+          <button type="button" class="feature-action" id="start" disabled>Start the quiz</button>
+          <a class="feature-example" href="#example">See a sample result</a>
+        </div>
+        <p class="breed-meta">9 questions · About 2 minutes · Just for fun</p>
+        <p id="overview-feedback" role="status" hidden></p>
+        <noscript><p>Enable JavaScript to take the quiz.</p></noscript>
+      </div>
+      <div class="ego-gallery" aria-label="Examples of dog alter egos">
+        <figure><img src="/images/dog-breeds/whippet.webp" width="240" height="240" loading="lazy" alt=""><figcaption>Whippet</figcaption></figure>
+        <figure><img src="/images/dog-breeds/golden-retriever.webp" width="300" height="300" fetchpriority="high" alt=""><figcaption>Golden Retriever</figcaption></figure>
+        <figure><img src="/images/dog-breeds/beagle.webp" width="240" height="240" loading="lazy" alt=""><figcaption>Beagle</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="breed-quiz" id="quiz" aria-labelledby="question-title" hidden>
+      <div class="view-toolbar">
+        <button class="quiet-button" id="back-to-overview" type="button">← Overview</button>
+        <span id="progress-label"></span>
+      </div>
+      <progress id="progress" max="9" aria-label="Quiz progress"></progress>
+      <form class="question-card" id="question-form">
+        <h1 id="question-title" tabindex="-1"></h1>
+        <div class="answers" id="answers" role="radiogroup" aria-labelledby="question-title"></div>
+        <div class="quiz-actions">
+          <button class="quiet-button" id="previous" type="button">Back</button>
+          <button class="feature-action" id="next" type="submit">Continue</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="ego-report" id="result" aria-labelledby="result-title" hidden>
+      <div class="view-toolbar">
+        <button type="button" id="result-back" class="quiet-button">← Overview</button>
+        <div class="share-actions">
+          <span id="share-feedback" role="status"></span>
+          <button class="share-button" id="share" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2"></path>
+            </svg>
+            Share
+          </button>
+        </div>
+      </div>
+      <article class="ego-card" id="result-card">
+        <div class="ego-card-copy">
+          <p class="breed-meta" id="result-label"></p>
+          <h1 id="result-title" tabindex="-1"></h1>
+          <h2 id="result-name"></h2>
+          <p class="ego-tagline" id="result-line"></p>
+          <button type="button" id="result-action" class="feature-action"></button>
+        </div>
+        <img id="result-photo" width="750" height="560" alt="">
+      </article>
+      <div class="ego-insights">
+        <section class="ego-traits" aria-labelledby="traits-title">
+          <h2 id="traits-title">Why it fits</h2>
+          <ul id="trait-list"></ul>
+        </section>
+        <section class="ego-everyday" aria-labelledby="everyday-title">
+          <h2 id="everyday-title">In real life</h2>
+          <dl>
+            <div><dt>In the group chat</dt><dd id="group-style"></dd></div>
+            <div><dt>Your kind of Saturday</dt><dd id="weekend-style"></dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <section class="breed-details ego-detail" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How the quiz matches you</h2>
+      <p>Your answers describe three things about you: how you socialize, the pace you like, and how often you look for something new. Together they point to one of eight playful profiles inspired by dog breeds.</p>
+      <p>Take it for fun and compare with friends. Real dogs of the same breed have their own personalities, too.</p>
+      <div class="ego-related">
+        <a href="/dog-breed-quiz/">Looking for a dog that fits your home? <strong>Find a breed →</strong></a>
+        <a href="/dog-personality-test/">Curious about your own dog? <strong>Take their personality test →</strong></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <a class="brand footer-brand" href="/">PawSmartMate</a>
+    <a href="/dog-breed-quiz/#breed-photo-credits">Breed photo credits</a>
+  </footer>
+</body>
+</html>

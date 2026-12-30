@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dog Alter Ego | PawSmartMate</title>
+  <meta property="og:title" content="What Dog Breed Am I? | PawSmartMate">
+  <meta property="og:description" content="See this dog alter ego and take the quiz to find yours.">
+  <meta property="og:image" content="https://www.pawsmartmate.com/images/dog-breeds/golden-retriever.webp">
+  <script>
+    const code = location.hash.slice(1);
+    const shared = /^1[0-9A-Za-z_-]{2}$/.test(code);
+    location.replace('/what-dog-breed-am-i/' + (shared ? '#r=' + code : ''));
+  </script>
+</head>
+<body><p><a href="/what-dog-breed-am-i/">Open the PawSmartMate dog alter ego quiz</a></p></body>
+</html>

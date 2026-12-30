@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dog Breed Match | PawSmartMate</title>
+  <meta property="og:title" content="A dog breed shortlist from PawSmartMate">
+  <meta property="og:description" content="See the shortlist and compare what life with each breed might look like.">
+  <meta property="og:image" content="https://www.pawsmartmate.com/images/dog-breed-quiz.webp">
+  <script>
+    const match = location.hash.slice(1);
+    const result = /^1(?:[A-Za-z0-9_-]{2}|[A-Za-z0-9_-]{14})$/.test(match);
+    location.replace('/dog-breed-quiz/' + (result ? '#match=' + match : '#invalid'));
+  </script>
+</head>
+<body>
+  <main><p><a href="/dog-breed-quiz/">Open the PawSmartMate Dog Breed Quiz</a></p></main>
+</body>
+</html>

@@ -60,7 +60,7 @@ function leaveSharedPage() {
 function showLanding(scroll = true, clearSharedLink = true) {
   if (clearSharedLink) leaveSharedPage();
   activeResult = null;
-  closeShareLink();
+  resetShareLink();
   byId('landing-feedback').textContent = '';
   const label = state.complete ? 'View my result' : 'Start the test';
   byId('start-button').textContent = label;
@@ -148,18 +148,14 @@ function showResult(mode = 'own', shared = null, sharePath = '') {
   byId('include-name').checked = false;
   byId('include-name').disabled = !state.name;
   byId('share-feedback').textContent = '';
-  closeShareLink();
+  resetShareLink();
   showScreen('result', 'result-title');
 }
 
-function closeShareLink() {
+function resetShareLink() {
   pendingLink?.abort();
   pendingLink = null;
-  byId('share-link-toggle').setAttribute('aria-expanded', 'false');
-  byId('result-link-panel').hidden = true;
-  byId('result-link-row').hidden = true;
-  byId('share-button').hidden = true;
-  byId('share-url').value = '';
+  byId('share-fallback').hidden = true;
   byId('link-feedback').textContent = '';
 }
 
@@ -179,54 +175,51 @@ async function getResultLink(result, signal) {
   return new URL(path, location.origin).href;
 }
 
-async function toggleShareLink() {
-  if (!activeResult) return;
-  const panel = byId('result-link-panel');
-  if (!panel.hidden) {
-    closeShareLink();
-    return;
+async function writeLink(link, signal) {
+  const clipboard = navigator.clipboard;
+  if (clipboard?.write && typeof ClipboardItem === 'function') {
+    // Give the browser the clipboard item during the click, while the link is being created.
+    const data = link.then(url => {
+      signal.throwIfAborted();
+      return new Blob([url], { type: 'text/plain' });
+    });
+    data.catch(() => {}); // The browser can decline the write before reading the item.
+    try {
+      await clipboard.write([new ClipboardItem({ 'text/plain': data })]);
+      return;
+    } catch {
+      // Some browsers allow a plain-text write but reject clipboard items.
+    }
   }
+  const url = await link;
+  signal.throwIfAborted();
+  await clipboard.writeText(url);
+}
 
+async function copyResultLink() {
+  if (!activeResult || pendingLink) return;
   const request = new AbortController();
   pendingLink = request;
   const feedback = byId('link-feedback');
-  byId('share-link-toggle').setAttribute('aria-expanded', 'true');
-  panel.hidden = false;
-  feedback.textContent = 'Getting your short link…';
-
+  const fallback = byId('share-fallback');
+  fallback.hidden = true;
+  feedback.textContent = 'Copying…';
+  const link = getResultLink(activeResult, request.signal);
   try {
-    const url = await getResultLink(activeResult, request.signal);
-    if (pendingLink !== request) return;
-    byId('share-url').value = url;
-    byId('result-link-row').hidden = false;
-    byId('share-button').hidden = typeof navigator.share !== 'function';
-    feedback.textContent = '';
+    await writeLink(link, request.signal);
+    if (pendingLink === request) feedback.textContent = 'Copied';
   } catch {
-    if (pendingLink === request) {
-      feedback.textContent = 'The short link could not be created. Close this panel and try again.';
+    const url = await link.catch(() => null);
+    if (pendingLink !== request) return;
+    if (url) {
+      fallback.href = url;
+      fallback.hidden = false;
+      feedback.textContent = 'Clipboard unavailable.';
+    } else {
+      feedback.textContent = 'Couldn’t create the link. Try again.';
     }
   } finally {
     if (pendingLink === request) pendingLink = null;
-  }
-}
-
-async function shareResultLink(useSystemShare = false) {
-  const field = byId('share-url');
-  const url = field.value;
-  if (!url) return;
-  const feedback = byId('link-feedback');
-  try {
-    if (useSystemShare) {
-      await navigator.share({ url, title: 'Dog behavior report' });
-    } else {
-      await navigator.clipboard.writeText(url);
-      if (field.value === url) feedback.textContent = 'Short link copied.';
-    }
-  } catch (error) {
-    if ((useSystemShare && error.name === 'AbortError') || field.value !== url) return;
-    field.focus();
-    field.select();
-    feedback.textContent = 'Copy the selected link to share this result.';
   }
 }
 
@@ -399,14 +392,12 @@ nameInput.addEventListener('input', () => {
   const includeName = byId('include-name');
   includeName.disabled = !state.name;
   if (!state.name) includeName.checked = false;
-  closeShareLink();
+  resetShareLink();
   persist();
 });
-byId('include-name').addEventListener('change', closeShareLink);
+byId('include-name').addEventListener('change', resetShareLink);
 byId('download-button').addEventListener('click', saveResult);
-byId('share-link-toggle').addEventListener('click', toggleShareLink);
-byId('copy-link').addEventListener('click', () => shareResultLink());
-byId('share-button').addEventListener('click', () => shareResultLink(true));
+byId('share-result-link').addEventListener('click', copyResultLink);
 byId('jump-plan').addEventListener('click', () => {
   byId('practice-heading').focus({ preventScroll: true });
   byId('practice-section').scrollIntoView({ block: 'start' });

@@ -25,9 +25,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/images/dog-personality-dog.webp">
-  <link rel="stylesheet" href="/assets/dog-personality/style.css?v=quiz-compact">
+  <link rel="stylesheet" href="/assets/dog-personality/style.css?v=report-overview">
   <link rel="stylesheet" href="/assets/dog-test-feature.css">
-  <script type="module" src="/assets/dog-personality/app.mjs?v=share-copy"></script>
+  <script type="module" src="/assets/dog-personality/app.mjs?v=report-overview"></script>
   <script type="application/ld+json" data-personality-canonical>
   {
     "@context": "https://schema.org",
@@ -118,60 +118,36 @@
 
     <section id="result" class="result-wrap" aria-labelledby="result-title" hidden>
       <div class="result-topline">
-        <button class="text-button" id="result-home" type="button">Back to overview</button>
-        <span id="result-status"></span>
+        <button class="text-button" id="result-home" type="button">Back to test</button>
+        <div class="result-tools">
+          <span id="result-status"></span>
+          <div class="result-link-action">
+            <button class="button quiet" id="share-result-link" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="link-icon"><path d="M10 13.5 14 9.5M8.6 15.4l-1 1a3.5 3.5 0 0 1-5-5l3.5-3.5a3.5 3.5 0 0 1 5 0m1.8 8.2a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5l-1 1" transform="rotate(-1 12 12)"/></svg> Share</button>
+            <div class="result-link-feedback">
+              <span class="result-link-status" id="link-feedback" role="status"></span>
+              <a class="result-link-status" id="share-fallback" hidden>Open short link</a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="report-hero">
         <div class="result-overview">
           <p class="report-kicker" id="report-kicker">Your dog’s behavior report</p>
           <h2 id="result-title" aria-level="1" tabindex="-1"></h2>
-          <p id="result-description" class="result-description"></p>
-          <div class="report-lead">
-            <span class="report-kicker" id="lead-label">What stands out</span>
-            <h2 id="lead-title"></h2>
-            <p id="lead-text"></p>
-          </div>
-          <div class="hero-actions report-actions">
-            <button class="button primary" id="jump-plan" type="button">See the 7-day plan</button>
-            <div class="result-link-action">
-              <button class="button quiet" id="share-result-link" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="link-icon"><path d="M10 13.5 14 9.5M8.6 15.4l-1 1a3.5 3.5 0 0 1-5-5l3.5-3.5a3.5 3.5 0 0 1 5 0m1.8 8.2a3.5 3.5 0 0 0 5 0l3.5-3.5a3.5 3.5 0 0 0-5-5l-1 1" transform="rotate(-1 12 12)"/></svg> Share result link</button>
-              <span class="result-link-status" id="link-feedback" role="status"></span>
-              <a class="result-link-status" id="share-fallback" hidden>Open short link</a>
-            </div>
-          </div>
         </div>
-        <aside class="share-panel" aria-label="Result card">
-          <div class="personality-card" id="profile-card">
-            <p id="profile-caption">DOG PERSONALITY PROFILE</p>
-            <div class="portrait">
-              <span aria-hidden="true" class="portrait-spark">✦</span>
-              <img src="/images/dog-personality-dog.webp" alt="" width="860" height="860">
-            </div>
-            <h2 id="share-heading"></h2>
-            <p class="profile-name" id="profile-name" hidden></p>
-            <div class="profile-tags" id="profile-tags"></div>
-          </div>
-          <div id="personalize">
-            <label class="field-label" for="dog-name">Dog’s name <span>(optional)</span></label>
-            <input id="dog-name" maxlength="48" autocomplete="off" placeholder="e.g. Miso">
-            <label class="include-name"><input id="include-name" type="checkbox" disabled> Include their name in the result link</label>
-          </div>
-          <div class="share-actions">
-            <button class="text-button" type="button" id="download-button">Download card</button>
-          </div>
-          <p class="feedback" id="share-feedback" role="status"></p>
-          <p class="share-note">Your short link opens the report summary. Individual answers stay in this browser.</p>
-        </aside>
+        <div class="report-lead">
+          <span class="report-kicker" id="lead-label">What stands out</span>
+          <h2 id="lead-title"></h2>
+          <p id="lead-text"></p>
+        </div>
       </div>
 
       <div class="report-section report-map">
         <div class="map-graphic">
-          <div>
-            <h2>Behavior map</h2>
-            <p id="map-note">Farther out means you reported seeing the behavior more often.</p>
-          </div>
-          <canvas id="behavior-map" width="720" height="570" aria-hidden="true"></canvas>
+          <h2>Behavior map</h2>
+          <canvas id="behavior-map" width="720" height="512" aria-hidden="true"></canvas>
+          <p id="map-note">Farther out means more often.</p>
         </div>
         <div class="map-breakdown">
           <h2>What you observed</h2>
@@ -207,6 +183,33 @@
         <ol class="practice-steps" id="practice-steps"></ol>
         <div class="practice-measure"><h3>What to track</h3><p id="practice-measure"></p></div>
         <p class="practice-note">Keep sessions easy and reward behaviors you want to see again. Give your dog space if they pull away or look uncomfortable. A sudden behavior change, significant fear or aggression warrants guidance from your veterinarian.</p>
+      </section>
+
+      <section class="report-section share-panel" aria-labelledby="save-profile-title">
+        <div class="share-panel-info">
+          <h2 id="save-profile-title">Save this profile</h2>
+          <p id="result-description" class="result-description"></p>
+          <div id="personalize">
+            <label class="field-label" for="dog-name">Dog’s name <span>(optional)</span></label>
+            <input id="dog-name" maxlength="48" autocomplete="off" placeholder="e.g. Miso">
+            <label class="include-name"><input id="include-name" type="checkbox" disabled> Include their name in the result link</label>
+          </div>
+          <div class="share-actions">
+            <button class="text-button" type="button" id="download-button">Download card</button>
+          </div>
+          <p class="feedback" id="share-feedback" role="status"></p>
+          <p class="share-note">Your short link opens the report summary. Individual answers stay in this browser.</p>
+        </div>
+        <div class="personality-card" id="profile-card">
+          <p id="profile-caption">DOG PERSONALITY PROFILE</p>
+          <div class="portrait">
+            <span aria-hidden="true" class="portrait-spark">✦</span>
+            <img src="/images/dog-personality-dog.webp" alt="" width="860" height="860">
+          </div>
+          <h3 id="share-heading"></h3>
+          <p class="profile-name" id="profile-name" hidden></p>
+          <div class="profile-tags" id="profile-tags"></div>
+        </div>
       </section>
 
       <div class="result-actions">

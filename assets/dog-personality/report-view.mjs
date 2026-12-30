@@ -34,10 +34,10 @@ function drawMap(scores) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.setTransform(2, 0, 0, 2, 0, 0);
-  ctx.clearRect(0, 0, 360, 285);
-  const origin = [180, 145];
+  ctx.clearRect(0, 0, canvas.width / 2, canvas.height / 2);
+  const origin = [180, 125];
   const axes = [[0, -1], [1, 0], [0, 1], [-1, 0]];
-  const radius = 100;
+  const radius = 96;
   const point = (index, fraction) => origin.map((coordinate, axis) => coordinate + axes[index][axis] * radius * fraction);
   const drawLine = (points, stroke, width, fill) => {
     ctx.beginPath();
@@ -67,9 +67,9 @@ function drawMap(scores) {
     }
   }
 
-  ctx.font = '600 13px system-ui';
+  ctx.font = '600 14px system-ui';
   ctx.textAlign = 'center';
-  const positions = [[180, 23], [303, 131], [180, 275], [53, 131]];
+  const positions = [[180, 17], [305, 113], [180, 240], [52, 113]];
   scores.forEach((score, index) => {
     const marker = points[index];
     const [x, y] = positions[index];
@@ -144,8 +144,9 @@ export function renderAnalysis(report) {
   byId('lead-label').textContent = hasPattern ? 'What stands out' : 'Where to start';
   byId('lead-title').textContent = lead?.title ?? practice.title;
   byId('lead-text').textContent = lead?.takeaway ?? profiles[profile].next;
-  byId('coverage-note').textContent = coverage + ' of 12 situations observed. Each trait needs at least two answers to appear on the map.';
-  byId('map-note').textContent = known ? 'Farther from the center means you saw the behavior more often.' : 'The map will fill in as you add observations.';
+  const coverageNote = `${coverage} of 12 situations observed.`;
+  byId('coverage-note').textContent = known < scores.length ? `${coverageNote} Each trait needs two observations.` : coverageNote;
+  byId('map-note').textContent = known ? 'Farther out means more often.' : 'The map will fill in as you add observations.';
   byId('trait-results').replaceChildren(...scores.map(resultTraitRow));
   drawMap(scores);
   byId('pattern-note').textContent = hasPattern ? 'These comparisons show where you noticed a clear difference across two everyday situations.' :

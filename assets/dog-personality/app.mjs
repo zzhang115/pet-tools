@@ -1,6 +1,6 @@
 import { profiles, questions, sampleAnswers, scale } from './quiz-data.mjs';
 import { buildReport, parseReportHash, readSharedReport } from './report-data.mjs';
-import { renderAnalysis } from './report-view.mjs';
+import { renderAnalysis } from './report-view.mjs?v=report-overview';
 import { cleanName } from './share-format.mjs';
 
 const storageKey = 'dog-personality-test-v1';
@@ -109,6 +109,8 @@ function resultCardLabels(scores) {
 }
 
 function showProfileName(name) {
+  byId('report-kicker').textContent = name ? `${name}’s behavior report` :
+    activeResult.mode === 'own' ? 'Your dog’s behavior report' : 'Dog behavior report';
   const profileName = byId('profile-name');
   profileName.textContent = name;
   profileName.hidden = !name;
@@ -124,8 +126,9 @@ function showResult(mode = 'own', shared = null, sharePath = '') {
   activeResult = { mode, report, name, sharePath };
 
   byId('result-title').textContent = profile.title;
-  byId('result-status').textContent = example ? 'Example result' : mode === 'shared' ? 'Shared result' : `${report.coverage} of 12 situations observed`;
-  byId('report-kicker').textContent = name ? `${name}’s behavior report` : own ? 'Your dog’s behavior report' : 'Dog behavior report';
+  const status = byId('result-status');
+  status.hidden = own;
+  status.textContent = example ? 'Example result' : 'Shared result';
   byId('result-description').textContent = profile.description;
   renderAnalysis(report);
 
@@ -398,10 +401,6 @@ nameInput.addEventListener('input', () => {
 byId('include-name').addEventListener('change', resetShareLink);
 byId('download-button').addEventListener('click', saveResult);
 byId('share-result-link').addEventListener('click', copyResultLink);
-byId('jump-plan').addEventListener('click', () => {
-  byId('practice-heading').focus({ preventScroll: true });
-  byId('practice-section').scrollIntoView({ block: 'start' });
-});
 
 function openSharedResult() {
   if (location.pathname.startsWith('/s/')) {

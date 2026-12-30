@@ -23,9 +23,10 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/images/dog-personality-dog.webp">
   <link rel="stylesheet" href="/assets/dog-personality/style.css">
+  <link rel="stylesheet" href="/assets/dog-test-feature.css">
   <script type="module" src="/assets/dog-personality/app.mjs"></script>
   <script type="application/ld+json" data-personality-canonical>
   {
@@ -61,22 +62,19 @@
     <section id="landing" aria-labelledby="landing-title">
       <div class="hero">
         <div class="hero-copy">
-          <div class="quiz-meta"><span aria-hidden="true"></span> 12 questions <b aria-hidden="true">·</b> About 3 minutes</div>
-          <h1 id="landing-title">Dog Personality Test</h1>
-          <p class="hero-description">What’s your dog really like? Answer 12 questions about what your dog does at home, on walks, and with familiar people. Get a behavior map and a 7-day practice plan.</p>
+          <span class="feature-type">Dog Personality Test</span>
+          <h1 id="landing-title" tabindex="-1">What’s your dog<br><em>really like?</em></h1>
+          <p class="hero-description">Tell us what your dog does at home, on walks, and with familiar people. Get a behavior map and a 7-day plan you can try together.</p>
           <div class="hero-actions">
             <button class="button primary" id="start-button" type="button">Start the test</button>
-            <button class="button quiet" id="see-example" type="button">See an example</button>
+            <button class="text-button" id="see-example" type="button">See a sample result</button>
           </div>
-          <p class="hero-note">Free to take. Includes a 7-day practice plan.</p>
+          <p class="quiz-meta">12 questions · About 3 minutes · Free</p>
           <p class="feedback" id="landing-feedback" role="status"></p>
         </div>
-        <figure class="hero-art" aria-label="Illustration of a curious dog">
-          <div class="art-orbit orbit-edge" aria-hidden="true"></div>
-          <div class="art-orbit orbit-inner" aria-hidden="true"></div>
-          <span class="spark spark-top" aria-hidden="true">✦</span>
-          <span class="spark spark-bottom" aria-hidden="true">✧</span>
-          <img src="/images/dog-personality-dog.webp" width="860" height="860" alt="" class="hero-dog" fetchpriority="high">
+        <figure class="feature-portrait">
+          <img src="/images/dog-personality-dog.webp" width="860" height="860" alt="Illustrated terrier in a green bandana" fetchpriority="high">
+          <figcaption><span>Example profile</span><strong>The Little Explorer</strong></figcaption>
         </figure>
       </div>
       <section class="trait-section" id="traits" aria-labelledby="traits-title">
@@ -91,22 +89,31 @@
     </section>
 
     <section id="quiz" class="quiz-wrap" aria-labelledby="question-title" hidden>
-      <div class="quiz-topline">
-        <button class="text-button" id="pause-button" type="button">Back to overview</button>
-        <span id="progress-text"></span>
-      </div>
-      <progress id="quiz-progress" max="12" value="0" aria-label="Quiz progress"></progress>
-      <form id="quiz-form" class="question-card">
-        <fieldset aria-describedby="question-note">
-          <legend><h2 id="question-title" aria-level="1" tabindex="-1"></h2></legend>
-          <p id="question-note">Think of what normally happens on a typical day.</p>
-          <div class="answer-list" id="answers"></div>
-        </fieldset>
-        <div class="question-actions">
-          <button class="button secondary" id="previous-button" type="button">Previous</button>
-          <button class="button primary" id="next-button" type="submit">Continue</button>
+      <aside class="quiz-intro" aria-label="About this test">
+        <img src="/images/dog-personality-dog.webp" width="860" height="860" alt="">
+        <div>
+          <span class="feature-type">Dog Personality Test</span>
+          <p>What’s your dog really like?</p>
         </div>
-      </form>
+      </aside>
+      <div class="quiz-content">
+        <div class="quiz-topline">
+          <button class="text-button" id="pause-button" type="button">Back to overview</button>
+          <span id="progress-text"></span>
+        </div>
+        <progress id="quiz-progress" max="12" value="0" aria-label="Quiz progress"></progress>
+        <form id="quiz-form" class="question-card">
+          <fieldset aria-describedby="question-note">
+            <legend><h2 id="question-title" aria-level="1" tabindex="-1"></h2></legend>
+            <p id="question-note">Think of what normally happens on a typical day.</p>
+            <div class="answer-list" id="answers"></div>
+          </fieldset>
+          <div class="question-actions">
+            <button class="button secondary" id="previous-button" type="button">Previous</button>
+            <button class="button primary" id="next-button" type="submit">Continue</button>
+          </div>
+        </form>
+      </div>
     </section>
 
     <section id="result" class="result-wrap" aria-labelledby="result-title" hidden>

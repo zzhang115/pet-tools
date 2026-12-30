@@ -62,7 +62,7 @@ function showLanding(scroll = true, clearSharedLink = true) {
   byId('landing-feedback').textContent = '';
   const label = state.complete ? 'View my result' : state.started ? 'Resume the test' : 'Start the test';
   byId('start-button').textContent = label;
-  showScreen('landing', undefined, scroll);
+  showScreen('landing', scroll ? 'landing-title' : undefined, scroll);
 }
 
 function begin() {
@@ -429,8 +429,7 @@ function followEntryLink() {
   if (entry !== '#start' && entry !== '#example') return false;
   history.replaceState(null, '', quizPath);
   if (entry === '#example') showResult('example');
-  else if (state.complete) showResult();
-  else begin();
+  else showLanding(false);
   return true;
 }
 

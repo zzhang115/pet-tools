@@ -60,7 +60,7 @@ function showLanding(scroll = true, clearSharedLink = true) {
   if (clearSharedLink) leaveSharedPage();
   activeResult = null;
   byId('landing-feedback').textContent = '';
-  const label = state.complete ? 'View my result' : state.started ? 'Resume the test' : 'Start the test';
+  const label = state.complete ? 'View my result' : 'Start the test';
   byId('start-button').textContent = label;
   showScreen('landing', scroll ? 'landing-title' : undefined, scroll);
 }

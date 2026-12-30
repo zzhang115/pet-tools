@@ -242,11 +242,20 @@ legend { width: 100%; padding: 0; }
   .trait-section { padding-block: 21px 25px; }
   .trait-section h2 { margin-bottom: 16px; }
   .result-wrap { margin-top: 0; padding-block: 24px 29px; }
-  .quiz-topline { margin-bottom: 7px; }
-  .question-card { margin-top: 12px; }
-  #question-note { margin-bottom: 12px; }
-  .answer { min-height: 46px; }
-  .question-actions { margin-top: 13px; }
+  body:has(#quiz:not([hidden])) .header-inner { min-height: 52px; }
+  .quiz-wrap { gap: 7px; margin-block-start: 10px; }
+  .quiz-intro { grid-template-columns: 43px minmax(0, 1fr); gap: 6px; padding-block: 2px; }
+  .quiz-intro .feature-type { display: none; }
+  .quiz-intro p { font-size: clamp(1rem, 4.5vw, 1.2rem); }
+  .quiz-topline { margin-bottom: 5px; font-size: .875rem; }
+  #quiz-progress { height: 6px; }
+  .question-card { margin-top: 9px; padding: 12px 13px; border-radius: 18px; }
+  #question-title { font-size: clamp(1.375rem, 6vw, 1.625rem); line-height: 1.16; margin-bottom: 6px; }
+  #question-note { font-size: .875rem; line-height: 1.35; margin-bottom: 9px; }
+  .answer-list { gap: 5px; }
+  .answer { min-height: 44px; padding: 8px 11px; }
+  .question-actions { margin-top: 10px; }
+  .question-actions .button { min-height: 44px; padding-block: 7px; }
   .report-hero, .report-map, .practice-header, .practice-steps, .situation-detail { grid-template-columns: minmax(0, 1fr); }
   .report-hero { padding: 11px 0 0; gap: 12px; }
   .result-topline { margin-bottom: 12px; }
@@ -257,6 +266,13 @@ legend { width: 100%; padding: 0; }
   .map-breakdown { padding-top: 18px; }
   .practice-header #practice-setup { margin: 0 0 7px; }
   .practice-steps { gap: 7px; margin-top: 13px; }
+}
+@media (max-width: 620px) and (max-height: 620px) {
+  .quiz-wrap { gap: 4px; margin-block-start: 6px; }
+  .quiz-intro { grid-template-columns: 34px minmax(0, 1fr); }
+  .question-card { margin-top: 6px; padding-block: 9px; }
+  #question-note { display: none; }
+  .question-actions { margin-top: 8px; }
 }
 @media (max-width: 360px) {
   .button { padding-inline: 13px; }
